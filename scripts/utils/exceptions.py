@@ -403,9 +403,22 @@ def safe_json_write(data: dict, file_path: Union[str, Path], indent: int = 2):
         path.parent.mkdir(parents=True, exist_ok=True)
         
         # Write to temporary file first, then rename (atomic operation)
+        def _json_default(obj):
+            if hasattr(obj, "item") and callable(obj.item):
+                try:
+                    return obj.item()
+                except Exception:
+                    pass
+            if hasattr(obj, "tolist") and callable(obj.tolist):
+                try:
+                    return obj.tolist()
+                except Exception:
+                    pass
+            return str(obj)
+
         temp_path = path.with_suffix('.tmp')
         with open(temp_path, 'w') as f:
-            json.dump(data, f, indent=indent, default=str)
+            json.dump(data, f, indent=indent, default=_json_default)
         temp_path.rename(path)
         
     except (OSError, PermissionError) as e:

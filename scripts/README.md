@@ -43,6 +43,7 @@ All steps write outputs to `results/outputs/` and logs to `logs/`.
 | 2.4 | `step_2_4_code_longspan.py` | Supplementary analysis |
 | 2.5 | `step_2_5_dual_motion_geometry.py` | Directional grid search and fixed-frame controls |
 | 2.6 | `step_2_6_null_control.py` | Null control validation |
+| 2.7 | `step_2_7_spectral_analysis.py` | Full-sample daily sufficient-statistic nutation phase-fold, sensitivity battery, and same-data spectral period discrimination (182.625 d vs 175.7 d) |
 | 2.8 | `step_2_8_draconitic_falsification.py` | Draconitic falsification test |
 | 2.9 | `step_2_9_dependence_pricing.py` | Dependence & cycle-count pricing (planetary-event effective independence; nutation cycle-limited uncertainty) |
 

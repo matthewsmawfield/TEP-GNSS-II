@@ -14,15 +14,15 @@
             </svg>
             <div style="flex: 1;">
                 <div style="color: #2D0140; font-weight: 600; font-size: 14px; margin-bottom: -2px;">Complete source code &amp; documentation</div>
-                <a href="https://github.com/matthewsmawfield/TEP-GNSS" target="_blank" rel="noopener noreferrer" style="color: #495773; font-size: 12px; text-decoration: none;">https://github.com/matthewsmawfield/TEP-GNSS</a>
+                <a href="https://github.com/matthewsmawfield/TEP-GNSS-II" target="_blank" rel="noopener noreferrer" style="color: #495773; font-size: 12px; text-decoration: none;">https://github.com/matthewsmawfield/TEP-GNSS-II</a>
             </div>
         </div>
     </div>
     
     <h3>Setup: Clone Repository <span style="background-color: rgba(73, 87, 115, 0.1); color: #2D0140; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: normal;">~1 minute</span></h3>
     <div class="error-budget">
-Command: <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px;">git clone git@github.com:matthewsmawfield/TEP-GNSS.git</code>
-        <button type="button" aria-label="Copy command" onclick="copyToClipboard('git clone git@github.com:matthewsmawfield/TEP-GNSS.git', this)" title="Copy command" style="margin-left: 6px; padding: 4px; border: 1px solid rgba(73, 87, 115, 0.2); border-radius: 4px; background: rgba(73, 87, 115, 0.05); color: #495773; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(73, 87, 115, 0.1)'; this.style.borderColor='rgba(73, 87, 115, 0.3)'" onmouseout="this.style.background='rgba(73, 87, 115, 0.05)'; this.style.borderColor='rgba(73, 87, 115, 0.2)'">
+Command: <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px;">git clone https://github.com/matthewsmawfield/TEP-GNSS-II.git</code>
+        <button type="button" aria-label="Copy command" onclick="copyToClipboard('git clone https://github.com/matthewsmawfield/TEP-GNSS-II.git', this)" title="Copy command" style="margin-left: 6px; padding: 4px; border: 1px solid rgba(73, 87, 115, 0.2); border-radius: 4px; background: rgba(73, 87, 115, 0.05); color: #495773; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(73, 87, 115, 0.1)'; this.style.borderColor='rgba(73, 87, 115, 0.3)'" onmouseout="this.style.background='rgba(73, 87, 115, 0.05)'; this.style.borderColor='rgba(73, 87, 115, 0.2)'">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
             </svg>
@@ -42,32 +42,32 @@ Command: <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; bor
         });
     }
     </script>
-    <p>Purpose: Obtain the full analysis code locally to run the 25-year long-baseline pipeline and reproduce results.</p>
+    <p>Enter <code>cd TEP-GNSS-II</code> and run <code>python -m pip install -r requirements.txt</code> in a Python 3.11 environment. Run the commands below from the repository root.</p>
 
-    <h3>Complete 5-Step Pipeline</h3>
-    <p>Sequential processing from raw GNSS products to comprehensive temporal analysis:</p>
+    <h3>Five-step CODE analysis</h3>
+    <p>The driver runs Steps 1.1 through 2.2 in sequence. The default output namespace is <code>code_longspan_2000_2025</code>. For the separate draconitic check on the published daily series, run <code>python scripts/steps/step_2_8_draconitic_falsification.py</code>.</p>
     
     <h4>Execution Commands <span style="background-color: rgba(73, 87, 115, 0.1); color: #2D0140; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: normal;">Primary Options</span></h4>
     <div class="error-budget" style="margin: 15px 0;">
         <p style="margin: 5px 0; font-size: 13px;"><strong>Complete pipeline (default 2000-2025):</strong></p>
-        <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px;">python scripts/code_longspan/code_longspan_steps_1_1_to_2_2.py</code>
-        <button type="button" aria-label="Copy command" onclick="copyToClipboard('python scripts/code_longspan/code_longspan_steps_1_1_to_2_2.py', this)" title="Copy command" style="margin-left: 6px; padding: 4px; border: 1px solid rgba(73, 87, 115, 0.2); border-radius: 4px; background: rgba(73, 87, 115, 0.05); color: #495773; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(73, 87, 115, 0.1)'; this.style.borderColor='rgba(73, 87, 115, 0.3)'" onmouseout="this.style.background='rgba(73, 87, 115, 0.05)'; this.style.borderColor='rgba(73, 87, 115, 0.2)'">
+        <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px;">python scripts/steps/code_longspan_steps_1_1_to_2_2.py</code>
+        <button type="button" aria-label="Copy command" onclick="copyToClipboard('python scripts/steps/code_longspan_steps_1_1_to_2_2.py', this)" title="Copy command" style="margin-left: 6px; padding: 4px; border: 1px solid rgba(73, 87, 115, 0.2); border-radius: 4px; background: rgba(73, 87, 115, 0.05); color: #495773; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(73, 87, 115, 0.1)'; this.style.borderColor='rgba(73, 87, 115, 0.3)'" onmouseout="this.style.background='rgba(73, 87, 115, 0.05)'; this.style.borderColor='rgba(73, 87, 115, 0.2)'">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
             </svg>
         </button><br>
         <br>
         <p style="margin: 5px 0; font-size: 13px;"><strong>Custom date range:</strong></p>
-        <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px;">python scripts/code_longspan/code_longspan_steps_1_1_to_2_2.py --date-start 2000-03-01 --date-end 2025-06-30</code>
-        <button type="button" aria-label="Copy command" onclick="copyToClipboard('python scripts/code_longspan/code_longspan_steps_1_1_to_2_2.py --date-start 2000-03-01 --date-end 2025-06-30', this)" title="Copy command" style="margin-left: 6px; padding: 4px; border: 1px solid rgba(73, 87, 115, 0.2); border-radius: 4px; background: rgba(73, 87, 115, 0.05); color: #495773; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(73, 87, 115, 0.1)'; this.style.borderColor='rgba(73, 87, 115, 0.3)'" onmouseout="this.style.background='rgba(73, 87, 115, 0.05)'; this.style.borderColor='rgba(73, 87, 115, 0.2)'">
+        <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px;">python scripts/steps/code_longspan_steps_1_1_to_2_2.py --date-start 2000-03-01 --date-end 2025-06-30</code>
+        <button type="button" aria-label="Copy command" onclick="copyToClipboard('python scripts/steps/code_longspan_steps_1_1_to_2_2.py --date-start 2000-03-01 --date-end 2025-06-30', this)" title="Copy command" style="margin-left: 6px; padding: 4px; border: 1px solid rgba(73, 87, 115, 0.2); border-radius: 4px; background: rgba(73, 87, 115, 0.05); color: #495773; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(73, 87, 115, 0.1)'; this.style.borderColor='rgba(73, 87, 115, 0.3)'" onmouseout="this.style.background='rgba(73, 87, 115, 0.05)'; this.style.borderColor='rgba(73, 87, 115, 0.2)'">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
             </svg>
         </button><br>
         <br>
         <p style="margin: 5px 0; font-size: 13px;"><strong>View all options:</strong></p>
-        <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px;">python scripts/code_longspan/code_longspan_steps_1_1_to_2_2.py --help</code>
-        <button type="button" aria-label="Copy command" onclick="copyToClipboard('python scripts/code_longspan/code_longspan_steps_1_1_to_2_2.py --help', this)" title="Copy command" style="margin-left: 6px; padding: 4px; border: 1px solid rgba(73, 87, 115, 0.2); border-radius: 4px; background: rgba(73, 87, 115, 0.05); color: #495773; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(73, 87, 115, 0.1)'; this.style.borderColor='rgba(73, 87, 115, 0.3)'" onmouseout="this.style.background='rgba(73, 87, 115, 0.05)'; this.style.borderColor='rgba(73, 87, 115, 0.2)'">
+        <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px;">python scripts/steps/code_longspan_steps_1_1_to_2_2.py --help</code>
+        <button type="button" aria-label="Copy command" onclick="copyToClipboard('python scripts/steps/code_longspan_steps_1_1_to_2_2.py --help', this)" title="Copy command" style="margin-left: 6px; padding: 4px; border: 1px solid rgba(73, 87, 115, 0.2); border-radius: 4px; background: rgba(73, 87, 115, 0.05); color: #495773; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(73, 87, 115, 0.1)'; this.style.borderColor='rgba(73, 87, 115, 0.3)'" onmouseout="this.style.background='rgba(73, 87, 115, 0.05)'; this.style.borderColor='rgba(73, 87, 115, 0.2)'">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
             </svg>
@@ -90,7 +90,7 @@ Command: <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; bor
                 <li><strong>Station Network:</strong> 474 unique GNSS receivers</li>
                 <li><strong>Pair Analysis:</strong> 165,189,605 station-pair observations</li>
                 <li><strong>Long-Period Detection:</strong> 18.6-year nutation, Chandler wobble (433-day)</li>
-                <li><strong>Planetary Events:</strong> 56 significant detections (19 Bonferroni-corrected; 28 BY-FDR, 38 BH-FDR, primary ±120-day window)</li>
+                <li><strong>Planetary Events:</strong> 56 nominal free-centre candidates (±120-day window); matched fixed-centre opposition controls are null</li>
                 <li><strong>Validation Framework:</strong> Cross-centre consistency (Paper 1) + 25.3-year aggregate consistency + Monte Carlo surrogate testing</li>
             </ul>
         </div>
@@ -104,7 +104,7 @@ Command: <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; bor
         <li><strong>RAM:</strong> 32GB+ minimum, 64GB+ recommended for large dataset processing</li>
         <li><strong>Storage:</strong> 100GB+ available (15-20 GB for pair-level data, rest for outputs)</li>
         <li><strong>Network:</strong> Internet access for GNSS data download from IGS servers</li>
-        <li><strong>Python:</strong> 3.8+ with required packages (automated installation)</li>
+        <li><strong>Python:</strong> 3.11 with the dependencies in requirements.txt</li>
     </ul>
     
     <p style="margin: 10px 0; font-size: 13px; color: #666;">Recommended system: 32+ cores, 64GB+ RAM, 100GB+ storage</p>
@@ -125,17 +125,17 @@ Command: <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; bor
 
 <div style="background-color: rgba(73, 87, 115, 0.08); padding: 15px; margin: 20px 0; border-radius: 4px;">
     <h3 style="margin-top: 0; color: #2D0140;">Citation and Access</h3>
-    <p><strong>Repository:</strong> <a href="https://github.com/matthewsmawfield/TEP-GNSS" target="_blank" rel="noopener noreferrer" style="color: #495773;">https://github.com/matthewsmawfield/TEP-GNSS</a></p>
-    <p><strong>License:</strong> MIT License - Open source with attribution requirements</p>
+    <p><strong>Repository:</strong> <a href="https://github.com/matthewsmawfield/TEP-GNSS-II" target="_blank" rel="noopener noreferrer" style="color: #495773;">https://github.com/matthewsmawfield/TEP-GNSS-II</a></p>
+    <p><strong>License:</strong> Creative Commons Attribution 4.0 International</p>
     <p><strong>Data Access:</strong> GNSS clock products from CODE analysis centre via IGS FTP servers</p>
     <p><strong>Documentation:</strong> Complete analysis code, usage examples, validation reports, and analysis results</p>
-    <p><strong>Dependencies:</strong> Python 3.8+, NumPy, SciPy, Pandas, Matplotlib, AstroPy (automated installation)</p>
+    <p><strong>Dependencies:</strong> Python 3.11 with the dependencies in requirements.txt</p>
 </div>
 
 <h2>Supplementary Materials</h2>
 
 <h3>Supplementary Table S1: Multi-Resolution Convergence Analysis</h3>
-<p style="font-size: 13px; margin-bottom: 15px;">Verification of directional-search stability across four grid resolutions to demonstrate robustness and rule out resolution-dependent artifacts. The p-values are directional-rank statistics within the observed dataset; global sky-search surrogate significance has not yet been computed.</p>
+<p style="font-size: 13px; margin-bottom: 15px;">Verification of directional-search coordinate stability across four grid resolutions. Full-sky look-elsewhere calibration across 100,000 autocorrelation-preserving FFT phase-randomized surrogates (Step 2.5) returns scan-corrected p = 0.882 (surrogate 95th percentile r = 0.935), confirming that the grid scan provides descriptive annual-phase localization rather than a standalone p &lt; 10⁻⁵ detection.</p>
 
 <div style="overflow-x: auto; margin: 20px 0;">
     <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
@@ -191,7 +191,7 @@ Command: <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; bor
     </table>
 </div>
 
-<p style="font-size: 13px; margin-top: 15px;"><strong>Interpretation:</strong> Results converge monotonically across a 93-fold range in grid density with diminishing returns (+5.14% → +0.05% → +0.38%), indicating asymptotic approach to a correlation limit. The marginal 0.38% improvement at 1° resolution despite 6× more grid points (10,585 → 65,341) confirms convergence. All four resolutions identify the same in-ecliptic direction near the aphelion velocity tangent — not the CMB dipole or Solar Apex — with best-fit locations showing stability (RA: 0°→10°→7°→6°; Dec: 0°→+5°→+5°→+4°). The 5° resolution captures 99.6% of the achievable correlation while remaining computationally efficient and consistent with standard practice in cosmological frame studies (Planck ~10°; WMAP ~5-10°). The 1° ultra-high resolution analysis (65,341 directions) provides additional verification and is used for publication figures. The systematic monotonic improvement with finer resolution, combined with asymptotic convergence and location stability, indicates the signal is robust rather than a numerical artifact. CMB separation remains ~158–166° across all resolutions (the dipole-anchored template anti-correlates), while Solar Apex separation remains consistently high (~90°), inconsistent with both fixed-frame hypotheses.</p>
+<p style="font-size: 13px; margin-top: 15px;"><strong>Interpretation:</strong> Results converge monotonically across a 93-fold range in grid density with diminishing returns (+5.14% → +0.05% → +0.38%), indicating asymptotic approach to a correlation limit. The marginal 0.38% improvement at 1° resolution despite 6× more grid points (10,585 → 65,341) confirms convergence. All four resolutions identify the same in-ecliptic direction near the aphelion velocity tangent — ~18° from the CMB antipode, far from the Solar Apex — with best-fit locations showing stability (RA: 0°→10°→7°→6°; Dec: 0°→+5°→+5°→+4°). The 5° resolution captures 99.6% of the achievable correlation while remaining computationally efficient and consistent with standard practice in cosmological frame studies (Planck ~10°; WMAP ~5-10°). The 1° ultra-high resolution analysis (65,341 directions) provides additional verification and is used for publication figures. The systematic monotonic improvement with finer resolution, combined with asymptotic convergence and location stability, indicates the signal is robust rather than a numerical artifact. CMB-apex separation remains ~158–166° across all resolutions (at the physical 369.82 km/s dipole speed, the CMB-apex template gives r = −0.257, and Step 2.10's GLOBAL-only ΔAIC = −8.40 fails Southern hemisphere controls at ΔAIC = +8.25), while Solar Apex separation remains consistently high (~90°), inconsistent with the galactic hypothesis.</p>
 
 <div style="margin: 20px 0; padding: 15px; background: rgba(73, 87, 115, 0.05); border: 1px solid #495773; border-radius: 4px;">
     <h4 style="margin-top: 0; color: #220126;">Convergence Assessment</h4>
@@ -199,8 +199,8 @@ Command: <code style="background: rgba(73, 87, 115, 0.08); padding: 2px 6px; bor
         <li><strong>Monotonic Improvement:</strong> r increases systematically across 93-fold grid density range (0.707 → 0.744 → 0.744 → 0.746)</li>
         <li><strong>Asymptotic Convergence:</strong> Improvement pattern shows diminishing returns (+5.14% → +0.05% → +0.38%), confirming approach to physical limit</li>
         <li><strong>Location Stability:</strong> Best-fit coordinates are stable across all resolutions (RA: 0°→10°→7°→6°; Dec: 0°→+5°→+5°→+4°)</li>
-        <li><strong>Direction Consistency:</strong> All four resolutions recover the same in-ecliptic direction ~160° from the CMB dipole and ~6° from the aphelion velocity tangent; Solar Apex remains ~90° away</li>
-        <li><strong>Statistical Significance:</strong> All resolutions give directional-rank p $\lt$ 0.001. These values quantify directional preference within the tested scan; global sky-scan significance is a separate statistic.</li>
+        <li><strong>Direction Consistency:</strong> All four resolutions recover the same in-ecliptic direction ~160° from the CMB apex (~18° from its antipode) and ~6° from the aphelion velocity tangent; Solar Apex remains ~90° away</li>
+        <li><strong>Look-Elsewhere Calibration:</strong> Rescanning the full sky across 100,000 autocorrelation-preserving FFT phase-randomized surrogates yields scan-corrected p = 0.882 (surrogate 95th percentile r = 0.935); fixed zero-free-parameter aphelion-tangent r = +0.738 (top 26/65,341 grid directions on the folded seasonal curve, exact circular-shift rank 4/34).</li>
         <li><strong>Highest Resolution Verification:</strong> 1° resolution (65,341 directions) provides additional verification with the sharpest localization (RA=6°, Dec=+4°) and highest correlation (r=0.746)</li>
     </ul>
     <p style="margin: 10px 0 0 0; font-size: 12px; color: #666; font-style: italic;"><strong>Computational Cost vs. Benefit:</strong> While 1° resolution requires 24× longer processing than 5° (65,341 vs 2,701 grid points), it yields only 0.4% total correlation improvement (0.744 → 0.747), confirming 5° captures 99.6% of achievable correlation and represents optimal precision-efficiency balance for routine analysis. The 1° ultra-high resolution verification is used for final publication figures to demonstrate absolute thoroughness.</p>

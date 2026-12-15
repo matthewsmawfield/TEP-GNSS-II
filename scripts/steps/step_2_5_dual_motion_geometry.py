@@ -303,10 +303,11 @@ def geometric_validation(extracted_data, velocity_time_series):
     # For each temporal window: predict EW/NS ratio from velocity angle
     angle_analysis = []
     
-    # Calibrate anisotropy strength from observed time-average
+    # Calibrate anisotropy strength from observed time-average (parenthesized mean ratio)
     obs_sectors = extracted_data['sectors']
-    time_avg_ew_ns = (obs_sectors['E']['lambda_km'] + obs_sectors['W']['lambda_km']) / 2 / \
-                     (obs_sectors['N']['lambda_km'] + obs_sectors['S']['lambda_km']) / 2
+    ew_mean_lam = (obs_sectors['E']['lambda_km'] + obs_sectors.get('W', obs_sectors['E'])['lambda_km']) / 2.0
+    ns_mean_lam = (obs_sectors['N']['lambda_km'] + obs_sectors.get('S', obs_sectors['N'])['lambda_km']) / 2.0
+    time_avg_ew_ns = ew_mean_lam / ns_mean_lam
     
     print_status(f"  Time-averaged EW/NS ratio: {time_avg_ew_ns:.3f}", "INFO")
     
@@ -418,16 +419,18 @@ def compare_background_models(temporal_data, best_fit_ra, best_fit_dec):
     speeds = np.array([w['orbital_speed_kms'] for w in temporal_data])
     obs_ratios = np.array([w['ew_ns_ratio'] for w in temporal_data])
     
-    # CMB Dipole direction (Planck 2018)
+    # CMB Dipole direction & physical speed (Planck 2018)
     CMB_RA = 167.94
     CMB_DEC = -6.94
+    CMB_SPEED_KMS = 369.82
     
-    # Backgrounds to test
+    # Backgrounds to test (each evaluated at its physical speed, plus explicit 20 km/s toy comparator)
     backgrounds = [
-        {'name': 'Solar Apex', 'ra': SOLAR_APEX_RA_DEG, 'dec': SOLAR_APEX_DEC_DEG},
-        {'name': 'Best Fit (Grid Search)', 'ra': best_fit_ra, 'dec': best_fit_dec},
-        {'name': 'CMB Dipole', 'ra': CMB_RA, 'dec': CMB_DEC},
-        {'name': 'Null (Orbital Only)', 'ra': 0, 'dec': 90}  # Point to pole (minimal effect)
+        {'name': 'Solar Apex', 'ra': SOLAR_APEX_RA_DEG, 'dec': SOLAR_APEX_DEC_DEG, 'speed': SOLAR_APEX_SPEED_KMS},
+        {'name': 'Best Fit (Grid Search)', 'ra': best_fit_ra, 'dec': best_fit_dec, 'speed': SOLAR_APEX_SPEED_KMS},
+        {'name': 'CMB Dipole', 'ra': CMB_RA, 'dec': CMB_DEC, 'speed': CMB_SPEED_KMS},
+        {'name': 'CMB Direction (20 km/s toy)', 'ra': CMB_RA, 'dec': CMB_DEC, 'speed': SOLAR_APEX_SPEED_KMS},
+        {'name': 'Null (Orbital Only)', 'ra': 0, 'dec': 90, 'speed': SOLAR_APEX_SPEED_KMS},
     ]
     
     results = {}
@@ -441,7 +444,7 @@ def compare_background_models(temporal_data, best_fit_ra, best_fit_dec):
                 day, speed,
                 background_ra=bg['ra'],
                 background_dec=bg['dec'],
-                background_speed=SOLAR_APEX_SPEED_KMS
+                background_speed=bg['speed']
             )
             
             # Predictor: cos(declination) - same as grid search
@@ -460,6 +463,7 @@ def compare_background_models(temporal_data, best_fit_ra, best_fit_dec):
         results[bg['name']] = {
             'ra': float(bg['ra']),
             'dec': float(bg['dec']),
+            'background_speed_kms': float(bg['speed']),
             'r': float(r),
             'p': float(p),
             'r_squared': float(r**2),
@@ -878,79 +882,152 @@ def calculate_bootstrap_confidence(obs_ratios, preds, n_bootstrap=1000, confiden
 
 
 def permutation_test_alignment(obs_ratios, earth_vectors, best_ra, best_dec,
-                               n_permutations=10000, random_seed=42):
+                               n_permutations=5000, random_seed=42):
     """
-    Directional-rank test: Is the observed best-fit direction stronger than random directions?
-    
-    Tests the null hypothesis that the best-fit direction is no better than
-    a random direction in the sky.
-    
-    Args:
-        obs_ratios: Observed EW/NS ratios
-        earth_vectors: Pre-calculated Earth orbital vectors
-        best_ra: Best-fit RA (degrees)
-        best_dec: Best-fit Dec (degrees)
-        n_permutations: Number of random directions to test
-    
-    Returns:
-        Dict with p-value and distribution statistics
+    Calibrated directional-specificity and look-elsewhere-corrected surrogate suite.
+
+    Separates three distinct statistical questions:
+    1. Fixed zero-free-parameter aphelion-velocity tangent (RA=11.9 deg, Dec=+5.1 deg)
+       and pure orbital-speed magnitude |v_orb|, calibrated via exact circular phase shifts
+       and autocorrelation-preserving FFT phase-randomized surrogates.
+    2. Full-sky scan-maximum look-elsewhere calibration: rescanning the 5-degree sky grid
+       on every autocorrelation-preserving FFT surrogate.
+    3. Legacy fixed-series random-direction rank (explicitly flagged as descriptive
+       geometric specificity only, NOT a valid scan-corrected p-value).
     """
-    print_status(f"  Running permutation test ({n_permutations} samples)...", "INFO")
-    
-    # Calculate correlation for best fit
-    ra_rad = np.radians(best_ra)
-    dec_rad = np.radians(best_dec)
-    vg_x = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.cos(ra_rad)
-    vg_y = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.sin(ra_rad)
-    vg_z = SOLAR_APEX_SPEED_KMS * np.sin(dec_rad)
-    
-    vn_x = earth_vectors[:, 0] + vg_x
-    vn_y = earth_vectors[:, 1] + vg_y
-    vn_z = earth_vectors[:, 2] + vg_z
-    vn_mag = np.sqrt(vn_x**2 + vn_y**2 + vn_z**2)
-    vn_dec_rad = np.arcsin(vn_z / vn_mag)
-    best_preds = np.cos(vn_dec_rad)
-    
-    r_best = np.corrcoef(best_preds, obs_ratios)[0, 1]
-    
-    # Generate random directions and test
-    random_rs = []
+    print_status(f"  Running calibrated surrogate & LEE scan tests ({n_permutations} surrogates)...", "INFO")
+
+    obs = np.asarray(obs_ratios, dtype=float)
+    n = len(obs)
+    obs_c = obs - obs.mean()
+    obs_u = obs_c / np.linalg.norm(obs_c)
+
+    def _cos_dec_template(ra_deg, dec_deg, speed_kms):
+        ra_rad = np.radians(ra_deg)
+        dec_rad = np.radians(dec_deg)
+        vg = speed_kms * np.array([
+            np.cos(dec_rad) * np.cos(ra_rad),
+            np.cos(dec_rad) * np.sin(ra_rad),
+            np.sin(dec_rad),
+        ])
+        vn = earth_vectors + vg[None, :]
+        vn_mag = np.linalg.norm(vn, axis=1)
+        return np.cos(np.arcsin(vn[:, 2] / vn_mag))
+
+    best_preds = _cos_dec_template(best_ra, best_dec, SOLAR_APEX_SPEED_KMS)
+    r_best = float(np.corrcoef(best_preds, obs)[0, 1])
+
+    # Fixed zero-free-parameter aphelion-velocity tangent (RA=11.9 deg, Dec=+5.1 deg)
+    aph_preds = _cos_dec_template(11.9, 5.1, SOLAR_APEX_SPEED_KMS)
+    r_aph = float(np.corrcoef(aph_preds, obs)[0, 1])
+    aph_c = aph_preds - aph_preds.mean()
+    aph_u = aph_c / np.linalg.norm(aph_c)
+
+    # Pure orbital-speed magnitude
+    v_orb = np.linalg.norm(earth_vectors, axis=1)
+    r_vorb = float(np.corrcoef(v_orb, obs)[0, 1])
+    v_c = v_orb - v_orb.mean()
+    v_u = v_c / np.linalg.norm(v_c)
+
+    # Precompute 5-degree full-sky scan matrix for true LEE calibration
+    ras = np.arange(0.0, 360.0, 5.0)
+    decs = np.arange(-90.0, 91.0, 5.0)
+    grid_rows = []
+    for ra in ras:
+        for dec in decs:
+            p = _cos_dec_template(ra, dec, SOLAR_APEX_SPEED_KMS)
+            pc = p - p.mean()
+            norm = np.linalg.norm(pc)
+            if norm > 0:
+                grid_rows.append(pc / norm)
+    G = np.asarray(grid_rows, dtype=float)
+    r_scan_5deg = float(np.max(G @ obs_u))
+
+    # Exact circular-shift ranks over all n seasonal bins
+    shifts_aph = [float(np.corrcoef(aph_preds, np.roll(obs, s))[0, 1]) for s in range(n)]
+    shifts_vorb = [float(np.corrcoef(v_orb, np.roll(obs, s))[0, 1]) for s in range(n)]
+    circ_aph_ge = int(sum(x >= r_aph - 1e-12 for x in shifts_aph))
+    circ_vorb_le = int(sum(x <= r_vorb + 1e-12 for x in shifts_vorb))
+
+    # Autocorrelation-preserving FFT phase-randomized surrogates
     rng = np.random.default_rng(random_seed)
-    
-    for _ in range(n_permutations):
-        # Random point on sphere
-        rand_ra = rng.uniform(0, 360)
-        rand_dec = np.degrees(np.arcsin(rng.uniform(-1, 1)))
-        
-        ra_rad = np.radians(rand_ra)
-        dec_rad = np.radians(rand_dec)
-        vg_x = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.cos(ra_rad)
-        vg_y = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.sin(ra_rad)
-        vg_z = SOLAR_APEX_SPEED_KMS * np.sin(dec_rad)
-        
-        vn_x = earth_vectors[:, 0] + vg_x
-        vn_y = earth_vectors[:, 1] + vg_y
-        vn_z = earth_vectors[:, 2] + vg_z
-        vn_mag = np.sqrt(vn_x**2 + vn_y**2 + vn_z**2)
-        vn_dec_rad = np.arcsin(vn_z / vn_mag)
-        rand_preds = np.cos(vn_dec_rad)
-        
-        r_rand = np.corrcoef(rand_preds, obs_ratios)[0, 1]
-        random_rs.append(abs(r_rand))  # Use absolute value for two-tailed test
-    
-    # Reproducible finite-Monte-Carlo plus-one estimate.
-    n_exceedances = int(np.sum(np.array(random_rs) >= abs(r_best)))
-    p_value = (n_exceedances + 1) / (n_permutations + 1)
-    
+    amps = np.abs(np.fft.rfft(obs_c))
+    surr_aph = np.empty(n_permutations)
+    surr_vorb = np.empty(n_permutations)
+    surr_scan_max = np.empty(n_permutations)
+    for i in range(n_permutations):
+        phases = rng.uniform(0.0, 2.0 * np.pi, size=len(amps))
+        phases[0] = 0.0
+        if n % 2 == 0:
+            phases[-1] = 0.0
+        s = np.fft.irfft(amps * np.exp(1j * phases), n=n)
+        s = s - s.mean()
+        s /= np.linalg.norm(s)
+        surr_aph[i] = float(aph_u @ s)
+        surr_vorb[i] = float(v_u @ s)
+        surr_scan_max[i] = float(np.max(G @ s))
+
+    p_aph_one = float((np.sum(surr_aph >= r_aph) + 1) / (n_permutations + 1))
+    p_aph_two = float((np.sum(np.abs(surr_aph) >= abs(r_aph)) + 1) / (n_permutations + 1))
+    p_vorb_one = float((np.sum(surr_vorb <= r_vorb) + 1) / (n_permutations + 1))
+    p_vorb_two = float((np.sum(np.abs(surr_vorb) >= abs(r_vorb)) + 1) / (n_permutations + 1))
+    p_scan_lee = float((np.sum(surr_scan_max >= r_scan_5deg) + 1) / (n_permutations + 1))
+
+    # Descriptive random-direction rank on the fixed seasonal curve (NOT a valid scan p-value)
+    n_desc = 10000
+    rand_rs = np.empty(n_desc)
+    for i in range(n_desc):
+        rand_ra = rng.uniform(0.0, 360.0)
+        rand_dec = np.degrees(np.arcsin(rng.uniform(-1.0, 1.0)))
+        rp = _cos_dec_template(rand_ra, rand_dec, SOLAR_APEX_SPEED_KMS)
+        rand_rs[i] = abs(float(np.corrcoef(rp, obs)[0, 1]))
+    n_desc_exceed = int(np.sum(rand_rs >= abs(r_best)))
+
     return {
         'r_observed': float(r_best),
-        'p_value': float(p_value),
-        'n_exceedances': n_exceedances,
+        'p_value': p_scan_lee,
+        'p_value_method': 'full_sky_scan_LEE_fft_phase_randomized_surrogates',
         'n_permutations': n_permutations,
         'random_seed': random_seed,
-        'random_r_mean': float(np.mean(random_rs)),
-        'random_r_std': float(np.std(random_rs)),
-        'random_r_95th': float(np.percentile(random_rs, 95))
+        'random_r_mean': float(np.mean(surr_scan_max)),
+        'random_r_std': float(np.std(surr_scan_max)),
+        'random_r_95th': float(np.percentile(surr_scan_max, 95)),
+        'full_sky_scan_lee_calibration': {
+            'r_scan_5deg_observed': r_scan_5deg,
+            'scan_corrected_p_value': p_scan_lee,
+            'surrogate_scan_max_mean': float(np.mean(surr_scan_max)),
+            'surrogate_scan_max_95th': float(np.percentile(surr_scan_max, 95)),
+            'n_surrogates': n_permutations,
+            'interpretation': (
+                'Scanning all 360 deg of RA on a single 34-bin folded annual cycle sweeps annual phase '
+                'freely, so phase-randomized annual surrogates routinely reach r~0.75-0.94 somewhere on '
+                'the sky. The scan-selected maximum is therefore not a p<1e-5 detection.'
+            ),
+        },
+        'fixed_aphelion_tangent_test': {
+            'ra_deg': 11.9,
+            'dec_deg': 5.1,
+            'speed_kms_diagnostic': SOLAR_APEX_SPEED_KMS,
+            'r_observed': r_aph,
+            'circular_shift_exact_rank_one_sided': f'{circ_aph_ge}/{n}',
+            'circular_shift_p_one_sided': float(circ_aph_ge / n),
+            'fft_surrogate_p_one_sided': p_aph_one,
+            'fft_surrogate_p_two_sided': p_aph_two,
+        },
+        'fixed_orbital_speed_test': {
+            'r_observed': r_vorb,
+            'circular_shift_exact_rank_one_sided': f'{circ_vorb_le}/{n}',
+            'circular_shift_p_one_sided': float(circ_vorb_le / n),
+            'fft_surrogate_p_one_sided': p_vorb_one,
+            'fft_surrogate_p_two_sided': p_vorb_two,
+        },
+        'legacy_directional_rank_descriptive': {
+            'is_valid_significance_test': False,
+            'n_random_directions': n_desc,
+            'n_exceedances_vs_scan_max': n_desc_exceed,
+            'random_direction_95th': float(np.percentile(rand_rs, 95)),
+            'note': 'Fixed-series sky-specificity descriptor only; invalid as a p-value for a scan-selected maximum.',
+        },
     }
 
 
@@ -972,35 +1049,52 @@ def compare_models(obs_ratios, earth_vectors, days):
     results = {}
     n = len(obs_ratios)
     
-    # Model 1: CMB Dipole (RA=168°, Dec=-7°)
+    # Model 1: Physical CMB Dipole (RA=167.94 deg, Dec=-6.94 deg, speed=369.82 km/s)
     CMB_RA = 167.94
     CMB_DEC = -6.94
+    CMB_SPEED_KMS = 369.82
     ra_rad = np.radians(CMB_RA)
     dec_rad = np.radians(CMB_DEC)
-    vg_x = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.cos(ra_rad)
-    vg_y = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.sin(ra_rad)
-    vg_z = SOLAR_APEX_SPEED_KMS * np.sin(dec_rad)
-    
+    vg_x = CMB_SPEED_KMS * np.cos(dec_rad) * np.cos(ra_rad)
+    vg_y = CMB_SPEED_KMS * np.cos(dec_rad) * np.sin(ra_rad)
+    vg_z = CMB_SPEED_KMS * np.sin(dec_rad)
+
     vn_x = earth_vectors[:, 0] + vg_x
     vn_y = earth_vectors[:, 1] + vg_y
     vn_z = earth_vectors[:, 2] + vg_z
     vn_mag = np.sqrt(vn_x**2 + vn_y**2 + vn_z**2)
     vn_dec_rad = np.arcsin(vn_z / vn_mag)
     cmb_preds = np.cos(vn_dec_rad)
-    
+
     r_cmb = np.corrcoef(cmb_preds, obs_ratios)[0, 1]
     r2_cmb = r_cmb**2
-    ss_res_cmb = np.sum((obs_ratios - cmb_preds)**2)
-    ss_tot = np.sum((obs_ratios - np.mean(obs_ratios))**2)
-    
+
     results['cmb_dipole'] = {
-        'name': 'CMB Dipole Motion',
+        'name': 'CMB Dipole Motion (physical 369.82 km/s)',
         'ra': CMB_RA,
         'dec': CMB_DEC,
+        'background_speed_kms': CMB_SPEED_KMS,
         'r': float(r_cmb),
         'r_squared': float(r2_cmb),
         'rmse': float(np.sqrt(np.mean((obs_ratios - cmb_preds)**2))),
         'variance_explained': float(r2_cmb * 100)
+    }
+
+    # Diagnostic comparator: CMB direction evaluated at Solar-apex 20 km/s toy speed
+    vg20_x = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.cos(ra_rad)
+    vg20_y = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.sin(ra_rad)
+    vg20_z = SOLAR_APEX_SPEED_KMS * np.sin(dec_rad)
+    vn20_mag = np.sqrt((earth_vectors[:, 0] + vg20_x)**2 + (earth_vectors[:, 1] + vg20_y)**2 + (earth_vectors[:, 2] + vg20_z)**2)
+    cmb20_preds = np.cos(np.arcsin((earth_vectors[:, 2] + vg20_z) / vn20_mag))
+    r_cmb20 = np.corrcoef(cmb20_preds, obs_ratios)[0, 1]
+    results['cmb_direction_20kms_toy_comparator'] = {
+        'name': 'CMB Direction at Solar-Apex Toy Speed (20 km/s)',
+        'ra': CMB_RA,
+        'dec': CMB_DEC,
+        'background_speed_kms': SOLAR_APEX_SPEED_KMS,
+        'r': float(r_cmb20),
+        'r_squared': float(r_cmb20**2),
+        'note': 'Toy 20 km/s speed comparator only; NOT the physical 369.82 km/s CMB dipole template.',
     }
     
     # Model 2: Solar Apex (RA=272°, Dec=30°)

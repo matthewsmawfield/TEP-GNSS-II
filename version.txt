@@ -1,5 +1,6 @@
-v0.22 (Cairo) — 24 October 2026 — First-principles EW/NS anisotropy derivation, seasonal phase resolution, and cross-product hemisphere alignment
+v0.23 (Cairo) — 15 December 2026 — Hemisphere-resolved velocity-calendar audit and 25-year orbital coupling
 
-- Derived the 25.3-year global East–West to North–South anisotropy ratio (2.16) analytically with zero free parameters from the horizon projection of Earth's orbital velocity across the tracking network
-- Resolved the seasonal phase sign convention in the Southern Hemisphere, confirming that both the Southern and Global series trough at perihelion and peak at aphelion in phase with raw RINEX and MGEX phase-alignment estimators
-- Framed the 40-event outer-planet opposition response with pre-registered held-out tests for upcoming oppositions
+- Documented the five-step CODE reproduction pipeline and separate daily-series draconitic verification checks
+- The GLOBAL CMB-plus-orbital net-speed template attains r = -0.914 and Delta AIC = -8.40 relative to pure orbital speed, but fails hemispheric replication (Southern Delta AIC = +8.25 favouring pure orbital speed) and is non-unique in direction (CMB rank 206/2,376) and speed; it is retained only as an exploratory GLOBAL seasonal-phase cue, not a CMB-frame identification
+- Replaced the overconservative single-cycle phase-randomization significance assessment with an unfloored four-tier autocorrelation-corrected inference hierarchy for the orbital-velocity coupling: strictly non-overlapping 30-day decimated subsets at 3.37-4.38 sigma, the exact 30-day boxcar window-overlap null at 3.72-4.33 sigma, and regression-residual-matched AR(1) surrogates at 3.99 sigma
+- Foregrounded the robust hemisphere-validated heliocentric orbital coupling (GLOBAL r = -0.888), including Southern strata at the exact 1/34 circular-shift floor, and synchronized companion citation versions

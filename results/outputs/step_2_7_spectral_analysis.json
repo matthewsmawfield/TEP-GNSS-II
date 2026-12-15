@@ -1,107 +1,1450 @@
 {
   "step": "2.7",
-  "name": "Time-Frequency Spectral Analysis",
+  "name": "Full-Sample Nutation Phase-Fold, Sensitivity Battery, and Daily Spectral Period Discrimination",
   "analysis_center": "CODE",
-  "timestamp": "2025-11-26T01:43:43.978171",
-  "execution_time_seconds": 14.100443124771118,
+  "timestamp": "2026-12-08T14:02:01.352442+00:00",
+  "execution_time_seconds": 1.975419044494629,
+  "generator_script": "scripts/steps/step_2_7_spectral_analysis.py",
+  "superseded_legacy_artifact": {
+    "file": "results/outputs/step_2_7_spectral_analysis_legacy_v016.json",
+    "sha256": "72c28efecd79c9ae261b5314701ea719cfa1afb52658a05cdf3e51663256e110",
+    "reason_superseded": "Orphaned v0.16 composite with no generator script, undocumented [0.5, 3.0] filter on an unidentified observable (not coherence), copied Step 2.2 scalars, and non-existent figure metadata. Replaced by full-sample sufficient-statistic reconstruction with 0% amplitude censorship."
+  },
   "data_summary": {
-    "n_daily_samples": 4186,
+    "n_daily_samples": 9218,
+    "total_pairs": 165189605,
     "date_range": {
-      "start": "2000-03-02T00:00:00",
-      "end": "2025-06-30T00:00:00"
+      "start": "2000-03-01",
+      "end": "2025-06-30"
     },
-    "time_span_days": 9251.0,
-    "time_span_years": 25.32785763175907
-  },
-  "periodogram_summary": {
-    "n_frequencies": 9243,
-    "period_range_days": [
-      9.999728685342124,
-      10000.0
+    "time_span_days": 9252.0,
+    "time_span_years": 25.3305954825462,
+    "n_missing_calendar_days": 35,
+    "missing_date_range": [
+      "2022-11-27",
+      "2022-12-31"
     ],
-    "top_5_peaks": [],
-    "fap_thresholds": {
-      "fap_0.01": 0.007258354908095072,
-      "fap_0.001": 0.00838737324262563,
-      "fap_0.0001": 0.009508656024987613
+    "amplitude_censorship_applied": false
+  },
+  "daily_sufficient_statistics_provenance": {
+    "n_observed_days": 9218,
+    "date_start": "2000-03-01",
+    "date_end": "2025-06-30",
+    "calendar_span_days": 9253,
+    "n_missing_calendar_days": 35,
+    "missing_date_range": [
+      "2022-11-27",
+      "2022-12-31"
+    ],
+    "total_pairs_reconstructed": 165189605,
+    "step_2_2_target_pairs": 165189605,
+    "exact_pair_match": true,
+    "pair_weighted_mean_coherence": 0.007921539471794359,
+    "overlap_conflicts": 0,
+    "unaligned_events_remaining": 0,
+    "amplitude_censorship_applied": false,
+    "n_days_removed": 0,
+    "pct_days_removed": 0.0,
+    "source_step_2_2_file": "results/outputs/step_2_2_geospatial_temporal_analysis_code.json",
+    "source_step_2_2_sha256": "5fb28b06a856b3764012753ad42f7437f9931044a38859ec75e9e416faf533cc",
+    "daily_table_sha256": "1a7642baecd5ca52e736e28d9663c24b154fafff6eb690aed879c09d55009a54"
+  },
+  "pair_phase_fold_crosscheck": {
+    "step_2_2_exact_reproduction": {
+      "semiannual_182p6_archived_r2": 0.9037449748816058,
+      "semiannual_182p6_reconstructed_left_r2": 0.9037449665512111,
+      "semiannual_182p6_abs_diff": 8.33039470737873e-09,
+      "main_6798p4_archived_r2": 0.640719384394548,
+      "main_6798p4_reconstructed_left_r2": 0.6408018815041066,
+      "main_6798p4_abs_diff": 8.249710955854361e-05,
+      "annual_365p25_archived_r2": 0.018177784877020375,
+      "annual_365p25_reconstructed_left_r2": 0.01817775945314659,
+      "annual_365p25_abs_diff": 2.5423873784014006e-08
+    },
+    "semiannual_physical_182p625d": {
+      "period_days": 182.625,
+      "weight_mode": "pair_weighted",
+      "include_lowest": true,
+      "n_bins": 12,
+      "total_pairs_covered": 165189605,
+      "fit_exact_circular_phase": {
+        "r_squared": 0.92605759483317,
+        "amplitude": 0.0015000556794889574,
+        "amplitude_se": 0.0001412908659436673,
+        "phase_offset_rad": -0.4649524231874725,
+        "phase_offset_deg": -26.639811523022768,
+        "baseline": 0.007937970341742963,
+        "f_statistic": 56.358177250889064,
+        "p_value_f_test": 8.128699679791616e-06,
+        "cos_coef": 0.001340814117399827,
+        "sin_coef": 0.000672595379220227,
+        "amplitude_deconvolved": 0.001517325900008506,
+        "mean_bin_resultant_length": 0.9886179887132673
+      },
+      "fit_left_edge_legacy": {
+        "r_squared": 0.9260364528808753,
+        "amplitude": 0.0014996019785178411,
+        "amplitude_se": 0.00014126987926843794,
+        "phase_offset_rad": -0.20426971207903724,
+        "phase_offset_deg": -11.703792384481327,
+        "baseline": 0.007937629674545464,
+        "f_statistic": 56.34078137507876,
+        "p_value_f_test": 8.139163792586053e-06,
+        "cos_coef": 0.0014684243327303102,
+        "sin_coef": 0.0003041974244140914
+      },
+      "fit_bin_center": {
+        "r_squared": 0.9260364528808754,
+        "amplitude": 0.0014996019785178413,
+        "amplitude_se": 0.00014126987926843786,
+        "phase_offset_rad": -0.4660690998781866,
+        "phase_offset_deg": -26.703792384481325,
+        "baseline": 0.007937629674545464,
+        "f_statistic": 56.34078137507881,
+        "p_value_f_test": 8.139163792586024e-06,
+        "cos_coef": 0.0013396569000259974,
+        "sin_coef": 0.0006738883321347527
+      },
+      "fit_pair_weighted_bins_exact": {
+        "r_squared": 0.9252853981402313,
+        "amplitude": 0.0015004528923886202,
+        "amplitude_se": 0.0001421301957429777,
+        "phase_offset_rad": -0.4649396575527454,
+        "phase_offset_deg": -26.6390801060301,
+        "baseline": 0.007939290492801858,
+        "f_statistic": 55.7291906533346,
+        "p_value_f_test": 8.517746080618113e-06,
+        "cos_coef": 0.0013411777516008716,
+        "sin_coef": 0.0006727563607192481
+      },
+      "fit_pair_weighted_bins_left": {
+        "r_squared": 0.9252567902911283,
+        "amplitude": 0.001499984517103475,
+        "amplitude_se": 0.00014211403417957875,
+        "phase_offset_rad": -0.2042589038522983,
+        "phase_offset_deg": -11.703173118705164,
+        "baseline": 0.007938943369677615,
+        "f_statistic": 55.706138022807785,
+        "p_value_f_test": 8.532432229426054e-06,
+        "cos_coef": 0.0014688022066915464,
+        "sin_coef": 0.0003042591480435532
+      },
+      "permutation_validation_exact": {
+        "n_permutations": 100000,
+        "seed": 20261204,
+        "unit_shuffled": "12 phase-bin means (not daily time series)",
+        "n_exceedances": 12,
+        "p_value_empirical": 0.00012999870001299986,
+        "null_p95_r2": 0.5084927134318529,
+        "null_p99_r2": 0.7103589155362839
+      },
+      "bins": [
+        {
+          "phase_bin": 0,
+          "phase_left_deg": 0.0,
+          "phase_center_deg": 15.0,
+          "phase_mean_deg": 14.940539278830425,
+          "phase_mean_rad": 0.26076160243913005,
+          "resultant_length": 0.9885464284335953,
+          "mean_coherence": 0.009412783783124365,
+          "n_pairs": 13321125,
+          "n_days": 762
+        },
+        {
+          "phase_bin": 1,
+          "phase_left_deg": 30.0,
+          "phase_center_deg": 45.0,
+          "phase_mean_deg": 45.06851534022994,
+          "phase_mean_rad": 0.786593981672585,
+          "resultant_length": 0.9884435640174459,
+          "mean_coherence": 0.009090840227424186,
+          "n_pairs": 13495589,
+          "n_days": 763
+        },
+        {
+          "phase_bin": 2,
+          "phase_left_deg": 60.0,
+          "phase_center_deg": 75.0,
+          "phase_mean_deg": 75.00823514649372,
+          "phase_mean_rad": 1.3091406694164467,
+          "resultant_length": 0.9886159647177759,
+          "mean_coherence": 0.008868835129936005,
+          "n_pairs": 14126952,
+          "n_days": 762
+        },
+        {
+          "phase_bin": 3,
+          "phase_left_deg": 90.0,
+          "phase_center_deg": 105.0,
+          "phase_mean_deg": 104.94270754748324,
+          "phase_mean_rad": 1.8315957726610859,
+          "resultant_length": 0.9886769859764162,
+          "mean_coherence": 0.008937862510899841,
+          "n_pairs": 14058795,
+          "n_days": 762
+        },
+        {
+          "phase_bin": 4,
+          "phase_left_deg": 120.0,
+          "phase_center_deg": 135.0,
+          "phase_mean_deg": 134.9490793787792,
+          "phase_mean_rad": 2.355305757694881,
+          "resultant_length": 0.9886179014341338,
+          "mean_coherence": 0.00723641829876338,
+          "n_pairs": 14009597,
+          "n_days": 774
+        },
+        {
+          "phase_bin": 5,
+          "phase_left_deg": 150.0,
+          "phase_center_deg": 165.0,
+          "phase_mean_deg": 164.9468439305419,
+          "phase_mean_rad": 2.878865517361181,
+          "resultant_length": 0.9886075026022506,
+          "mean_coherence": 0.006522586483544271,
+          "n_pairs": 13945218,
+          "n_days": 777
+        },
+        {
+          "phase_bin": 6,
+          "phase_left_deg": 180.0,
+          "phase_center_deg": 195.0,
+          "phase_mean_deg": 195.04588631456383,
+          "phase_mean_rad": 3.404192908659687,
+          "resultant_length": 0.9885749726500158,
+          "mean_coherence": 0.006206630694947649,
+          "n_pairs": 14014476,
+          "n_days": 778
+        },
+        {
+          "phase_bin": 7,
+          "phase_left_deg": 210.0,
+          "phase_center_deg": 225.0,
+          "phase_mean_deg": 225.03775733213178,
+          "phase_mean_rad": 3.92764980674971,
+          "resultant_length": 0.9885986438367876,
+          "mean_coherence": 0.006871790437224276,
+          "n_pairs": 14049604,
+          "n_days": 776
+        },
+        {
+          "phase_bin": 8,
+          "phase_left_deg": 240.0,
+          "phase_center_deg": 255.0,
+          "phase_mean_deg": 255.01693141721694,
+          "phase_mean_rad": 4.450885101563005,
+          "resultant_length": 0.9886802867239416,
+          "mean_coherence": 0.007117323683925594,
+          "n_pairs": 13980324,
+          "n_days": 773
+        },
+        {
+          "phase_bin": 9,
+          "phase_left_deg": 270.0,
+          "phase_center_deg": 285.0,
+          "phase_mean_deg": 284.79553811117836,
+          "phase_mean_rad": 4.970619835029055,
+          "resultant_length": 0.9886722585055276,
+          "mean_coherence": 0.007625380630759987,
+          "n_pairs": 13796353,
+          "n_days": 773
+        },
+        {
+          "phase_bin": 10,
+          "phase_left_deg": 300.0,
+          "phase_center_deg": 315.0,
+          "phase_mean_deg": 315.0250898284929,
+          "phase_mean_rad": 5.4982250438981,
+          "resultant_length": 0.9885604940394647,
+          "mean_coherence": 0.00809052819644532,
+          "n_pairs": 13305508,
+          "n_days": 763
+        },
+        {
+          "phase_bin": 11,
+          "phase_left_deg": 330.0,
+          "phase_center_deg": 345.0,
+          "phase_mean_deg": 344.85711550821446,
+          "phase_mean_rad": 6.01889211454874,
+          "resultant_length": 0.9888208616218541,
+          "mean_coherence": 0.00927057601755068,
+          "n_pairs": 13086064,
+          "n_days": 755
+        }
+      ]
+    },
+    "semiannual_legacy_182p6d": {
+      "period_days": 182.6,
+      "weight_mode": "pair_weighted",
+      "include_lowest": false,
+      "n_bins": 12,
+      "total_pairs_covered": 165189605,
+      "fit_exact_circular_phase": {
+        "r_squared": 0.9040190347880612,
+        "amplitude": 0.0015474964852347556,
+        "amplitude_se": 0.00016807872119935298,
+        "phase_offset_rad": -0.4987449382704572,
+        "phase_offset_deg": -28.575980016409968,
+        "baseline": 0.00793912426797102,
+        "f_statistic": 42.384296173344396,
+        "p_value_f_test": 2.6292568165445557e-05,
+        "cos_coef": 0.0013589860022074252,
+        "sin_coef": 0.0007402043080246169,
+        "amplitude_deconvolved": 0.0015653000264325063,
+        "mean_bin_resultant_length": 0.9886261158262886
+      },
+      "fit_left_edge_legacy": {
+        "r_squared": 0.9037449665512111,
+        "amplitude": 0.0015469408125256827,
+        "amplitude_se": 0.0001682833781955845,
+        "phase_offset_rad": -0.2381416772329799,
+        "phase_offset_deg": -13.644513031616434,
+        "baseline": 0.007937345931522222,
+        "f_statistic": 42.250801893328074,
+        "p_value_f_test": 2.663210667329302e-05,
+        "cos_coef": 0.0015032830885304742,
+        "sin_coef": 0.00036491894058255996
+      },
+      "fit_bin_center": {
+        "r_squared": 0.9037449665512111,
+        "amplitude": 0.0015469408125256831,
+        "amplitude_se": 0.00016828337819558444,
+        "phase_offset_rad": -0.49994106503212904,
+        "phase_offset_deg": -28.644513031616416,
+        "baseline": 0.007937345931522222,
+        "f_statistic": 42.2508018933281,
+        "p_value_f_test": 2.6632106673292953e-05,
+        "cos_coef": 0.0013576119876937797,
+        "sin_coef": 0.0007415629227029659
+      },
+      "fit_pair_weighted_bins_exact": {
+        "r_squared": 0.9026284844737817,
+        "amplitude": 0.0015471887527291205,
+        "amplitude_se": 0.00016939612148605924,
+        "phase_offset_rad": -0.5005493305247374,
+        "phase_offset_deg": -28.67936407716632,
+        "baseline": 0.007939683016546076,
+        "f_statistic": 41.7147474616263,
+        "p_value_f_test": 2.8050698684846314e-05,
+        "cos_coef": 0.0013573781921035976,
+        "sin_coef": 0.0007425075623675899
+      },
+      "fit_pair_weighted_bins_left": {
+        "r_squared": 0.9023507895600028,
+        "amplitude": 0.0015466057730371097,
+        "amplitude_se": 0.00016959731611238592,
+        "phase_offset_rad": -0.23993913115143486,
+        "phase_offset_deg": -13.747499555013155,
+        "baseline": 0.007937893399746182,
+        "f_statistic": 41.583321920612214,
+        "p_value_f_test": 2.8412491076129788e-05,
+        "cos_coef": 0.0015022992940453442,
+        "sin_coef": 0.00036754081175098996
+      },
+      "permutation_validation_exact": {
+        "n_permutations": 100000,
+        "seed": 20261205,
+        "unit_shuffled": "12 phase-bin means (not daily time series)",
+        "n_exceedances": 19,
+        "p_value_empirical": 0.0001999980000199998,
+        "null_p95_r2": 0.5102298185162671,
+        "null_p99_r2": 0.7176380731696947
+      },
+      "bins": [
+        {
+          "phase_bin": 0,
+          "phase_left_deg": 0.0,
+          "phase_center_deg": 15.0,
+          "phase_mean_deg": 15.138388288873404,
+          "phase_mean_rad": 0.2642147190861914,
+          "resultant_length": 0.98846821695241,
+          "mean_coherence": 0.009434884246604386,
+          "n_pairs": 13346597,
+          "n_days": 766
+        },
+        {
+          "phase_bin": 1,
+          "phase_left_deg": 30.0,
+          "phase_center_deg": 45.0,
+          "phase_mean_deg": 45.202084137546834,
+          "phase_mean_rad": 0.7889251969636937,
+          "resultant_length": 0.9885777879125772,
+          "mean_coherence": 0.009155340492530441,
+          "n_pairs": 13391504,
+          "n_days": 760
+        },
+        {
+          "phase_bin": 2,
+          "phase_left_deg": 60.0,
+          "phase_center_deg": 75.0,
+          "phase_mean_deg": 75.10310834433307,
+          "phase_mean_rad": 1.3107965190906392,
+          "resultant_length": 0.9886305134818436,
+          "mean_coherence": 0.008753809178876302,
+          "n_pairs": 14116854,
+          "n_days": 760
+        },
+        {
+          "phase_bin": 3,
+          "phase_left_deg": 90.0,
+          "phase_center_deg": 105.0,
+          "phase_mean_deg": 105.02911380773507,
+          "phase_mean_rad": 1.8331038463968157,
+          "resultant_length": 0.9886922404662786,
+          "mean_coherence": 0.00905428682424378,
+          "n_pairs": 14061959,
+          "n_days": 761
+        },
+        {
+          "phase_bin": 4,
+          "phase_left_deg": 120.0,
+          "phase_center_deg": 135.0,
+          "phase_mean_deg": 135.0481715250809,
+          "phase_mean_rad": 2.3570352419107135,
+          "resultant_length": 0.9885989776972395,
+          "mean_coherence": 0.007494784506264861,
+          "n_pairs": 14026655,
+          "n_days": 776
+        },
+        {
+          "phase_bin": 5,
+          "phase_left_deg": 150.0,
+          "phase_center_deg": 165.0,
+          "phase_mean_deg": 165.0139600165912,
+          "phase_mean_rad": 2.880036914043793,
+          "resultant_length": 0.9886845315887228,
+          "mean_coherence": 0.006367158915349161,
+          "n_pairs": 13904976,
+          "n_days": 775
+        },
+        {
+          "phase_bin": 6,
+          "phase_left_deg": 180.0,
+          "phase_center_deg": 195.0,
+          "phase_mean_deg": 195.0172379288252,
+          "phase_mean_rad": 3.403692900003167,
+          "resultant_length": 0.9886565813057251,
+          "mean_coherence": 0.00614944281649713,
+          "n_pairs": 13952861,
+          "n_days": 775
+        },
+        {
+          "phase_bin": 7,
+          "phase_left_deg": 210.0,
+          "phase_center_deg": 225.0,
+          "phase_mean_deg": 224.9415721817498,
+          "phase_mean_rad": 3.9259710591840187,
+          "resultant_length": 0.9886170703329078,
+          "mean_coherence": 0.006927313148609039,
+          "n_pairs": 14040699,
+          "n_days": 775
+        },
+        {
+          "phase_bin": 8,
+          "phase_left_deg": 240.0,
+          "phase_center_deg": 255.0,
+          "phase_mean_deg": 254.92138368492596,
+          "phase_mean_rad": 4.449217479041713,
+          "resultant_length": 0.9886653491661052,
+          "mean_coherence": 0.0070700548413827925,
+          "n_pairs": 13985294,
+          "n_days": 775
+        },
+        {
+          "phase_bin": 9,
+          "phase_left_deg": 270.0,
+          "phase_center_deg": 285.0,
+          "phase_mean_deg": 284.72983280179517,
+          "phase_mean_rad": 4.969473061044277,
+          "resultant_length": 0.9887018186661893,
+          "mean_coherence": 0.007097763531883116,
+          "n_pairs": 13845420,
+          "n_days": 772
+        },
+        {
+          "phase_bin": 10,
+          "phase_left_deg": 300.0,
+          "phase_center_deg": 315.0,
+          "phase_mean_deg": 314.8533757154644,
+          "phase_mean_rad": 5.495228067253611,
+          "resultant_length": 0.9886670486029155,
+          "mean_coherence": 0.008583541514662297,
+          "n_pairs": 13246887,
+          "n_days": 760
+        },
+        {
+          "phase_bin": 11,
+          "phase_left_deg": 330.0,
+          "phase_center_deg": 345.0,
+          "phase_mean_deg": 344.81830657277993,
+          "phase_mean_rad": 6.018214770846214,
+          "resultant_length": 0.9885532537425487,
+          "mean_coherence": 0.009159771161363356,
+          "n_pairs": 13269899,
+          "n_days": 763
+        }
+      ]
+    },
+    "draconitic_harmonic_175p7d": {
+      "period_days": 175.7,
+      "weight_mode": "pair_weighted",
+      "include_lowest": true,
+      "n_bins": 12,
+      "total_pairs_covered": 165189605,
+      "fit_exact_circular_phase": {
+        "r_squared": 0.35931143651234754,
+        "amplitude": 0.0005809822537393706,
+        "amplitude_se": 0.00025860074825963453,
+        "phase_offset_rad": 2.7049832071436253,
+        "phase_offset_deg": 154.98412142309144,
+        "baseline": 0.007922131597112275,
+        "f_statistic": 2.5236933456464383,
+        "p_value_f_test": 0.13486876258656186,
+        "cos_coef": -0.0005264806748711178,
+        "sin_coef": -0.00024567962501463304,
+        "amplitude_deconvolved": 0.0005876786993608658,
+        "mean_bin_resultant_length": 0.9886052606147238
+      },
+      "fit_left_edge_legacy": {
+        "r_squared": 0.35907646545587857,
+        "amplitude": 0.0005809751726743196,
+        "amplitude_se": 0.00025872950505368087,
+        "phase_offset_rad": 2.9664929875401866,
+        "phase_offset_deg": 169.9675281412074,
+        "baseline": 0.007921996922025849,
+        "f_statistic": 2.5211183666406907,
+        "p_value_f_test": 0.13509148812323832,
+        "cos_coef": -0.0005720915866652493,
+        "sin_coef": -0.00010120952391347868
+      },
+      "fit_bin_center": {
+        "r_squared": 0.3590764654558788,
+        "amplitude": 0.0005809751726743194,
+        "amplitude_se": 0.0002587295050536808,
+        "phase_offset_rad": 2.7046935997410375,
+        "phase_offset_deg": 154.96752814120742,
+        "baseline": 0.007921996922025849,
+        "f_statistic": 2.5211183666406933,
+        "p_value_f_test": 0.135091488123238,
+        "cos_coef": -0.0005264030862280877,
+        "sin_coef": -0.00024582909118633564
+      },
+      "fit_pair_weighted_bins_exact": {
+        "r_squared": 0.3561540714901956,
+        "amplitude": 0.0005774346507268931,
+        "amplitude_se": 0.0002587988599374402,
+        "phase_offset_rad": 2.7020461619072194,
+        "phase_offset_deg": 154.8158411268064,
+        "baseline": 0.007921271423384115,
+        "f_statistic": 2.489249757958941,
+        "p_value_f_test": 0.13788556137524877,
+        "cos_coef": -0.0005225464482888469,
+        "sin_coef": -0.00024571525235687024
+      },
+      "fit_pair_weighted_bins_left": {
+        "r_squared": 0.3559210704319209,
+        "amplitude": 0.0005774267489734511,
+        "amplitude_se": 0.00025892539060917464,
+        "phase_offset_rad": 2.9635473512035855,
+        "phase_offset_deg": 169.79875561113977,
+        "baseline": 0.007921137719173235,
+        "f_statistic": 2.4867213371157955,
+        "p_value_f_test": 0.13811025061906954,
+        "cos_coef": -0.0005682986493190051,
+        "sin_coef": -0.00010226580861775575
+      },
+      "permutation_validation_exact": {
+        "n_permutations": 100000,
+        "seed": 20261206,
+        "unit_shuffled": "12 phase-bin means (not daily time series)",
+        "n_exceedances": 13270,
+        "p_value_empirical": 0.13270867291327088,
+        "null_p95_r2": 0.4816487892769698,
+        "null_p99_r2": 0.6266724325234927
+      },
+      "bins": [
+        {
+          "phase_bin": 0,
+          "phase_left_deg": 0.0,
+          "phase_center_deg": 15.0,
+          "phase_mean_deg": 14.937626240726072,
+          "phase_mean_rad": 0.260710760332973,
+          "resultant_length": 0.9885171540868821,
+          "mean_coherence": 0.007792676856499305,
+          "n_pairs": 13674037,
+          "n_days": 765
+        },
+        {
+          "phase_bin": 1,
+          "phase_left_deg": 30.0,
+          "phase_center_deg": 45.0,
+          "phase_mean_deg": 44.9767916055063,
+          "phase_mean_rad": 0.7849931004994315,
+          "resultant_length": 0.9886884646700207,
+          "mean_coherence": 0.007338635886648552,
+          "n_pairs": 13509538,
+          "n_days": 758
+        },
+        {
+          "phase_bin": 2,
+          "phase_left_deg": 60.0,
+          "phase_center_deg": 75.0,
+          "phase_mean_deg": 74.90902080173234,
+          "phase_mean_rad": 1.3074090524351518,
+          "resultant_length": 0.9885539678367739,
+          "mean_coherence": 0.0064468084977649135,
+          "n_pairs": 13701579,
+          "n_days": 765
+        },
+        {
+          "phase_bin": 3,
+          "phase_left_deg": 90.0,
+          "phase_center_deg": 105.0,
+          "phase_mean_deg": 104.96776402675475,
+          "phase_mean_rad": 1.8320330907233315,
+          "resultant_length": 0.9886781022492072,
+          "mean_coherence": 0.007897379413978863,
+          "n_pairs": 13574745,
+          "n_days": 759
+        },
+        {
+          "phase_bin": 4,
+          "phase_left_deg": 120.0,
+          "phase_center_deg": 135.0,
+          "phase_mean_deg": 134.9868437679682,
+          "phase_mean_rad": 2.3559648706262335,
+          "resultant_length": 0.9885265207660326,
+          "mean_coherence": 0.008943214880489244,
+          "n_pairs": 13702053,
+          "n_days": 778
+        },
+        {
+          "phase_bin": 5,
+          "phase_left_deg": 150.0,
+          "phase_center_deg": 165.0,
+          "phase_mean_deg": 165.06009945945928,
+          "phase_mean_rad": 2.880842199236877,
+          "resultant_length": 0.9886282096933633,
+          "mean_coherence": 0.008659107339507054,
+          "n_pairs": 13596802,
+          "n_days": 774
+        },
+        {
+          "phase_bin": 6,
+          "phase_left_deg": 180.0,
+          "phase_center_deg": 195.0,
+          "phase_mean_deg": 195.0009393902072,
+          "phase_mean_rad": 3.4034084368410196,
+          "resultant_length": 0.988695758426121,
+          "mean_coherence": 0.007778646651032035,
+          "n_pairs": 14085962,
+          "n_days": 774
+        },
+        {
+          "phase_bin": 7,
+          "phase_left_deg": 210.0,
+          "phase_center_deg": 225.0,
+          "phase_mean_deg": 224.77048128528358,
+          "phase_mean_rad": 3.922984959720494,
+          "resultant_length": 0.9884932281722514,
+          "mean_coherence": 0.008776886438811166,
+          "n_pairs": 13846051,
+          "n_days": 769
+        },
+        {
+          "phase_bin": 8,
+          "phase_left_deg": 240.0,
+          "phase_center_deg": 255.0,
+          "phase_mean_deg": 255.02984420909755,
+          "phase_mean_rad": 4.451110472296946,
+          "resultant_length": 0.9886355881504574,
+          "mean_coherence": 0.007861856846441903,
+          "n_pairs": 13538414,
+          "n_days": 760
+        },
+        {
+          "phase_bin": 9,
+          "phase_left_deg": 270.0,
+          "phase_center_deg": 285.0,
+          "phase_mean_deg": 285.1388196883003,
+          "phase_mean_rad": 4.976611228811272,
+          "resultant_length": 0.9884577609807642,
+          "mean_coherence": 0.008424942103301735,
+          "n_pairs": 13773208,
+          "n_days": 768
+        },
+        {
+          "phase_bin": 10,
+          "phase_left_deg": 300.0,
+          "phase_center_deg": 315.0,
+          "phase_mean_deg": 315.0095062313963,
+          "phase_mean_rad": 5.49795305881946,
+          "resultant_length": 0.9886908218952775,
+          "mean_coherence": 0.007206609721917518,
+          "n_pairs": 14035138,
+          "n_days": 774
+        },
+        {
+          "phase_bin": 11,
+          "phase_left_deg": 330.0,
+          "phase_center_deg": 345.0,
+          "phase_mean_deg": 344.99511056563654,
+          "phase_mean_rad": 6.021300582652234,
+          "resultant_length": 0.9886975504495326,
+          "mean_coherence": 0.00793719842791789,
+          "n_pairs": 14152078,
+          "n_days": 774
+        }
+      ]
+    },
+    "main_nutation_6798p4d": {
+      "period_days": 6798.4,
+      "weight_mode": "pair_weighted",
+      "include_lowest": true,
+      "n_bins": 12,
+      "total_pairs_covered": 165189605,
+      "fit_exact_circular_phase": {
+        "r_squared": 0.6523047857666429,
+        "amplitude": 0.006533140720542652,
+        "amplitude_se": 0.001590136968015489,
+        "phase_offset_rad": 2.2543004323585762,
+        "phase_offset_deg": 129.16190052866312,
+        "baseline": 0.010950534176681546,
+        "f_statistic": 8.442369684098688,
+        "p_value_f_test": 0.00861775629671469,
+        "cos_coef": -0.0041257688812848334,
+        "sin_coef": -0.0050655659913413685,
+        "amplitude_deconvolved": 0.006605653268254699,
+        "mean_bin_resultant_length": 0.9890226530568103
+      },
+      "fit_left_edge_legacy": {
+        "r_squared": 0.6408018815041066,
+        "amplitude": 0.006486747391896222,
+        "amplitude_se": 0.0016188658757200704,
+        "phase_offset_rad": 2.497674806786958,
+        "phase_offset_deg": 143.10622502504603,
+        "baseline": 0.010882081369150415,
+        "f_statistic": 8.027905265326288,
+        "p_value_f_test": 0.009977075050407876,
+        "cos_coef": -0.005187775498423154,
+        "sin_coef": -0.003894210716465255
+      },
+      "fit_bin_center": {
+        "r_squared": 0.6408018815041064,
+        "amplitude": 0.006486747391896223,
+        "amplitude_se": 0.0016188658757200706,
+        "phase_offset_rad": 2.2358754189878085,
+        "phase_offset_deg": 128.10622502504603,
+        "baseline": 0.010882081369150415,
+        "f_statistic": 8.027905265326286,
+        "p_value_f_test": 0.009977075050407883,
+        "cos_coef": -0.004003110435853029,
+        "sin_coef": -0.005104213804753581
+      },
+      "fit_pair_weighted_bins_exact": {
+        "r_squared": 0.5920032211300137,
+        "amplitude": 0.005110525189685487,
+        "amplitude_se": 0.0014142010252025325,
+        "phase_offset_rad": 2.2810680660481393,
+        "phase_offset_deg": 130.69557296662728,
+        "baseline": 0.01049203527421834,
+        "f_statistic": 6.529498841788613,
+        "p_value_f_test": 0.017699267969545535,
+        "cos_coef": -0.0033322659434027887,
+        "sin_coef": -0.0038747221057577547
+      },
+      "fit_pair_weighted_bins_left": {
+        "r_squared": 0.5741652320360728,
+        "amplitude": 0.004971167735800187,
+        "amplitude_se": 0.0014272560947966564,
+        "phase_offset_rad": 2.5231381397291304,
+        "phase_offset_deg": 144.56516653496894,
+        "baseline": 0.010374037975840945,
+        "f_statistic": 6.067479075314017,
+        "p_value_f_test": 0.02145779181863015,
+        "cos_coef": -0.004050385509031831,
+        "sin_coef": -0.0028821668733239074
+      },
+      "permutation_validation_exact": {
+        "n_permutations": 100000,
+        "seed": 20261207,
+        "unit_shuffled": "12 phase-bin means (not daily time series)",
+        "n_exceedances": 101,
+        "p_value_empirical": 0.001019989800101999,
+        "null_p95_r2": 0.4590289285475423,
+        "null_p99_r2": 0.5639600077263781
+      },
+      "bins": [
+        {
+          "phase_bin": 0,
+          "phase_left_deg": 0.0,
+          "phase_center_deg": 15.0,
+          "phase_mean_deg": 15.162409497142383,
+          "phase_mean_rad": 0.26463396826079233,
+          "resultant_length": 0.988768403253614,
+          "mean_coherence": 0.007658023090863271,
+          "n_pairs": 25599844,
+          "n_days": 1073
+        },
+        {
+          "phase_bin": 1,
+          "phase_left_deg": 30.0,
+          "phase_center_deg": 45.0,
+          "phase_mean_deg": 44.84728397863972,
+          "phase_mean_rad": 0.7827327660041654,
+          "resultant_length": 0.9885531272726662,
+          "mean_coherence": 0.006893150334878673,
+          "n_pairs": 25028793,
+          "n_days": 1134
+        },
+        {
+          "phase_bin": 2,
+          "phase_left_deg": 60.0,
+          "phase_center_deg": 75.0,
+          "phase_mean_deg": 75.26930528558493,
+          "phase_mean_rad": 1.3136972029222278,
+          "resultant_length": 0.9883422238470841,
+          "mean_coherence": 0.0059655540394638485,
+          "n_pairs": 23756360,
+          "n_days": 1097
+        },
+        {
+          "phase_bin": 3,
+          "phase_left_deg": 90.0,
+          "phase_center_deg": 105.0,
+          "phase_mean_deg": 104.59602650541781,
+          "phase_mean_rad": 1.8255450470227994,
+          "resultant_length": 0.988594154688605,
+          "mean_coherence": 0.007276409843571677,
+          "n_pairs": 28241260,
+          "n_days": 1134
+        },
+        {
+          "phase_bin": 4,
+          "phase_left_deg": 120.0,
+          "phase_center_deg": 135.0,
+          "phase_mean_deg": 128.784461891948,
+          "phase_mean_rad": 2.2477128854236588,
+          "resultant_length": 0.9932438118932023,
+          "mean_coherence": 0.007493759652598371,
+          "n_pairs": 13367347,
+          "n_days": 814
+        },
+        {
+          "phase_bin": 5,
+          "phase_left_deg": 150.0,
+          "phase_center_deg": 165.0,
+          "phase_mean_deg": 165.20912274248732,
+          "phase_mean_rad": 2.883443146187848,
+          "resultant_length": 0.9882636092293056,
+          "mean_coherence": 0.011432766976000349,
+          "n_pairs": 3656317,
+          "n_days": 567
+        },
+        {
+          "phase_bin": 6,
+          "phase_left_deg": 180.0,
+          "phase_center_deg": 195.0,
+          "phase_mean_deg": 194.85991027922452,
+          "phase_mean_rad": 3.400947014513211,
+          "resultant_length": 0.9888527364172605,
+          "mean_coherence": 0.014607861469847366,
+          "n_pairs": 3667314,
+          "n_days": 566
+        },
+        {
+          "phase_bin": 7,
+          "phase_left_deg": 210.0,
+          "phase_center_deg": 225.0,
+          "phase_mean_deg": 225.22592418247658,
+          "phase_mean_rad": 3.930933937831334,
+          "resultant_length": 0.9885527179548489,
+          "mean_coherence": 0.020319043085956157,
+          "n_pairs": 3545857,
+          "n_days": 567
+        },
+        {
+          "phase_bin": 8,
+          "phase_left_deg": 240.0,
+          "phase_center_deg": 255.0,
+          "phase_mean_deg": 254.93635251247565,
+          "phase_mean_rad": 4.449478734367618,
+          "resultant_length": 0.988190730660304,
+          "mean_coherence": 0.024441094905833134,
+          "n_pairs": 3568536,
+          "n_days": 566
+        },
+        {
+          "phase_bin": 9,
+          "phase_left_deg": 270.0,
+          "phase_center_deg": 285.0,
+          "phase_mean_deg": 286.05399880064,
+          "phase_mean_rad": 4.992584117567078,
+          "resultant_length": 0.9888596129580025,
+          "mean_coherence": 0.008177781304426973,
+          "n_pairs": 4177259,
+          "n_days": 567
+        },
+        {
+          "phase_bin": 10,
+          "phase_left_deg": 300.0,
+          "phase_center_deg": 315.0,
+          "phase_mean_deg": 315.09363398371875,
+          "phase_mean_rad": 5.4994213650897885,
+          "resultant_length": 0.9890003555206671,
+          "mean_coherence": 0.010373767880665916,
+          "n_pairs": 4961786,
+          "n_days": 566
+        },
+        {
+          "phase_bin": 11,
+          "phase_left_deg": 330.0,
+          "phase_center_deg": 345.0,
+          "phase_mean_deg": 344.9735496348916,
+          "phase_mean_rad": 6.02092427342094,
+          "resultant_length": 0.9890503529861644,
+          "mean_coherence": 0.00594576384569922,
+          "n_pairs": 25618932,
+          "n_days": 567
+        }
+      ]
+    },
+    "annual_365p25d": {
+      "period_days": 365.25,
+      "weight_mode": "pair_weighted",
+      "include_lowest": false,
+      "n_bins": 12,
+      "total_pairs_covered": 165082370,
+      "fit_exact_circular_phase": {
+        "r_squared": 0.01805939117041444,
+        "amplitude": 0.00025924716552380613,
+        "amplitude_se": 0.0006372119886429412,
+        "phase_offset_rad": 2.6777021278630735,
+        "phase_offset_deg": 153.42103071975401,
+        "baseline": 0.00795231480204852,
+        "f_statistic": 0.08276188960524894,
+        "p_value_f_test": 0.9212627136071411,
+        "cos_coef": -0.00023184954370549023,
+        "sin_coef": -0.00011599518057093455,
+        "amplitude_deconvolved": 0.00026221934835925773,
+        "mean_bin_resultant_length": 0.9886652802165479
+      },
+      "fit_left_edge_legacy": {
+        "r_squared": 0.01817775945314659,
+        "amplitude": 0.00026005220564627777,
+        "amplitude_se": 0.00063706763724905,
+        "phase_offset_rad": 2.9358404049618776,
+        "phase_offset_deg": 168.21126452829407,
+        "baseline": 0.007952450423814303,
+        "f_statistic": 0.08331438641438706,
+        "p_value_f_test": 0.9207630766930426,
+        "cos_coef": -0.00025456707384726953,
+        "sin_coef": -5.3129601676775005e-05
+      },
+      "fit_bin_center": {
+        "r_squared": 0.018177759453146813,
+        "amplitude": 0.00026005220564627777,
+        "amplitude_se": 0.0006370676372490498,
+        "phase_offset_rad": 2.674041017162729,
+        "phase_offset_deg": 153.2112645282941,
+        "baseline": 0.007952450423814303,
+        "f_statistic": 0.08331438641438811,
+        "p_value_f_test": 0.9207630766930416,
+        "cos_coef": -0.00023214195837925397,
+        "sin_coef": -0.00011720606136774094
+      },
+      "fit_pair_weighted_bins_exact": {
+        "r_squared": 0.026199906829053154,
+        "amplitude": 0.0003096867853014715,
+        "amplitude_se": 0.000629411581037669,
+        "phase_offset_rad": 2.6975407681168995,
+        "phase_offset_deg": 154.5577010775766,
+        "baseline": 0.007918286490801852,
+        "f_statistic": 0.12107164659106497,
+        "p_value_f_test": 0.8873892288361654,
+        "cos_coef": -0.00027965286010458296,
+        "sin_coef": -0.00013304203405573096
+      },
+      "fit_pair_weighted_bins_left": {
+        "r_squared": 0.026339304477107972,
+        "amplitude": 0.00031044071376987035,
+        "amplitude_se": 0.0006292208550646174,
+        "phase_offset_rad": 2.956038834049548,
+        "phase_offset_deg": 169.36854926781186,
+        "baseline": 0.007918467200147472,
+        "f_statistic": 0.12173323899382889,
+        "p_value_f_test": 0.8868177455862031,
+        "cos_coef": -0.0003051117588571981,
+        "sin_coef": -5.7273478792662505e-05
+      },
+      "permutation_validation_exact": {
+        "n_permutations": 100000,
+        "seed": 20261208,
+        "unit_shuffled": "12 phase-bin means (not daily time series)",
+        "n_exceedances": 91749,
+        "p_value_empirical": 0.9174908250917491,
+        "null_p95_r2": 0.5078925184449784,
+        "null_p99_r2": 0.671353086637238
+      },
+      "bins": [
+        {
+          "phase_bin": 0,
+          "phase_left_deg": 0.0,
+          "phase_center_deg": 15.0,
+          "phase_mean_deg": 15.19125817210904,
+          "phase_mean_rad": 0.26513747262379816,
+          "resultant_length": 0.9886533085356419,
+          "mean_coherence": 0.009498161462626848,
+          "n_pairs": 13243211,
+          "n_days": 756
+        },
+        {
+          "phase_bin": 1,
+          "phase_left_deg": 30.0,
+          "phase_center_deg": 45.0,
+          "phase_mean_deg": 44.996700157930334,
+          "phase_mean_rad": 0.7853405702885368,
+          "resultant_length": 0.9885636465886135,
+          "mean_coherence": 0.007498429576235569,
+          "n_pairs": 14469634,
+          "n_days": 764
+        },
+        {
+          "phase_bin": 2,
+          "phase_left_deg": 60.0,
+          "phase_center_deg": 75.0,
+          "phase_mean_deg": 74.98814628068335,
+          "phase_mean_rad": 1.3087900525650644,
+          "resultant_length": 0.9886607953901022,
+          "mean_coherence": 0.006550108587112545,
+          "n_pairs": 14518647,
+          "n_days": 793
+        },
+        {
+          "phase_bin": 3,
+          "phase_left_deg": 90.0,
+          "phase_center_deg": 105.0,
+          "phase_mean_deg": 105.09441948796061,
+          "phase_mean_rad": 1.8342436455370057,
+          "resultant_length": 0.9886551976921872,
+          "mean_coherence": 0.0071298483431918415,
+          "n_pairs": 14413533,
+          "n_days": 791
+        },
+        {
+          "phase_bin": 4,
+          "phase_left_deg": 120.0,
+          "phase_center_deg": 135.0,
+          "phase_mean_deg": 134.98772548121636,
+          "phase_mean_rad": 2.3559802594254724,
+          "resultant_length": 0.9886968047120339,
+          "mean_coherence": 0.008184182151991813,
+          "n_pairs": 14454923,
+          "n_days": 789
+        },
+        {
+          "phase_bin": 5,
+          "phase_left_deg": 150.0,
+          "phase_center_deg": 165.0,
+          "phase_mean_deg": 164.92816882998133,
+          "phase_mean_rad": 2.878539575368258,
+          "resultant_length": 0.9886922262900935,
+          "mean_coherence": 0.0078056575422055085,
+          "n_pairs": 14489762,
+          "n_days": 791
+        },
+        {
+          "phase_bin": 6,
+          "phase_left_deg": 180.0,
+          "phase_center_deg": 195.0,
+          "phase_mean_deg": 195.03356917397258,
+          "phase_mean_rad": 3.4039779340019387,
+          "resultant_length": 0.9885604030298019,
+          "mean_coherence": 0.00900349956462825,
+          "n_pairs": 13466268,
+          "n_days": 763
+        },
+        {
+          "phase_bin": 7,
+          "phase_left_deg": 210.0,
+          "phase_center_deg": 225.0,
+          "phase_mean_deg": 224.94114602559216,
+          "phase_mean_rad": 3.9259636213559403,
+          "resultant_length": 0.9887631230787889,
+          "mean_coherence": 0.010385278497818007,
+          "n_pairs": 13716113,
+          "n_days": 760
+        },
+        {
+          "phase_bin": 8,
+          "phase_left_deg": 240.0,
+          "phase_center_deg": 255.0,
+          "phase_mean_deg": 254.9225919241841,
+          "phase_mean_rad": 4.44923856679492,
+          "resultant_length": 0.9885687740302732,
+          "mean_coherence": 0.007237143814964433,
+          "n_pairs": 13436168,
+          "n_days": 758
+        },
+        {
+          "phase_bin": 9,
+          "phase_left_deg": 270.0,
+          "phase_center_deg": 285.0,
+          "phase_mean_deg": 284.96265157616295,
+          "phase_mean_rad": 4.973536515217452,
+          "resultant_length": 0.9885702595010742,
+          "mean_coherence": 0.005916415433726147,
+          "n_pairs": 13650547,
+          "n_days": 763
+        },
+        {
+          "phase_bin": 10,
+          "phase_left_deg": 300.0,
+          "phase_center_deg": 315.0,
+          "phase_mean_deg": 314.81245490663844,
+          "phase_mean_rad": 5.494513864407018,
+          "resultant_length": 0.988823120814476,
+          "mean_coherence": 0.006485873499125179,
+          "n_pairs": 13321754,
+          "n_days": 757
+        },
+        {
+          "phase_bin": 11,
+          "phase_left_deg": 330.0,
+          "phase_center_deg": 345.0,
+          "phase_mean_deg": 344.88452878890314,
+          "phase_mean_rad": 6.019370566555531,
+          "resultant_length": 0.9887757029354879,
+          "mean_coherence": 0.009734806612145493,
+          "n_pairs": 11901810,
+          "n_days": 727
+        }
+      ]
     }
   },
-  "frequency_identification": {
-    "solar_rotation": {
-      "target_period_days": 27.0,
-      "detected_period_days": 26.25699957227004,
-      "power": 0.0023522233106910697,
-      "significant": false,
-      "expected": "null",
-      "matches_expectation": true,
-      "description": "Solar synodic rotation period"
+  "daily_spectral_diagnostic": {
+    "observable": "daily pair-weighted mean coherence cos(plateau_phase)",
+    "amplitude_censorship_applied": false,
+    "n_daily_samples": 9218,
+    "time_span_days": 9252.0,
+    "semiannual_rayleigh_width_days": 3.6048303745136185,
+    "daily_lag1_autocorrelation": 0.07200055563889891,
+    "forced_sinusoid_pair_weighted_full": {
+      "semiannual_182p625d": {
+        "r_squared": 0.0053837220621669735,
+        "amplitude": 0.001548826976713864,
+        "amplitude_se": 0.00021931090813684075,
+        "phase_offset_rad": -0.4664941774967095,
+        "phase_offset_deg": -26.728147537988157,
+        "baseline": 0.007939641778138358,
+        "f_statistic": 24.939768181618962,
+        "p_value_f_test": 1.5776289169385334e-11,
+        "cos_coef": 0.0013833356581137825,
+        "sin_coef": 0.0006965970576936979
+      },
+      "semiannual_182p6d": {
+        "r_squared": 0.005353903109646563,
+        "amplitude": 0.0015445720565855203,
+        "amplitude_se": 0.00021931985919447847,
+        "phase_offset_rad": -0.49861838505636685,
+        "phase_offset_deg": -28.568729051358776,
+        "baseline": 0.007939514553639657,
+        "f_statistic": 24.80089014054207,
+        "p_value_f_test": 1.811319282777316e-11,
+        "cos_coef": 0.0013565113043355003,
+        "sin_coef": 0.0007386338194226036
+      },
+      "draconitic_175p7d": {
+        "r_squared": 0.0006162984654697334,
+        "amplitude": 0.0005225904239273553,
+        "amplitude_se": 0.00021922600376386898,
+        "phase_offset_rad": 2.7472260946741147,
+        "phase_offset_deg": 157.4044605930343,
+        "baseline": 0.00792141547690922,
+        "f_statistic": 2.84134629701436,
+        "p_value_f_test": 0.05839817974351946,
+        "cos_coef": -0.00048247645222371195,
+        "sin_coef": -0.00020079149441695263
+      },
+      "annual_365p25d": {
+        "r_squared": 0.00030176638020906754,
+        "amplitude": 0.0003663215412306555,
+        "amplitude_se": 0.0002196656212358288,
+        "phase_offset_rad": 2.5023072779004405,
+        "phase_offset_deg": 143.37164606856484,
+        "baseline": 0.00792134470903106,
+        "f_statistic": 1.3908082959983283,
+        "p_value_f_test": 0.24892629625887702,
+        "cos_coef": -0.0002939812143865913,
+        "sin_coef": -0.00021855552419782924
+      },
+      "main_6798p4d": {
+        "r_squared": 0.030480678352758916,
+        "amplitude": 0.004943933428192443,
+        "amplitude_se": 0.0002904672730580239,
+        "phase_offset_rad": 2.287242950245754,
+        "phase_offset_deg": 131.04936777013265,
+        "baseline": 0.010379702517341329,
+        "f_statistic": 144.85500430432438,
+        "p_value_f_test": 1.1453258686458578e-62,
+        "cos_coef": -0.0032467259034750385,
+        "sin_coef": -0.0037284378297221046
+      }
     },
-    "chandler_wobble": {
-      "target_period_days": 433.0,
-      "detected_period_days": 433.8080477934453,
-      "power": 0.0013726392787904982,
-      "significant": false,
-      "expected": "weak",
-      "matches_expectation": true,
-      "description": "Chandler wobble (polar motion)"
+    "forced_sinusoid_pair_weighted_y_le_0p05_stress": {
+      "semiannual_182p625d": {
+        "r_squared": 0.01051484462535801,
+        "amplitude": 0.001336365691236124,
+        "amplitude_se": 0.00013609652974817612,
+        "phase_offset_rad": -0.4392066363340609,
+        "phase_offset_deg": -25.164686596078884,
+        "baseline": 0.0074272950439783795,
+        "f_statistic": 48.21280016796883,
+        "p_value_f_test": 1.4856538132622946e-21,
+        "cos_coef": 0.0012095302924923015,
+        "sin_coef": 0.000568251469207508
+      },
+      "semiannual_182p6d": {
+        "r_squared": 0.01045558256415613,
+        "amplitude": 0.001332604628883718,
+        "amplitude_se": 0.00013610160350663244,
+        "phase_offset_rad": -0.4727598765192634,
+        "phase_offset_deg": -27.08714564767974,
+        "baseline": 0.0074271589409916055,
+        "f_statistic": 47.938199900614116,
+        "p_value_f_test": 1.9495059439314546e-21,
+        "cos_coef": 0.001186437868920042,
+        "sin_coef": 0.0006067950890661367
+      },
+      "draconitic_175p7d": {
+        "r_squared": 0.0031088895017525875,
+        "amplitude": 0.0007249444001756983,
+        "amplitude_se": 0.00013628056075491192,
+        "phase_offset_rad": 2.6953938089544627,
+        "phase_offset_deg": 154.43468937878202,
+        "baseline": 0.007409651870179521,
+        "f_statistic": 14.149019407347154,
+        "p_value_f_test": 7.323533574278625e-07,
+        "cos_coef": -0.0006539679681926106,
+        "sin_coef": -0.0003128422604510644
+      }
     },
-    "semiannual": {
-      "target_period_days": 182.6,
-      "detected_period_days": 199.69735629280885,
-      "power": 0.0031126315968278825,
-      "significant": false,
-      "expected": "strong",
-      "matches_expectation": false,
-      "description": "Semiannual nutation"
+    "same_data_discrimination_182p625_vs_175p7": {
+      "amplitude_ratio_full": 2.963749249506272,
+      "variance_r2_ratio_full": 8.735575964907817,
+      "amplitude_ratio_182p6_vs_175p7_full": 2.955607270752878,
+      "variance_r2_ratio_182p6_vs_175p7_full": 8.687192017533093,
+      "amplitude_ratio_y_le_0p05": 1.8434043919950842,
+      "variance_r2_ratio_y_le_0p05": 3.3821866680788855
     },
-    "annual": {
-      "target_period_days": 365.25,
-      "detected_period_days": 338.55319834145166,
-      "power": 0.002538160852442326,
-      "significant": false,
-      "expected": "weak",
-      "matches_expectation": true,
-      "description": "Annual cycle"
-    },
-    "main_nutation": {
-      "target_period_days": 6798.4,
-      "detected_period_days": 6981.3598973662365,
-      "power": 0.0009878538527718721,
-      "significant": false,
-      "expected": "strong",
-      "matches_expectation": false,
-      "description": "18.6-year lunar nutation"
+    "lomb_scargle_semiannual_band_150_to_260d": {
+      "pair_weighted_full": {
+        "band_peak_period_days": 184.04907975460122,
+        "band_peak_power": 0.006410609273096788,
+        "offset_from_182p625d_days": 1.4240797546012232,
+        "power_at_182p625d": 0.00538612420989436,
+        "power_at_182p6d": 0.0053350676615079385,
+        "power_at_175p7d": 0.0006157680585091922,
+        "power_ratio_182p625_over_175p7": 8.747001627421952,
+        "power_ratio_182p6_over_175p7": 8.664086400363841
+      },
+      "pair_weighted_y_le_0p05_stress": {
+        "band_peak_period_days": 184.44076613856703,
+        "band_peak_power": 0.013346401587067592,
+        "offset_from_182p625d_days": 1.815766138567028,
+        "power_at_182p625d": 0.010519634516081039,
+        "power_at_182p6d": 0.01041833434628818,
+        "power_at_175p7d": 0.003104515862749043,
+        "power_ratio_182p625_over_175p7": 3.3884943679321133,
+        "power_ratio_182p6_over_175p7": 3.355864426816864
+      },
+      "unweighted_full": {
+        "band_peak_period_days": 184.5716990061524,
+        "band_peak_power": 0.0025056801369857037,
+        "offset_from_182p625d_days": 1.946699006152386,
+        "power_at_182p625d": 0.0016614563911920108,
+        "power_at_182p6d": 0.0016377526618823687,
+        "power_at_175p7d": 9.951222664266285e-05,
+        "power_ratio_182p625_over_175p7": 16.69600256416845,
+        "power_ratio_182p6_over_175p7": 16.45780339900697
+      },
+      "note": "Weighted Lomb-Scargle uses dy = 1/sqrt(n_pairs) as a comparative weighting diagnostic (pairs within a day are correlated, so naive white-noise FAPs are not used; same-data power ratios at 182.625 d vs 175.7 d are the operative period-discrimination statistic)."
     }
   },
-  "outlier_cleaning": {
-    "n_removed": 5029,
-    "pct_removed": 54.57406402604449,
-    "valid_range": [
-      0.5,
-      3.0
-    ]
+  "sensitivity_battery": {
+    "stress_tests": {
+      "unfiltered_complete_series": {
+        "n_days": 9218,
+        "pct_pairs_retained": 100.0,
+        "semiannual_182p625d_r2_exact": 0.92605759483317,
+        "semiannual_182p6d_r2_left": 0.9037449665512111,
+        "main_6798p4d_r2_exact": 0.6523047857666429,
+        "main_6798p4d_r2_left": 0.6408018815041066
+      },
+      "delete_y_gt_0p5": {
+        "n_days": 9216,
+        "pct_pairs_retained": 99.99273077746024,
+        "semiannual_182p625d_r2_exact": 0.905921748096468,
+        "semiannual_182p6d_r2_left": 0.8852847875092478,
+        "main_6798p4d_r2_exact": 0.6757590008103,
+        "main_6798p4d_r2_left": 0.6635936086162877
+      },
+      "delete_y_gt_0p2": {
+        "n_days": 9202,
+        "pct_pairs_retained": 99.94097025657274,
+        "semiannual_182p625d_r2_exact": 0.8994749135878095,
+        "semiannual_182p6d_r2_left": 0.898656110097258,
+        "main_6798p4d_r2_exact": 0.737508084118794,
+        "main_6798p4d_r2_left": 0.7231246103002917
+      },
+      "delete_y_gt_0p1": {
+        "n_days": 9194,
+        "pct_pairs_retained": 99.91053311132985,
+        "semiannual_182p625d_r2_exact": 0.8862418988135019,
+        "semiannual_182p6d_r2_left": 0.8917823101230415,
+        "main_6798p4d_r2_exact": 0.7503830146548117,
+        "main_6798p4d_r2_left": 0.7350327252387998
+      },
+      "delete_y_gt_0p05": {
+        "n_days": 9077,
+        "pct_pairs_retained": 99.48818752850701,
+        "semiannual_182p625d_r2_exact": 0.8926468785512818,
+        "semiannual_182p6d_r2_left": 0.8957236833302451,
+        "main_6798p4d_r2_exact": 0.7785141285692464,
+        "main_6798p4d_r2_left": 0.7629874870137345
+      },
+      "delete_abs_y_gt_0p03": {
+        "n_days": 8492,
+        "pct_pairs_retained": 96.81932831064037,
+        "semiannual_182p625d_r2_exact": 0.8489854148081314,
+        "semiannual_182p6d_r2_left": 0.8521987010115326,
+        "main_6798p4d_r2_exact": 0.7871794545025441,
+        "main_6798p4d_r2_left": 0.7743065991211685
+      },
+      "winsorize_95th_pct": {
+        "n_days": 9218,
+        "pct_pairs_retained": 100.0,
+        "semiannual_182p625d_r2_exact": 0.8936946823251292,
+        "semiannual_182p6d_r2_left": 0.8955152532257418,
+        "main_6798p4d_r2_exact": 0.768573266309144,
+        "main_6798p4d_r2_left": 0.7536447644324599
+      },
+      "day_equal_weighting": {
+        "n_days": 9218,
+        "pct_pairs_retained": 100.0,
+        "semiannual_182p625d_r2_exact": 0.707747109508607,
+        "semiannual_182p6d_r2_left": 0.7502939631978731,
+        "main_6798p4d_r2_exact": 0.528150352462144,
+        "main_6798p4d_r2_left": 0.5262034882508551
+      },
+      "sqrt_pair_weighting": {
+        "n_days": 9218,
+        "pct_pairs_retained": 100.0,
+        "semiannual_182p625d_r2_exact": 0.8961781820041957,
+        "semiannual_182p6d_r2_left": 0.8811153272455367,
+        "main_6798p4d_r2_exact": 0.6127390254213223,
+        "main_6798p4d_r2_left": 0.6059897940971353
+      }
+    },
+    "five_era_stability_182p625d": {
+      "2000_2004": {
+        "n_days": 1767,
+        "n_pairs": 10003398,
+        "semiannual_182p625d_r2_exact": 0.4910549109137644,
+        "semiannual_182p625d_amplitude": 0.0013370549195951898,
+        "semiannual_182p625d_phase_deg": 107.78367770254363
+      },
+      "2005_2009": {
+        "n_days": 1826,
+        "n_pairs": 11325518,
+        "semiannual_182p625d_r2_exact": 0.700896960984325,
+        "semiannual_182p625d_amplitude": 0.0015279840427827626,
+        "semiannual_182p625d_phase_deg": 32.84919073680039
+      },
+      "2010_2014": {
+        "n_days": 1826,
+        "n_pairs": 11735832,
+        "semiannual_182p625d_r2_exact": 0.5395691669218647,
+        "semiannual_182p625d_amplitude": 0.003796177633294742,
+        "semiannual_182p625d_phase_deg": -36.27652799952643
+      },
+      "2015_2019": {
+        "n_days": 1826,
+        "n_pairs": 52903370,
+        "semiannual_182p625d_r2_exact": 0.7523731260804926,
+        "semiannual_182p625d_amplitude": 0.002377062485080891,
+        "semiannual_182p625d_phase_deg": -22.12094819553159
+      },
+      "2020_2025": {
+        "n_days": 1973,
+        "n_pairs": 79221487,
+        "semiannual_182p625d_r2_exact": 0.7794721986347387,
+        "semiannual_182p625d_amplitude": 0.00103891201682595,
+        "semiannual_182p625d_phase_deg": -51.107043083443216
+      },
+      "post_2017_high_density": {
+        "n_days": 3068,
+        "n_pairs": 125764654,
+        "semiannual_182p625d_r2_exact": 0.8528417113882134,
+        "semiannual_182p625d_amplitude": 0.0016029821530986928,
+        "semiannual_182p625d_phase_deg": -31.941201670787272
+      },
+      "excluding_2012_2013": {
+        "n_days": 8487,
+        "n_pairs": 160554841,
+        "semiannual_182p625d_r2_exact": 0.8732824445077675,
+        "semiannual_182p625d_amplitude": 0.001318971018927736,
+        "semiannual_182p625d_phase_deg": -25.759804602942513
+      }
+    },
+    "daily_coherence_distribution": {
+      "min_daily_coherence": -0.031868163,
+      "max_daily_coherence": 0.9710578,
+      "n_days_gt_0p5": 2,
+      "n_days_gt_0p1": 24,
+      "n_days_gt_0p05": 141,
+      "pct_pair_weight_y_gt_0p05": 0.5118124714929853,
+      "legacy_0p5_to_3p0_note": "Coherence cos(plateau_phase) lies in [-1, 1] and only 2 of 9,218 days exceed 0.5; the legacy v0.16 [0.5, 3.0] block could never retain 4,186 coherence days and was never upstream of the full 165,189,605-pair phase-folded nutation fits."
+    }
   },
   "nutation_phase_analysis": {
     "semiannual_nutation": {
-      "r_squared": 0.9037449748816058,
-      "amplitude": 0.0015469406361888639
+      "period_days": 182.625,
+      "r_squared": 0.92605759483317,
+      "r_squared_legacy_182p6_left_edge": 0.9037449665512111,
+      "amplitude": 0.0015000556794889574,
+      "amplitude_deconvolved": 0.001517325900008506,
+      "phase_offset_deg_exact": -26.639811523022768,
+      "p_value_f_test": 8.128699679791616e-06,
+      "p_value_permutation_100k": 0.00012999870001299986,
+      "total_pairs_covered": 165189605
+    },
+    "draconitic_harmonic_175p7d_same_data": {
+      "period_days": 175.7,
+      "r_squared": 0.35931143651234754,
+      "amplitude": 0.0005809822537393706,
+      "p_value_f_test": 0.13486876258656186,
+      "p_value_permutation_100k": 0.13270867291327088,
+      "total_pairs_covered": 165189605
     },
     "main_nutation": {
-      "r_squared": 0.640719384394548,
-      "amplitude": -0.00648593767183219
+      "period_days": 6798.4,
+      "r_squared": 0.6523047857666429,
+      "r_squared_legacy_left_edge": 0.6408018815041066,
+      "r_squared_pair_weighted_bins": 0.5920032211300137,
+      "amplitude": 0.006533140720542652,
+      "p_value_f_test": 0.00861775629671469,
+      "p_value_permutation_100k": 0.001019989800101999,
+      "total_pairs_covered": 165189605,
+      "status": "positive_preliminary_cycle_limited_1p36_cycles"
+    },
+    "annual_nutation": {
+      "period_days": 365.25,
+      "r_squared": 0.01805939117041444,
+      "p_value_f_test": 0.9212627136071411,
+      "p_value_permutation_100k": 0.9174908250917491
     }
   },
-  "interpretation": {
-    "detected_frequencies": [],
-    "null_frequencies": [
-      "solar_rotation"
-    ],
-    "expectation_match_rate": 0.6,
-    "conclusion": "Phase-binned analysis reveals clear nutation coupling that wavelet analysis misses due to non-stationarity. The signal is real but comes and goes over the 25-year record. Solar rotation (27d) NULL is consistently confirmed."
-  },
-  "figures_generated": [
-    "step_2_7_wavelet_scalogram.png",
-    "step_2_7_nutation_phase.png"
-  ],
+  "figures_generated": [],
   "success": true
 }

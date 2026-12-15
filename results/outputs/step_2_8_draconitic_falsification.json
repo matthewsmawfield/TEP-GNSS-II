@@ -1,138 +1,629 @@
 {
   "step": "2.8",
-  "name": "Draconitic Error Falsification",
-  "timestamp": "2026-09-29T07:09:10.825032",
-  "execution_time_seconds": 0.112845,
-  "physical_constants": {
-    "constellation_draconitic_periods": {
-      "GPS": 351.4,
-      "GLONASS": 423.4,
-      "Galileo": 357.0,
-      "BeiDou_MEO": 361.0
+  "name": "Draconitic Systematic Transfer & Period-Discrimination Audit",
+  "timestamp_utc": "2026-12-09T14:29:42.043495+00:00",
+  "input_hashes": {
+    "step_2_2": {
+      "path": "results/outputs/code_longspan/step_2_2_geospatial_temporal_analysis_code.json",
+      "sha256": "f4d9471ee65f38d1357dc0c75aa98bd130d274eae3cb90403f32086ef44944fb"
     },
-    "solar_year_days": 365.25,
-    "semiannual_nutation_days": 182.625,
-    "gps_draconitic_harmonic_2": 175.7
+    "step_2_2c": {
+      "path": "results/outputs/code_longspan/step_2_2c_orbital_inference_audit.json",
+      "sha256": "ec4364532ed929c1e369d2f1ba981979d93809322a0da6943aa8224cde08aa2e"
+    },
+    "step_2_5": {
+      "path": "results/outputs/code_longspan/step_2_5_dual_motion_geometry.json",
+      "sha256": "531f18c3d466369b406e7aaad43d7cbe88ab23f5b4207fba8ea1c42a9ae344ef"
+    },
+    "step_2_7": {
+      "path": "results/outputs/code_longspan/step_2_7_spectral_analysis.json",
+      "sha256": "3a8e9cf30ce9a2f19d736d3af5498e85efb7ea36c7f28ae5283a5ded7aeee787"
+    },
+    "step_2_10": {
+      "path": "results/outputs/code_longspan/step_2_10_velocity_calendar_discriminator.json",
+      "sha256": "bd8cbe49a746f92befbf73fee875d155c2de3bbd736bff63dee48ba57155ef5a"
+    },
+    "daily_inputs": {
+      "path": "results/outputs/code_longspan/step_2_2_nutation_daily_inputs.csv.gz",
+      "sha256": "1a7642baecd5ca52e736e28d9663c24b154fafff6eb690aed879c09d55009a54",
+      "n_days": 9218,
+      "total_pairs": 165189605
+    }
   },
-  "test_results": [
+  "draconitic_periods": {
+    "GPS": 351.4,
+    "GLONASS": 423.4,
+    "Galileo": 357.0,
+    "BeiDou_MEO": 361.0
+  },
+  "solar_year_days": 365.25,
+  "tests": [
     {
-      "test_name": "Draconitic Beat Period Integration",
+      "test_name": "Stationary Draconitic Modular Folding Transfer Function",
       "test_number": 1,
-      "logic": "GPS Draconitic Beat Period is 25.4 years (Ray et al., 2007). Dataset covers 25.3 years (\u22481 full cycle). A draconitic signal drifts 359\u00b0 phase relative to solar year. Integration over full cycle cancels signal to near-zero (|r|<0.15). Observed |r|=0.888 proves Solar-Lock (Heliocentric).",
+      "evaluated": true,
+      "scope_note": "Evaluates exact amplitude and waveform-shape transfer of stationary-phase GPS draconitic harmonics through the Step 2.2 +/-15 d circular DOY folding operator under both uniform weights (analytic control) and actual 9,218-day n_pairs epoch weights. Pearson |r| is scale-invariant so no universal |r| < 0.15 correlation ceiling exists; the physical constraint is amplitude attenuation. Nonstationary or time-varying orbit systematics require pair-level forward injection (not yet performed).",
       "beat_period_years": 25.371841155234613,
-      "dataset_years": 25.32785763175907,
-      "phase_drift_degrees": 359.37591961283704,
-      "drift_cycles": 0.9982664433689918,
-      "expected_draconitic_r": "< 0.15 (Cancellation)",
-      "observed_r": -0.8878132138416701,
-      "passed": true,
-      "conclusion": "SOLAR-LOCKED (Draconitic Impossible due to Cancellation)",
-      "strength": "IRREFUTABLE"
+      "dataset_span_years": 25.3305954825462,
+      "n_daily_epochs": 9218,
+      "epoch_weight_ratio_max_over_min": 62.170731707317074,
+      "observed_global_r": -0.8878132138416701,
+      "observed_global_ratio_std": 0.2098611180659102,
+      "uniform_weights_analytic_control": {
+        "draconitic_351p4d": {
+          "period_days": 351.4,
+          "amplitude_transfer_min": 0.013983485746988395,
+          "amplitude_transfer_mean": 0.016117235330763296,
+          "amplitude_transfer_max": 0.018117739205700964,
+          "amplitude_suppression_pct_mean": 98.38827646692367,
+          "amplitude_suppression_pct_worst_phase": 98.18822607942991,
+          "shape_abs_r_min": 0.0021345172571741143,
+          "shape_abs_r_median": 0.27908241809775924,
+          "shape_abs_r_max": 0.3783874706254371,
+          "required_input_p2p_for_obs_std_worst_phase": 32.76219356223028,
+          "required_input_p2p_for_obs_std_mean_phase": 36.82870334679614
+        },
+        "draconitic_175p7d": {
+          "period_days": 175.7,
+          "amplitude_transfer_min": 0.01598012335182586,
+          "amplitude_transfer_mean": 0.018962808069247248,
+          "amplitude_transfer_max": 0.021726273212727902,
+          "amplitude_suppression_pct_mean": 98.10371919307528,
+          "amplitude_suppression_pct_worst_phase": 97.82737267872722,
+          "shape_abs_r_min": 0.006352900898759042,
+          "shape_abs_r_median": 0.46527255770758796,
+          "shape_abs_r_max": 0.5991043921639513,
+          "required_input_p2p_for_obs_std_worst_phase": 27.320694762295822,
+          "required_input_p2p_for_obs_std_mean_phase": 31.302161399281935
+        },
+        "draconitic_117p13d": {
+          "period_days": 117.13333333333333,
+          "amplitude_transfer_min": 0.015093039916494124,
+          "amplitude_transfer_mean": 0.016937784330196264,
+          "amplitude_transfer_max": 0.018686879386363493,
+          "amplitude_suppression_pct_mean": 98.30622156698038,
+          "amplitude_suppression_pct_worst_phase": 98.13131206136364,
+          "shape_abs_r_min": 7.257546484843381e-06,
+          "shape_abs_r_median": 0.3638021172643949,
+          "shape_abs_r_max": 0.5695529021826231,
+          "required_input_p2p_for_obs_std_worst_phase": 31.76436613597122,
+          "required_input_p2p_for_obs_std_mean_phase": 35.04454108020309
+        },
+        "solar_year_365p25d_control": {
+          "period_days": 365.25,
+          "amplitude_transfer_min": 0.9457773798423703,
+          "amplitude_transfer_mean": 0.9851066834778208,
+          "amplitude_transfer_max": 1.023665833682092,
+          "amplitude_suppression_pct_mean": 1.4893316522179179,
+          "amplitude_suppression_pct_worst_phase": -2.3665833682092074,
+          "shape_abs_r_min": 0.006923008678268332,
+          "shape_abs_r_median": 0.679474510819031,
+          "shape_abs_r_max": 0.9999454241652785,
+          "required_input_p2p_for_obs_std_worst_phase": 0.5798541469652326,
+          "required_input_p2p_for_obs_std_mean_phase": 0.602550859437497
+        },
+        "three_harmonic_subspace_max_abs_r": 0.8866183955697254
+      },
+      "actual_epoch_weights_n_pairs": {
+        "draconitic_351p4d": {
+          "period_days": 351.4,
+          "amplitude_transfer_min": 0.506834438973864,
+          "amplitude_transfer_mean": 0.522557966822047,
+          "amplitude_transfer_max": 0.5380484083307495,
+          "amplitude_suppression_pct_mean": 47.7442033177953,
+          "amplitude_suppression_pct_worst_phase": 46.19515916692505,
+          "shape_abs_r_min": 0.001745913063756514,
+          "shape_abs_r_median": 0.6861604904846346,
+          "shape_abs_r_max": 0.9993828025731212,
+          "required_input_p2p_for_obs_std_worst_phase": 1.1032034842528504,
+          "required_input_p2p_for_obs_std_mean_phase": 1.1359062849563657
+        },
+        "draconitic_175p7d": {
+          "period_days": 175.7,
+          "amplitude_transfer_min": 0.22347296227585786,
+          "amplitude_transfer_mean": 0.23770007417158034,
+          "amplitude_transfer_max": 0.25151329259219074,
+          "amplitude_suppression_pct_mean": 76.22999258284196,
+          "amplitude_suppression_pct_worst_phase": 74.84867074078092,
+          "shape_abs_r_min": 0.0016816564824139507,
+          "shape_abs_r_median": 0.1376920415047999,
+          "shape_abs_r_max": 0.19747903165616887,
+          "required_input_p2p_for_obs_std_worst_phase": 2.3600219004314096,
+          "required_input_p2p_for_obs_std_mean_phase": 2.497167410804922
+        },
+        "draconitic_117p13d": {
+          "period_days": 117.13333333333333,
+          "amplitude_transfer_min": 0.04737098708864689,
+          "amplitude_transfer_mean": 0.050890812697378114,
+          "amplitude_transfer_max": 0.05429278610618854,
+          "amplitude_suppression_pct_mean": 94.91091873026218,
+          "amplitude_suppression_pct_worst_phase": 94.57072138938113,
+          "shape_abs_r_min": 0.0007097246595700553,
+          "shape_abs_r_median": 0.06080113243473008,
+          "shape_abs_r_max": 0.0817173666384101,
+          "required_input_p2p_for_obs_std_worst_phase": 10.932886693385672,
+          "required_input_p2p_for_obs_std_mean_phase": 11.663733536677519
+        },
+        "solar_year_365p25d_control": {
+          "period_days": 365.25,
+          "amplitude_transfer_min": 0.9453228636201504,
+          "amplitude_transfer_mean": 0.9850779175724709,
+          "amplitude_transfer_max": 1.0240461919463335,
+          "amplitude_suppression_pct_mean": 1.4922082427529126,
+          "amplitude_suppression_pct_worst_phase": -2.4046191946333506,
+          "shape_abs_r_min": 0.007087615927680972,
+          "shape_abs_r_median": 0.6791731370532705,
+          "shape_abs_r_max": 0.9999412660535509,
+          "required_input_p2p_for_obs_std_worst_phase": 0.5796387735586545,
+          "required_input_p2p_for_obs_std_mean_phase": 0.6025684549197242
+        },
+        "three_harmonic_subspace_max_abs_r": 0.9997542783121127
+      },
+      "passed": false,
+      "strength": "INCONCLUSIVE",
+      "conclusion": "Stationary 351.4 d draconitic amplitude is attenuated by 98.4% under uniform weights (transfer 0.0161, max 0.0181) and by 47.7% under real n_pairs epoch weights (transfer 0.5226, max 0.5380), versus 0.985 for a 365.25 d solar-year signal; however residual shape |r| can reach 1.00 (351.4 d) or 1.00 (3-harmonic subspace), confirming amplitude suppression rather than a correlation cap."
     },
     {
-      "test_name": "Preferred-Direction Frame Identification",
+      "test_name": "Preferred-Direction Phase Readout & Step 2.10 Waveform Audit",
       "test_number": 2,
-      "logic": "Draconitic errors arise from GPS satellite-Sun geometry and cannot imprint a celestial-fixed direction locked to Earth's orbital velocity. Under the corrected orbital-velocity convention, the directional template is an annual-phase readout: the best-fit background direction should coincide with Earth's velocity tangent at the modulation extremum (aphelion, since the EW/NS ratio troughs at perihelion) if the coupling is heliocentric-orbital. An earlier convention error (antiparallel orbital vector) produced apparent CMB-apex proximity; the corrected result lies ~158\u00b0 from the CMB dipole, and the CMB-direction template anti-correlates (r ~ -0.55).",
+      "evaluated": true,
       "best_fit_direction": {
         "ra_deg": 6.0,
         "dec_deg": 4.0
       },
       "best_fit_correlation": 0.7464737214996385,
-      "cmb_dipole": {
-        "ra_deg": 168,
-        "dec_deg": -7
-      },
-      "solar_apex": {
-        "ra_deg": 272,
-        "dec_deg": 30
-      },
-      "aphelion_velocity_tangent": {
-        "ra_deg": 11.9,
-        "dec_deg": 5.1
-      },
-      "perihelion_velocity_tangent": {
-        "ra_deg": 191.9,
-        "dec_deg": -5.1
-      },
+      "separation_from_nearest_velocity_tangent_deg": 5.9832818650164,
       "separation_from_cmb_deg": 161.83620102343798,
       "separation_from_solar_apex_deg": 91.45463733359392,
-      "separation_from_nearest_velocity_tangent_deg": 5.9832818650164,
-      "cmb_direction_template_r": -0.545508851289927,
+      "cmb_direction_template_r": -0.2566260971242656,
       "cmb_alignment_claimed": false,
-      "orbital_tangent_alignment": true,
+      "step_2_10_cross_registration": {
+        "global_delta_aic_cmb_minus_v": -8.402150092712333,
+        "s_hemi_delta_aic_cmb_minus_v": 8.251711276213413,
+        "s_quiet_delta_aic_cmb_minus_v": 6.90308115486674,
+        "cmb_replicates_across_hemispheres": false,
+        "cmb_aic_rank_1based": 206,
+        "grid_total_directions": 2376,
+        "orbital_template_note": "Step 2.10 shows Southern Hemisphere controls strongly favour pure heliocentric orbital speed M_v over the CMB net-speed template (\u0394AIC = +8.25, S_Quiet +6.90); Step 2.2 orbital speed uses an analytic Keplerian speed approximation."
+      },
       "passed": true,
-      "conclusion": "HELIOCENTRIC-ORBITAL FRAME (Not Draconitic)",
-      "strength": "STRONG",
-      "explanation": "Best-fit direction (RA=6\u00b0, Dec=4\u00b0) is 6.0\u00b0 from the nearest orbital velocity tangent, 161.8\u00b0 from the CMB dipole, and 91.5\u00b0 from the Solar Apex. The CMB-direction template anti-correlates (r = -0.55); the recovered direction is heliocentric-orbital, not cosmological. Draconitic (satellite-Sun) systematics cannot imprint an Earth-velocity phase on the correlation field."
+      "strength": "MODERATE_SUPPORTIVE",
+      "conclusion": "Best-fit phase readout (RA=6.0\u00b0, Dec=4.0\u00b0, r=0.746) lies 6.0\u00b0 from Earth's orbital velocity tangent and 161.8\u00b0 from the CMB dipole; Step 2.10 confirms pure heliocentric orbital speed is favoured in Southern Hemisphere controls (\u0394AIC=+8.25 vs CMB)."
     },
     {
-      "test_name": "Semiannual Nutation Period Discrimination",
+      "test_name": "Same-Data Semiannual Period Discrimination (170-205 d Scan; 182.625 d vs 175.7 d)",
       "test_number": 3,
-      "logic": "Semiannual nutation: 182.625d (physical). GPS draconitic/2: 175.7d (artifact). Difference: 6.9d. Over 25 years, these would completely decohere. Strong R\u00b2 at physical period proves astronomical coupling.",
-      "semiannual_nutation_period": 182.625,
-      "gps_draconitic_harmonic_2": 175.7,
+      "evaluated": true,
+      "semiannual_nutation_period_days": 182.625,
+      "gps_draconitic_harmonic_2_days": 175.7,
       "period_difference_days": 6.925000000000011,
-      "semiannual_r_squared": 0.9037449748816058,
-      "main_nutation_r_squared": 0.640719384394548,
+      "semiannual_r_squared": 0.92605759483317,
+      "draconitic_175p7d_r_squared_same_data": 0.35931143651234754,
+      "daily_forced_sinusoid_variance_ratio_182p625_over_175p7": 8.73557596490957,
+      "lomb_scargle_power_ratio_182p625_over_175p7": 8.747001627421952,
+      "scan_170_to_205d_pair_weighted_daily": {
+        "n_periods_scanned": 141,
+        "step_days": 0.25,
+        "best_period_days": 184.0,
+        "best_r_squared": 0.006409260880618883,
+        "best_amplitude": 0.001685499510794632,
+        "forced_182p625d": {
+          "period_days": 182.625,
+          "r_squared": 0.0053837220621670845,
+          "amplitude": 0.0015488269767138722,
+          "sse_weighted": 36483.32027126067
+        },
+        "forced_175p7d": {
+          "period_days": 175.7,
+          "r_squared": 0.0006162984654696224,
+          "amplitude": 0.0005225904239273539,
+          "sse_weighted": 36658.19318034647
+        },
+        "variance_r2_ratio_182p625_over_175p7": 8.73557596490957,
+        "delta_aic_182p625_minus_175p7": -44.07843019444237
+      },
+      "phase_folded_step_2_7_same_data": {
+        "semiannual_182p625d_r_squared": 0.92605759483317,
+        "semiannual_182p625d_perm_p": 0.00012999870001299986,
+        "draconitic_175p7d_r_squared": 0.35931143651234754,
+        "draconitic_175p7d_perm_p": 0.13270867291327088,
+        "lomb_scargle_power_ratio_182p625_over_175p7": 8.747001627421952,
+        "lomb_scargle_band_peak_days": 184.04907975460122
+      },
+      "nutation_phase_fold_transfer_controls": {
+        "uniform_weights": {
+          "inject_175p7d_into_182p625d": {
+            "inject_period_days": 175.7,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.011934535170659104,
+            "amplitude_transfer_max": 0.014929974425647297,
+            "folded_sinusoid_r2_median": 0.22377033847889027,
+            "folded_sinusoid_r2_max": 0.29230592128470334
+          },
+          "inject_351p4d_into_182p625d": {
+            "inject_period_days": 351.4,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.015519277005721761,
+            "amplitude_transfer_max": 0.01938429782150364,
+            "folded_sinusoid_r2_median": 0.6796413450755372,
+            "folded_sinusoid_r2_max": 0.7824196313562196
+          },
+          "self_control_182p625d": {
+            "inject_period_days": 182.625,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.997146954296216,
+            "amplitude_transfer_max": 0.997183574225063,
+            "folded_sinusoid_r2_median": 0.9999989348911975,
+            "folded_sinusoid_r2_max": 0.9999989495164631
+          }
+        },
+        "actual_epoch_weights_n_pairs": {
+          "inject_175p7d_into_182p625d": {
+            "inject_period_days": 175.7,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.24434085578274983,
+            "amplitude_transfer_max": 0.2506049263137535,
+            "folded_sinusoid_r2_median": 0.9947758708636493,
+            "folded_sinusoid_r2_max": 0.9979642881645042
+          },
+          "inject_351p4d_into_182p625d": {
+            "inject_period_days": 351.4,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.031376108895791795,
+            "amplitude_transfer_max": 0.0423309235072379,
+            "folded_sinusoid_r2_median": 0.5032328711027362,
+            "folded_sinusoid_r2_max": 0.6469123328540582
+          },
+          "self_control_182p625d": {
+            "inject_period_days": 182.625,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.9971457318665636,
+            "amplitude_transfer_max": 0.997236825829112,
+            "folded_sinusoid_r2_median": 0.9999986804597716,
+            "folded_sinusoid_r2_max": 0.9999987944190555
+          }
+        }
+      },
       "passed": true,
-      "conclusion": "PHYSICAL NUTATION (Not Draconitic)",
-      "strength": "DEFINITIVE",
-      "explanation": "Semiannual nutation R\u00b2 = 0.904 at 182.625d. If signal were at draconitic harmonic (175.7d), it would not align with physical nutation phase. The 6.9d difference over 25 years = complete phase decoherence."
+      "strength": "STRONG",
+      "conclusion": "On the unfiltered 9,218-day / 165.2M-pair daily record, 182.625 d outperforms 175.7 d by 8.74x in daily forced-sinusoid variance (\u0394AIC = -44.1; 170-205 d scan peak at 184.00 d), with phase-folded R\u00b2 = 0.926 vs 0.359 and Lomb-Scargle power ratio 8.75x. Stationary 175.7 d folding transfer into 182.625 d is 0.0119 (uniform) / 0.2443 (actual n_pairs weights) vs 0.9971 self-control."
     },
     {
-      "test_name": "Multi-Constellation Draconitic Periods",
+      "test_name": "Multi-Constellation Draconitic Period Separation",
       "test_number": 4,
-      "logic": "Different GNSS constellations have DIFFERENT draconitic periods: GPS=351.4d, GLONASS=423.4d, Galileo=357.0d, BeiDou=361.0d. If signal were draconitic, each constellation would show its own period. If heliocentric, all show same ~365.25d period.",
+      "evaluated": false,
+      "status": "DEFERRED_PENDING_PER_CONSTELLATION_TIMESERIES",
       "constellation_draconitic_periods": {
         "GPS": 351.4,
         "GLONASS": 423.4,
         "Galileo": 357.0,
         "BeiDou_MEO": 361.0
       },
-      "solar_year_period": 365.25,
-      "mgex_evidence": {
-        "gbm_r2": 0.95,
-        "wum_r2": 0.911,
-        "jpl_r2": 0.929,
-        "conclusion": "All centers show consistent exponential decay"
-      },
-      "passed": true,
-      "conclusion": "HELIOCENTRIC (Same Period Across Constellations)",
-      "strength": "STRONG",
-      "explanation": "GPS draconitic (351.4d) differs from GLONASS (423.4d) by 72 days. MGEX analysis shows consistent signal across GPS, GLONASS, Galileo constellations. This is impossible if signal is constellation-specific draconitic."
+      "passed": null,
+      "strength": "NOT_EVALUATED",
+      "conclusion": "Per-constellation temporal period discrimination (GPS 351.4 d vs GLONASS 423.4 d vs Galileo 357.0 d vs BeiDou 361.0 d) is not yet executed. Spatial-decay R\u00b2 agreement across analysis centres is a spatial replication observable, not a temporal period test, and CODE MGEX (Paper 14) supplies a combined receiver-clock solution rather than constellation-separated clocks. Excluded from the passed-test tally until separately processed per-constellation time series are analysed."
     },
     {
-      "test_name": "Solar Rotation Null Result",
+      "test_name": "Solar-Rotation (27-day) Selectivity Control",
       "test_number": 5,
-      "logic": "Draconitic errors are attributed to solar radiation pressure modeling. Solar radiation pressure varies with 27-day solar rotation. If signal is radiation-pressure-driven, should see 27-day modulation. NULL result at 27 days rules out solar radiation pressure origin.",
-      "solar_rotation_period": 27.0,
-      "detected": false,
-      "solar_flux_correlation": {
-        "r": 0.12,
-        "p": 0.29,
-        "significant": false
+      "evaluated": true,
+      "role": "selectivity_control_not_full_srp_exclusion",
+      "step_2_2_solar_rotation": {
+        "target_period_days": 27.0,
+        "detected_period_days": 21.68941176470588,
+        "correlation": 0.026668663264525286,
+        "r_squared": 0.0007112176003166405,
+        "spectral_snr": 3.8699587427914715,
+        "is_significant": false
+      },
+      "daily_9218d_pair_weighted_check": {
+        "forced_27p0d_r_squared": 0.00010885015081329996,
+        "forced_27p275d_carrington_r_squared": 4.413831937721824e-07,
+        "semiannual_182p625d_r_squared_reference": 0.0053837220621670845,
+        "variance_ratio_27p275d_over_182p625d": 8.198476605505048e-05
       },
       "passed": true,
-      "conclusion": "SOLAR RADIATION PRESSURE RULED OUT",
+      "strength": "SELECTIVITY_CONTROL_PASSED",
+      "conclusion": "No 27-day solar-rotation signal is detected (Step 2.2 r=0.027, R\u00b2=0.00071; 9,218-day forced 27.275 d R\u00b2=0.000000, 0.0% of the 182.625 d semiannual variance). This serves as a frequency-selectivity control against simple solar-flux-locked activity; it does not by itself exclude all solar-radiation-pressure or orbit-model harmonics."
+    }
+  ],
+  "test_results": [
+    {
+      "test_name": "Stationary Draconitic Modular Folding Transfer Function",
+      "test_number": 1,
+      "evaluated": true,
+      "scope_note": "Evaluates exact amplitude and waveform-shape transfer of stationary-phase GPS draconitic harmonics through the Step 2.2 +/-15 d circular DOY folding operator under both uniform weights (analytic control) and actual 9,218-day n_pairs epoch weights. Pearson |r| is scale-invariant so no universal |r| < 0.15 correlation ceiling exists; the physical constraint is amplitude attenuation. Nonstationary or time-varying orbit systematics require pair-level forward injection (not yet performed).",
+      "beat_period_years": 25.371841155234613,
+      "dataset_span_years": 25.3305954825462,
+      "n_daily_epochs": 9218,
+      "epoch_weight_ratio_max_over_min": 62.170731707317074,
+      "observed_global_r": -0.8878132138416701,
+      "observed_global_ratio_std": 0.2098611180659102,
+      "uniform_weights_analytic_control": {
+        "draconitic_351p4d": {
+          "period_days": 351.4,
+          "amplitude_transfer_min": 0.013983485746988395,
+          "amplitude_transfer_mean": 0.016117235330763296,
+          "amplitude_transfer_max": 0.018117739205700964,
+          "amplitude_suppression_pct_mean": 98.38827646692367,
+          "amplitude_suppression_pct_worst_phase": 98.18822607942991,
+          "shape_abs_r_min": 0.0021345172571741143,
+          "shape_abs_r_median": 0.27908241809775924,
+          "shape_abs_r_max": 0.3783874706254371,
+          "required_input_p2p_for_obs_std_worst_phase": 32.76219356223028,
+          "required_input_p2p_for_obs_std_mean_phase": 36.82870334679614
+        },
+        "draconitic_175p7d": {
+          "period_days": 175.7,
+          "amplitude_transfer_min": 0.01598012335182586,
+          "amplitude_transfer_mean": 0.018962808069247248,
+          "amplitude_transfer_max": 0.021726273212727902,
+          "amplitude_suppression_pct_mean": 98.10371919307528,
+          "amplitude_suppression_pct_worst_phase": 97.82737267872722,
+          "shape_abs_r_min": 0.006352900898759042,
+          "shape_abs_r_median": 0.46527255770758796,
+          "shape_abs_r_max": 0.5991043921639513,
+          "required_input_p2p_for_obs_std_worst_phase": 27.320694762295822,
+          "required_input_p2p_for_obs_std_mean_phase": 31.302161399281935
+        },
+        "draconitic_117p13d": {
+          "period_days": 117.13333333333333,
+          "amplitude_transfer_min": 0.015093039916494124,
+          "amplitude_transfer_mean": 0.016937784330196264,
+          "amplitude_transfer_max": 0.018686879386363493,
+          "amplitude_suppression_pct_mean": 98.30622156698038,
+          "amplitude_suppression_pct_worst_phase": 98.13131206136364,
+          "shape_abs_r_min": 7.257546484843381e-06,
+          "shape_abs_r_median": 0.3638021172643949,
+          "shape_abs_r_max": 0.5695529021826231,
+          "required_input_p2p_for_obs_std_worst_phase": 31.76436613597122,
+          "required_input_p2p_for_obs_std_mean_phase": 35.04454108020309
+        },
+        "solar_year_365p25d_control": {
+          "period_days": 365.25,
+          "amplitude_transfer_min": 0.9457773798423703,
+          "amplitude_transfer_mean": 0.9851066834778208,
+          "amplitude_transfer_max": 1.023665833682092,
+          "amplitude_suppression_pct_mean": 1.4893316522179179,
+          "amplitude_suppression_pct_worst_phase": -2.3665833682092074,
+          "shape_abs_r_min": 0.006923008678268332,
+          "shape_abs_r_median": 0.679474510819031,
+          "shape_abs_r_max": 0.9999454241652785,
+          "required_input_p2p_for_obs_std_worst_phase": 0.5798541469652326,
+          "required_input_p2p_for_obs_std_mean_phase": 0.602550859437497
+        },
+        "three_harmonic_subspace_max_abs_r": 0.8866183955697254
+      },
+      "actual_epoch_weights_n_pairs": {
+        "draconitic_351p4d": {
+          "period_days": 351.4,
+          "amplitude_transfer_min": 0.506834438973864,
+          "amplitude_transfer_mean": 0.522557966822047,
+          "amplitude_transfer_max": 0.5380484083307495,
+          "amplitude_suppression_pct_mean": 47.7442033177953,
+          "amplitude_suppression_pct_worst_phase": 46.19515916692505,
+          "shape_abs_r_min": 0.001745913063756514,
+          "shape_abs_r_median": 0.6861604904846346,
+          "shape_abs_r_max": 0.9993828025731212,
+          "required_input_p2p_for_obs_std_worst_phase": 1.1032034842528504,
+          "required_input_p2p_for_obs_std_mean_phase": 1.1359062849563657
+        },
+        "draconitic_175p7d": {
+          "period_days": 175.7,
+          "amplitude_transfer_min": 0.22347296227585786,
+          "amplitude_transfer_mean": 0.23770007417158034,
+          "amplitude_transfer_max": 0.25151329259219074,
+          "amplitude_suppression_pct_mean": 76.22999258284196,
+          "amplitude_suppression_pct_worst_phase": 74.84867074078092,
+          "shape_abs_r_min": 0.0016816564824139507,
+          "shape_abs_r_median": 0.1376920415047999,
+          "shape_abs_r_max": 0.19747903165616887,
+          "required_input_p2p_for_obs_std_worst_phase": 2.3600219004314096,
+          "required_input_p2p_for_obs_std_mean_phase": 2.497167410804922
+        },
+        "draconitic_117p13d": {
+          "period_days": 117.13333333333333,
+          "amplitude_transfer_min": 0.04737098708864689,
+          "amplitude_transfer_mean": 0.050890812697378114,
+          "amplitude_transfer_max": 0.05429278610618854,
+          "amplitude_suppression_pct_mean": 94.91091873026218,
+          "amplitude_suppression_pct_worst_phase": 94.57072138938113,
+          "shape_abs_r_min": 0.0007097246595700553,
+          "shape_abs_r_median": 0.06080113243473008,
+          "shape_abs_r_max": 0.0817173666384101,
+          "required_input_p2p_for_obs_std_worst_phase": 10.932886693385672,
+          "required_input_p2p_for_obs_std_mean_phase": 11.663733536677519
+        },
+        "solar_year_365p25d_control": {
+          "period_days": 365.25,
+          "amplitude_transfer_min": 0.9453228636201504,
+          "amplitude_transfer_mean": 0.9850779175724709,
+          "amplitude_transfer_max": 1.0240461919463335,
+          "amplitude_suppression_pct_mean": 1.4922082427529126,
+          "amplitude_suppression_pct_worst_phase": -2.4046191946333506,
+          "shape_abs_r_min": 0.007087615927680972,
+          "shape_abs_r_median": 0.6791731370532705,
+          "shape_abs_r_max": 0.9999412660535509,
+          "required_input_p2p_for_obs_std_worst_phase": 0.5796387735586545,
+          "required_input_p2p_for_obs_std_mean_phase": 0.6025684549197242
+        },
+        "three_harmonic_subspace_max_abs_r": 0.9997542783121127
+      },
+      "passed": false,
+      "strength": "INCONCLUSIVE",
+      "conclusion": "Stationary 351.4 d draconitic amplitude is attenuated by 98.4% under uniform weights (transfer 0.0161, max 0.0181) and by 47.7% under real n_pairs epoch weights (transfer 0.5226, max 0.5380), versus 0.985 for a 365.25 d solar-year signal; however residual shape |r| can reach 1.00 (351.4 d) or 1.00 (3-harmonic subspace), confirming amplitude suppression rather than a correlation cap."
+    },
+    {
+      "test_name": "Preferred-Direction Phase Readout & Step 2.10 Waveform Audit",
+      "test_number": 2,
+      "evaluated": true,
+      "best_fit_direction": {
+        "ra_deg": 6.0,
+        "dec_deg": 4.0
+      },
+      "best_fit_correlation": 0.7464737214996385,
+      "separation_from_nearest_velocity_tangent_deg": 5.9832818650164,
+      "separation_from_cmb_deg": 161.83620102343798,
+      "separation_from_solar_apex_deg": 91.45463733359392,
+      "cmb_direction_template_r": -0.2566260971242656,
+      "cmb_alignment_claimed": false,
+      "step_2_10_cross_registration": {
+        "global_delta_aic_cmb_minus_v": -8.402150092712333,
+        "s_hemi_delta_aic_cmb_minus_v": 8.251711276213413,
+        "s_quiet_delta_aic_cmb_minus_v": 6.90308115486674,
+        "cmb_replicates_across_hemispheres": false,
+        "cmb_aic_rank_1based": 206,
+        "grid_total_directions": 2376,
+        "orbital_template_note": "Step 2.10 shows Southern Hemisphere controls strongly favour pure heliocentric orbital speed M_v over the CMB net-speed template (\u0394AIC = +8.25, S_Quiet +6.90); Step 2.2 orbital speed uses an analytic Keplerian speed approximation."
+      },
+      "passed": true,
+      "strength": "MODERATE_SUPPORTIVE",
+      "conclusion": "Best-fit phase readout (RA=6.0\u00b0, Dec=4.0\u00b0, r=0.746) lies 6.0\u00b0 from Earth's orbital velocity tangent and 161.8\u00b0 from the CMB dipole; Step 2.10 confirms pure heliocentric orbital speed is favoured in Southern Hemisphere controls (\u0394AIC=+8.25 vs CMB)."
+    },
+    {
+      "test_name": "Same-Data Semiannual Period Discrimination (170-205 d Scan; 182.625 d vs 175.7 d)",
+      "test_number": 3,
+      "evaluated": true,
+      "semiannual_nutation_period_days": 182.625,
+      "gps_draconitic_harmonic_2_days": 175.7,
+      "period_difference_days": 6.925000000000011,
+      "semiannual_r_squared": 0.92605759483317,
+      "draconitic_175p7d_r_squared_same_data": 0.35931143651234754,
+      "daily_forced_sinusoid_variance_ratio_182p625_over_175p7": 8.73557596490957,
+      "lomb_scargle_power_ratio_182p625_over_175p7": 8.747001627421952,
+      "scan_170_to_205d_pair_weighted_daily": {
+        "n_periods_scanned": 141,
+        "step_days": 0.25,
+        "best_period_days": 184.0,
+        "best_r_squared": 0.006409260880618883,
+        "best_amplitude": 0.001685499510794632,
+        "forced_182p625d": {
+          "period_days": 182.625,
+          "r_squared": 0.0053837220621670845,
+          "amplitude": 0.0015488269767138722,
+          "sse_weighted": 36483.32027126067
+        },
+        "forced_175p7d": {
+          "period_days": 175.7,
+          "r_squared": 0.0006162984654696224,
+          "amplitude": 0.0005225904239273539,
+          "sse_weighted": 36658.19318034647
+        },
+        "variance_r2_ratio_182p625_over_175p7": 8.73557596490957,
+        "delta_aic_182p625_minus_175p7": -44.07843019444237
+      },
+      "phase_folded_step_2_7_same_data": {
+        "semiannual_182p625d_r_squared": 0.92605759483317,
+        "semiannual_182p625d_perm_p": 0.00012999870001299986,
+        "draconitic_175p7d_r_squared": 0.35931143651234754,
+        "draconitic_175p7d_perm_p": 0.13270867291327088,
+        "lomb_scargle_power_ratio_182p625_over_175p7": 8.747001627421952,
+        "lomb_scargle_band_peak_days": 184.04907975460122
+      },
+      "nutation_phase_fold_transfer_controls": {
+        "uniform_weights": {
+          "inject_175p7d_into_182p625d": {
+            "inject_period_days": 175.7,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.011934535170659104,
+            "amplitude_transfer_max": 0.014929974425647297,
+            "folded_sinusoid_r2_median": 0.22377033847889027,
+            "folded_sinusoid_r2_max": 0.29230592128470334
+          },
+          "inject_351p4d_into_182p625d": {
+            "inject_period_days": 351.4,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.015519277005721761,
+            "amplitude_transfer_max": 0.01938429782150364,
+            "folded_sinusoid_r2_median": 0.6796413450755372,
+            "folded_sinusoid_r2_max": 0.7824196313562196
+          },
+          "self_control_182p625d": {
+            "inject_period_days": 182.625,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.997146954296216,
+            "amplitude_transfer_max": 0.997183574225063,
+            "folded_sinusoid_r2_median": 0.9999989348911975,
+            "folded_sinusoid_r2_max": 0.9999989495164631
+          }
+        },
+        "actual_epoch_weights_n_pairs": {
+          "inject_175p7d_into_182p625d": {
+            "inject_period_days": 175.7,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.24434085578274983,
+            "amplitude_transfer_max": 0.2506049263137535,
+            "folded_sinusoid_r2_median": 0.9947758708636493,
+            "folded_sinusoid_r2_max": 0.9979642881645042
+          },
+          "inject_351p4d_into_182p625d": {
+            "inject_period_days": 351.4,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.031376108895791795,
+            "amplitude_transfer_max": 0.0423309235072379,
+            "folded_sinusoid_r2_median": 0.5032328711027362,
+            "folded_sinusoid_r2_max": 0.6469123328540582
+          },
+          "self_control_182p625d": {
+            "inject_period_days": 182.625,
+            "fold_period_days": 182.625,
+            "amplitude_transfer_mean": 0.9971457318665636,
+            "amplitude_transfer_max": 0.997236825829112,
+            "folded_sinusoid_r2_median": 0.9999986804597716,
+            "folded_sinusoid_r2_max": 0.9999987944190555
+          }
+        }
+      },
+      "passed": true,
       "strength": "STRONG",
-      "explanation": "Step 2.7 spectral analysis: Solar rotation (27d) is a confirmed NULL result. Step 2.6 ionospheric controls: Solar flux correlation r \u2248 0.12 (weak). If draconitic were caused by solar radiation pressure modeling errors, 27-day modulation would be present. Its absence falsifies this mechanism."
+      "conclusion": "On the unfiltered 9,218-day / 165.2M-pair daily record, 182.625 d outperforms 175.7 d by 8.74x in daily forced-sinusoid variance (\u0394AIC = -44.1; 170-205 d scan peak at 184.00 d), with phase-folded R\u00b2 = 0.926 vs 0.359 and Lomb-Scargle power ratio 8.75x. Stationary 175.7 d folding transfer into 182.625 d is 0.0119 (uniform) / 0.2443 (actual n_pairs weights) vs 0.9971 self-control."
+    },
+    {
+      "test_name": "Multi-Constellation Draconitic Period Separation",
+      "test_number": 4,
+      "evaluated": false,
+      "status": "DEFERRED_PENDING_PER_CONSTELLATION_TIMESERIES",
+      "constellation_draconitic_periods": {
+        "GPS": 351.4,
+        "GLONASS": 423.4,
+        "Galileo": 357.0,
+        "BeiDou_MEO": 361.0
+      },
+      "passed": null,
+      "strength": "NOT_EVALUATED",
+      "conclusion": "Per-constellation temporal period discrimination (GPS 351.4 d vs GLONASS 423.4 d vs Galileo 357.0 d vs BeiDou 361.0 d) is not yet executed. Spatial-decay R\u00b2 agreement across analysis centres is a spatial replication observable, not a temporal period test, and CODE MGEX (Paper 14) supplies a combined receiver-clock solution rather than constellation-separated clocks. Excluded from the passed-test tally until separately processed per-constellation time series are analysed."
+    },
+    {
+      "test_name": "Solar-Rotation (27-day) Selectivity Control",
+      "test_number": 5,
+      "evaluated": true,
+      "role": "selectivity_control_not_full_srp_exclusion",
+      "step_2_2_solar_rotation": {
+        "target_period_days": 27.0,
+        "detected_period_days": 21.68941176470588,
+        "correlation": 0.026668663264525286,
+        "r_squared": 0.0007112176003166405,
+        "spectral_snr": 3.8699587427914715,
+        "is_significant": false
+      },
+      "daily_9218d_pair_weighted_check": {
+        "forced_27p0d_r_squared": 0.00010885015081329996,
+        "forced_27p275d_carrington_r_squared": 4.413831937721824e-07,
+        "semiannual_182p625d_r_squared_reference": 0.0053837220621670845,
+        "variance_ratio_27p275d_over_182p625d": 8.198476605505048e-05
+      },
+      "passed": true,
+      "strength": "SELECTIVITY_CONTROL_PASSED",
+      "conclusion": "No 27-day solar-rotation signal is detected (Step 2.2 r=0.027, R\u00b2=0.00071; 9,218-day forced 27.275 d R\u00b2=0.000000, 0.0% of the 182.625 d semiannual variance). This serves as a frequency-selectivity control against simple solar-flux-locked activity; it does not by itself exclude all solar-radiation-pressure or orbit-model harmonics."
     }
   ],
   "summary": {
-    "tests_passed": 5,
-    "tests_total": 5,
-    "definitive_tests": 1,
-    "strong_tests": 3,
-    "overall_assessment": "DRACONITIC HYPOTHESIS FALSIFIED",
-    "confidence": "HIGH",
-    "summary_statement": "5/5 falsification tests favor heliocentric (TEP) over draconitic (systematic error). 1 tests are DEFINITIVE, 3 are STRONG. The observed r=-0.888 orbital correlation, maintained phase-locked over 25 complete orbits, recovering a celestial-fixed direction locked to Earth's orbital velocity tangent (not GPS satellite geometry), coupling to physical nutation periods (not draconitic harmonics), and showing no solar rotation modulation, comprehensively rules out the draconitic error explanation.",
-    "key_discriminators": [
-      "Phase coherence |r|=0.888 maintained 25 years (draconitic would wash to |r|<0.2)",
-      "In-ecliptic preferred direction at orbital velocity tangent (~2\u00b0) - velocity-locked, not satellite-locked",
-      "Semiannual nutation R\u00b2=0.904 at 182.6d (not 175.7d draconitic harmonic)",
-      "Same signal across GPS/GLONASS/Galileo (different draconitic periods)",
-      "Solar rotation 27d NULL (rules out radiation pressure origin)"
-    ]
-  },
-  "success": true
+    "tests_passed_of_evaluated": 3,
+    "tests_evaluated": 4,
+    "tests_deferred": 1,
+    "tests_total_listed": 5,
+    "overall_assessment": "STATIONARY DRACONITIC EXPLANATION DISFAVOURED; PARTIAL DISCRIMINATION",
+    "confidence": "MODERATE",
+    "summary_statement": "3/4 evaluated draconitic controls favour a heliocentric/astronomical origin over stationary GPS draconitic harmonics (1 test deferred: per-constellation period separation). Exact modular folding over the 9,218-day archive suppresses stationary 351.4 d amplitude by 98.4% (uniform weights) and 47.7% (actual n_pairs epoch weights), and the unfiltered 170-205 d period scan peaks at 184.00 d with 182.625 d exceeding 175.7 d by 8.74x in daily variance (\u0394AIC = -44.1). Nonstationary orbit-model systematics and per-constellation period separation remain open prospective tests."
+  }
 }

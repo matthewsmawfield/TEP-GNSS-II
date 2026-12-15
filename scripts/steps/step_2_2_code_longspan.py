@@ -176,12 +176,17 @@ def performance_monitor(func):
     return wrapper
 
 def autocorr_robust_correlation(x, y, max_lags=None, n_perm:int = None):
-    x = np.array(x)
-    y = np.array(y)
-    n = len(x)
-    if max_lags is None:
-        max_lags = min(20, n // 5)
-    r_raw, p_raw = stats.pearsonr(x, y)
+    """Bartlett lag-1 autocorrelation diagnostic without hidden n_eff floor or clipping.
+
+    Delegates to scripts.utils.surrogates.autocorr_robust_correlation_unfloored so
+    strongly autocorrelated folded curves with n_eff <= 2 report None/suppressed
+    parametric p-values rather than silently substituting an artificial floor.
+    """
+    from scripts.utils.surrogates import autocorr_robust_correlation_unfloored
+
+    x = np.array(x, dtype=float)
+    y = np.array(y, dtype=float)
+    res = autocorr_robust_correlation_unfloored(x, y, max_lags=max_lags)
 
     # Optional permutation p-value (controls arbitrary autocorrelation structure)
     p_perm = None
@@ -195,34 +200,19 @@ def autocorr_robust_correlation(x, y, max_lags=None, n_perm:int = None):
         _, p_emp = permuted_pearson(x, y, n_perm=n_perm)
         p_perm = p_emp
         print_status(f"Permutation test (n={n_perm}) p-value: {p_perm:.4g}", "INFO")
-    acf_x = acf(x, nlags=max_lags, alpha=0.05)
-    acf_y = acf(y, nlags=max_lags, alpha=0.05)
-    r1_x = acf_x[0][1] if len(acf_x[0]) > 1 else 0
-    r1_y = acf_y[0][1] if len(acf_y[0]) > 1 else 0
-    r1_x = np.clip(r1_x, -0.95, 0.95)
-    r1_y = np.clip(r1_y, -0.95, 0.95)
-    n_eff = n * (1 - r1_x * r1_y) / (1 + r1_x * r1_y)
-    n_eff = max(10, n_eff)
-    se_corrected = np.sqrt((1 - r_raw**2) / (n_eff - 2))
-    t_stat = r_raw / se_corrected
-    p_corrected = 2 * (1 - stats.t.cdf(np.abs(t_stat), n_eff - 2))
+
     try:
         X = sm.add_constant(x)
         model = sm.OLS(y, X).fit()
         residuals = model.resid
-        ljung_box = acorr_ljungbox(residuals, lags=min(10, len(residuals)//5), return_df=True)
-        ljung_box_p = ljung_box['lb_pvalue'].iloc[-1]
+        ljung_box = acorr_ljungbox(residuals, lags=min(10, max(1, len(residuals)//5)), return_df=True)
+        ljung_box_p = float(ljung_box['lb_pvalue'].iloc[-1])
     except (ValueError, np.linalg.LinAlgError, statsmodels.tools.sm_exceptions.PerfectSeparationError):
-        # Fall back to NaN if OLS fails (e.g., singular matrix)
         ljung_box_p = np.nan
-    return {
-        'correlation': float(r_raw),
-        'p_value_raw': float(p_raw),
-        'p_value_autocorr_corrected': float(p_corrected),
-        'p_value_permutation': float(p_perm) if p_perm is not None else None,
-        'n_effective': float(n_eff),
-        'ljung_box_p': float(ljung_box_p) if not np.isnan(ljung_box_p) else np.nan
-    }
+
+    res['p_value_permutation'] = float(p_perm) if p_perm is not None else None
+    res['ljung_box_p'] = ljung_box_p
+    return res
 
 def bh_fdr(pvals, alpha=0.05):
     pvals = np.array(pvals, dtype=float)
@@ -1107,9 +1097,11 @@ def run_temporal_orbital_tracking_analysis(complete_df: pd.DataFrame) -> Dict:
     # Convert date column to datetime and extract day of year
     complete_df['date'] = pd.to_datetime(complete_df['date'])
     complete_df['day_of_year'] = complete_df['date'].dt.dayofyear
+    complete_df['year'] = complete_df['date'].dt.year
     
     print_status(f"Temporal range: {complete_df['date'].min()} to {complete_df['date'].max()}", "INFO")
     print_status(f"Day of year range: {complete_df['day_of_year'].min()} to {complete_df['day_of_year'].max()}", "INFO")
+    print_status(f"Year range: {complete_df['year'].min()} to {complete_df['year'].max()} ({complete_df['year'].nunique()} unique years)", "INFO")
     
     # Check if azimuths are already computed (from Step 2.1)
     if 'azimuth' in complete_df.columns and complete_df['azimuth'].notna().all():
@@ -1486,44 +1478,49 @@ def run_temporal_orbital_tracking_analysis(complete_df: pd.DataFrame) -> Dict:
 
     
     # ========================================
-    # P-VALUE RECONCILIATION (NEW)
+    # P-VALUE RECONCILIATION (CANONICAL GLOBAL, NO OVERLAPPING POOL)
     # ========================================
-    # Compute global statistics from all temporal samples (both hemispheres)
-    all_ratios = [t['ew_ns_ratio'] for t in temporal_tracking]
-    all_speeds = [t['orbital_speed_kms'] for t in temporal_tracking]
-    if len(all_ratios) >= 10:
-        # Raw Pearson
-        r_raw, p_raw = stats.pearsonr(all_speeds, all_ratios)
-        # Bartlett autocorr correction
-        r1_x = acf(all_ratios, nlags=1, fft=False)[1]
-        r1_y = acf(all_speeds, nlags=1, fft=False)[1]
-        n = len(all_ratios)
-        n_eff = n * (1 - r1_x * r1_y) / (1 + r1_x * r1_y)
-        n_eff = max(3, n_eff)
-        se = math.sqrt((1 - r_raw ** 2) / (n_eff - 2))
-        t_stat = r_raw / se
-        p_bartlett = 2 * (1 - stats.t.cdf(abs(t_stat), n_eff - 2))
-        # Monte Carlo surrogate
-        rng = np.random.default_rng(12345)
-        n_perm = N_PERM_RECON
-        count = 0
-        for _ in range(n_perm):
-            perm = rng.permutation(all_ratios)
-            r_perm = stats.pearsonr(all_speeds, perm)[0]
-            if abs(r_perm) >= abs(r_raw):
-                count += 1
-        p_perm = (count + 1) / (n_perm + 1)
+    # Never pool the 7 overlapping buckets (GLOBAL, N, S, quiet, storm) into 238 rows
+    # (which creates artificial negative lag-1 alternation and n_effective > n_raw).
+    from scripts.utils.surrogates import (
+        autocorr_robust_correlation_unfloored,
+        exhaustive_circular_shift_test,
+        fft_phase_randomized_surrogates,
+        residual_and_boxcar_window_inference,
+        sort_temporal_tracking_records,
+    )
+    global_ordered = sort_temporal_tracking_records([
+        t for t in temporal_tracking if t.get('bucket', t.get('hemisphere')) == 'GLOBAL'
+    ])
+    if len(global_ordered) >= 10:
+        g_speeds = np.array([float(t['orbital_speed_kms']) for t in global_ordered])
+        g_ratios = np.array([float(t['ew_ns_ratio']) for t in global_ordered])
+        g_doys = np.array([float(t.get('day_of_year', 15.0 + 10.0 * i)) for i, t in enumerate(global_ordered)])
+        g_bart = autocorr_robust_correlation_unfloored(g_speeds, g_ratios)
+        g_fft = fft_phase_randomized_surrogates(g_speeds, g_ratios, n_surrogates=200000, random_seed=20261209)
+        g_shift = exhaustive_circular_shift_test(g_speeds, g_ratios)
+        g_win = residual_and_boxcar_window_inference(g_speeds, g_ratios, doy=g_doys, n_surrogates=200000, random_seed=20261209)
         pvalue_reconciliation = {
             'success': True,
-            'correlation': float(r_raw),
-            'pearson_raw_p': float(p_raw),
-            'pearson_autocorr_p': float(p_bartlett),
-            'monte_carlo_p': float(p_perm),
-            'n_raw': int(n),
-            'n_effective': float(n_eff)
+            'bucket': 'GLOBAL',
+            'pooled_overlapping_buckets_removed': True,
+            'correlation': g_bart['correlation'],
+            'pearson_raw_p': g_bart['p_value_raw'],
+            'pearson_autocorr_p_unfloored': g_bart['p_value_autocorr_corrected'],
+            'n_raw': g_bart['n_raw'],
+            'n_effective_unfloored': g_bart['n_effective_unfloored'],
+            'df_valid': g_bart['df_valid'],
+            'fft_surrogate_p_two_sided': g_fft['p_two_sided_abs'],
+            'fft_surrogate_p_negative_directional': g_fft['p_negative_directional'],
+            'circular_shift_p_two_sided_exact': g_shift['p_two_sided_abs_exact'],
+            'circular_shift_p_negative_exact': g_shift['p_negative_directional_exact'],
+            'residual_acf_bartlett': g_win['residual_acf_bartlett'],
+            'boxcar_window_overlap': g_win['boxcar_window_overlap'],
+            'fundamental_harmonic_phase_lock': g_win['fundamental_harmonic_phase_lock'],
+            'non_overlapping_decimated': g_win['non_overlapping_decimated'],
         }
     else:
-        pvalue_reconciliation = {'success': False, 'error': 'insufficient_samples'}
+        pvalue_reconciliation = {'success': False, 'error': 'insufficient_global_samples'}
     
     # Statistical analysis of temporal patterns
     days = [t['day_of_year'] for t in temporal_tracking]
@@ -1628,7 +1625,15 @@ def run_temporal_orbital_tracking_analysis(complete_df: pd.DataFrame) -> Dict:
             'n_temporal_samples': len(temporal_tracking),
             'mean_ew_ns_ratio': np.mean(ew_ns_ratios),
             'ew_ns_ratio_std': np.std(ew_ns_ratios),
-            'ew_ns_ratio_range': [min(ew_ns_ratios), max(ew_ns_ratios)]
+            'ew_ns_ratio_range': [min(ew_ns_ratios), max(ew_ns_ratios)],
+            # The p-values in this block are uncorrected naive Pearson values
+            # assuming i.i.d. samples; valid inference requires the unfloored
+            # 4-tier corrections applied by step_2_2c_refresh_orbital_inference.py
+            'legacy_naive_note': (
+                'orbital_correlation_p_value is an uncorrected naive Pearson p-value '
+                '(i.i.d. assumption) retained for provenance only; superseded by the '
+                '4-tier overlap-aware inference written by step 2.2c'
+            ),
         },
         'seasonal_analysis': seasonal_fit,
         'orbital_motion_evidence': {
@@ -1761,110 +1766,37 @@ def run_temporal_orbital_tracking_analysis(complete_df: pd.DataFrame) -> Dict:
     print_status(f"Temporal orbital tracking complete: {len(temporal_tracking)} samples analyzed", "SUCCESS")
     return results
 
-def monte_carlo_orbital_surrogate_test(temporal_tracking_data: List[Dict], n_surrogates: int = 5000000, 
-                                      random_seed: Optional[int] = None) -> Dict:
+def monte_carlo_orbital_surrogate_test(temporal_tracking_data: List[Dict], n_surrogates: int = 200000, 
+                                      random_seed: Optional[int] = 20261209) -> Dict:
+    """Autocorrelation-preserving FFT phase-randomized surrogate suite for orbital correlation.
+
+    Delegates to scripts.utils.surrogates.run_full_orbital_surrogate_suite:
+      - Explicitly sorts input records by day_of_year before array extraction.
+      - Uses circular real-FFT phase randomization preserving exact power spectrum and
+        circular autocorrelation of the seasonal EW/NS ratio series.
+      - Reports both pre-specified negative-directional and two-sided absolute p-values,
+        alongside exact exhaustive circular shifts, IAAFT sensitivity, and unfloored Bartlett.
     """
-    Monte Carlo surrogate data test for orbital-velocity correlation significance.
-    
-    This test creates surrogate datasets by randomly shuffling the E-W/N-S ratio values
-    while preserving the orbital speed values. This tests whether the observed correlation
-    could arise by chance given the statistical properties of the data.
-    
-    Args:
-        temporal_tracking_data: List of temporal tracking results with day_of_year, 
-                               ew_ns_ratio, and orbital_speed_kms
-        n_surrogates: Number of Monte Carlo surrogate datasets to generate
-        random_seed: Random seed for reproducibility
-        
-    Returns:
-        Dictionary with surrogate test results including empirical p-value
-    """
-    if random_seed is not None:
-        np.random.seed(random_seed)
-    
-    print_status(f"Running Monte Carlo surrogate test with {n_surrogates} iterations...", "PROCESS")
-    
-    # Extract observed data
-    ew_ns_ratios = np.array([t['ew_ns_ratio'] for t in temporal_tracking_data])
-    orbital_speeds = np.array([t['orbital_speed_kms'] for t in temporal_tracking_data])
-    
-    # Calculate observed correlation
-    observed_corr, observed_p = stats.pearsonr(orbital_speeds, ew_ns_ratios)
-    observed_abs_corr = abs(observed_corr)
-    
-    print_status(f"Observed orbital correlation: r = {observed_corr:.3f} (p = {observed_p:.4f})", "INFO")
-    
-    # Monte Carlo surrogate generation
-    surrogate_correlations = []
-    
-    # Create surrogates by shuffling E-W/N-S ratios
-    for i in range(n_surrogates):
-        # Shuffle the ratio data while keeping orbital speeds fixed
-        shuffled_ratios = np.random.permutation(ew_ns_ratios)
-        
-        # Calculate correlation for this surrogate
-        surrogate_corr, _ = stats.pearsonr(orbital_speeds, shuffled_ratios)
-        surrogate_correlations.append(abs(surrogate_corr))
-        
-        # Progress reporting
-        if (i + 1) % 250000 == 0:
-            print_status(f"  Completed {i + 1}/{n_surrogates} surrogate iterations", "PROCESS")
-    
-    # Calculate empirical p-value
-    surrogate_correlations = np.array(surrogate_correlations)
-    n_exceeding = np.sum(surrogate_correlations >= observed_abs_corr)
-    empirical_p_value = (n_exceeding + 1) / (n_surrogates + 1)  # +1 for conservative estimate
-    
-    # Calculate significance metrics
-    percentiles = np.percentile(surrogate_correlations, [50, 90, 95, 99, 99.9])
-    sigma_equivalent = abs(norm.ppf(empirical_p_value))
-    
-    # Results summary
-    results = {
-        'observed_correlation': float(observed_corr),
-        'observed_abs_correlation': float(observed_abs_corr),
-        'observed_p_value': float(observed_p),
-        'empirical_p_value': float(empirical_p_value),
-        'sigma_equivalent': float(sigma_equivalent),
-        'n_surrogates': n_surrogates,
-        'n_exceeding_observed': int(n_exceeding),
-        'surrogate_correlation_stats': {
-            'mean': float(np.mean(surrogate_correlations)),
-            'std': float(np.std(surrogate_correlations)),
-            'min': float(np.min(surrogate_correlations)),
-            'max': float(np.max(surrogate_correlations)),
-            'percentiles': {
-                '50th': float(percentiles[0]),
-                '90th': float(percentiles[1]),
-                '95th': float(percentiles[2]),
-                '99th': float(percentiles[3]),
-                '99.9th': float(percentiles[4])
-            }
-        },
-        'significance_assessment': {
-            'is_significant_5pct': empirical_p_value < 0.05,
-            'is_significant_1pct': empirical_p_value < 0.01,
-            'is_significant_0_1pct': empirical_p_value < 0.001,
-            'evidence_strength': classify_orbital_evidence(observed_corr, empirical_p_value)
-        }
-    }
-    
-    # Report results
-    print_status(f"Monte Carlo surrogate test completed:", "SUCCESS")
-    print_status(f"  Empirical p-value: {empirical_p_value:.6f} ({sigma_equivalent:.2f}σ equivalent)", "INFO")
-    print_status(f"  Surrogates exceeding observed: {n_exceeding}/{n_surrogates}", "INFO")
-    print_status(f"  Surrogate correlation 95th percentile: {percentiles[2]:.3f}", "INFO")
-    print_status(f"  Observed vs surrogate: {observed_abs_corr:.3f} vs {percentiles[2]:.3f} (95th pct)", "INFO")
-    
-    if empirical_p_value < 0.001:
-        print_status(f"  STRONG EVIDENCE: Correlation exceeds 99.9% of surrogates", "SUCCESS")
-    elif empirical_p_value < 0.01:
-        print_status(f"  SIGNIFICANT: Correlation exceeds 99% of surrogates", "SUCCESS")
-    elif empirical_p_value < 0.05:
-        print_status(f"  MARGINAL: Correlation exceeds 95% of surrogates", "INFO")
-    else:
-        print_status(f"  NOT SIGNIFICANT: Correlation within expected random variation", "INFO")
-    
+    from scripts.utils.surrogates import run_full_orbital_surrogate_suite
+
+    seed = 20261209 if random_seed is None else int(random_seed)
+    print_status(
+        f"Running FFT phase-randomized surrogate suite ({n_surrogates:,} iterations, seed={seed})...",
+        "PROCESS"
+    )
+    results = run_full_orbital_surrogate_suite(
+        temporal_tracking_data,
+        n_fft_surrogates=int(n_surrogates),
+        n_iaaft_surrogates=min(10000, int(n_surrogates)),
+        random_seed=seed,
+    )
+    print_status(
+        f"Surrogate suite complete: r={results['observed_correlation']:.4f} | "
+        f"FFT two-sided p={results['p_two_sided_abs']:.4f}, directional p={results['p_negative_directional']:.4f} | "
+        f"exact circular-shift two-sided p={results['exhaustive_circular_shift']['p_two_sided_abs_exact']:.4f}, "
+        f"directional p={results['exhaustive_circular_shift']['p_negative_directional_exact']:.4f}",
+        "SUCCESS"
+    )
     return results
 
 def fit_correlation_from_bins(accumulators: Dict, edges: np.ndarray, min_bin_count: int) -> Optional[float]:
@@ -5059,11 +4991,12 @@ def analyze_planetary_events_multi_window(complete_df: pd.DataFrame,
     results_by_window_size = {}
     
     for event_window_days in window_sizes:
-        # Filter events within data range for this window
+        # Filter events with strict full-window coverage inside the observed data span
+        # (excludes incomplete future events such as saturn_2025 from retrospective inference)
         valid_events = []
         for event in events:
             event_date = event['date']
-            if data_start - pd.Timedelta(days=event_window_days) <= event_date <= data_end + pd.Timedelta(days=event_window_days):
+            if data_start + pd.Timedelta(days=event_window_days) <= event_date <= data_end - pd.Timedelta(days=event_window_days):
                 valid_events.append(event)
         
         if not valid_events:
@@ -6225,11 +6158,11 @@ def run_nutation_analysis(complete_df: pd.DataFrame) -> Dict:
         epoch = pd.Timestamp('2000-01-01')
         complete_df['days_since_epoch'] = (complete_df['date'] - epoch).dt.days
         
-        # Principal nutation periods (days)
+        # Principal nutation periods (days); physical half-year is 182.625 d
         nutation_periods = {
             'main_nutation': 6798.4,  # ~18.6 years (main lunar nutation)
             'annual_nutation': 365.25,  # Annual nutation
-            'semiannual_nutation': 182.6  # Semiannual nutation
+            'semiannual_nutation': 182.625  # Canonical physical semiannual nutation
         }
         
         # Check temporal coverage
@@ -6241,12 +6174,15 @@ def run_nutation_analysis(complete_df: pd.DataFrame) -> Dict:
             # Calculate nutation phase
             complete_df['nutation_phase'] = (2 * np.pi * complete_df['days_since_epoch'] / period_days) % (2 * np.pi)
             
-            # Group into phase bins
+            # Group into 12 phase bins (include_lowest=True prevents dropping exact zero-phase dates)
             n_phase_bins = 12  # 30° phase resolution
             phase_bins = np.linspace(0, 2*np.pi, n_phase_bins + 1)
-            complete_df['nutation_phase_bin'] = pd.cut(complete_df['nutation_phase'], 
-                                                      bins=phase_bins, 
-                                                      labels=range(n_phase_bins))
+            complete_df['nutation_phase_bin'] = pd.cut(
+                complete_df['nutation_phase'],
+                bins=phase_bins,
+                labels=range(n_phase_bins),
+                include_lowest=True,
+            )
             
             # Analyze coherence vs nutation phase
             phase_coherence_data = []
@@ -6257,40 +6193,69 @@ def run_nutation_analysis(complete_df: pd.DataFrame) -> Dict:
                 if len(phase_data) < 100:  # Need sufficient data per bin
                     continue
                 
-                mean_coherence = phase_data['coherence'].mean()
-                coherence_std = phase_data['coherence'].std()
+                mean_coherence = float(phase_data['coherence'].mean())
+                coherence_std = float(phase_data['coherence'].std())
+                ph_vals = phase_data['nutation_phase'].to_numpy(dtype=float)
+                c_bar = float(np.mean(np.cos(ph_vals)))
+                s_bar = float(np.mean(np.sin(ph_vals)))
+                ph_mean_rad = float(np.arctan2(s_bar, c_bar) % (2.0 * np.pi))
+                resultant_len = float(np.hypot(c_bar, s_bar))
                 
                 phase_coherence_data.append({
-                    'phase_bin': phase_bin,
-                    'phase_degrees': phase_bin * 30,  # 30° per bin
+                    'phase_bin': int(phase_bin),
+                    'phase_degrees': float(phase_bin * 30),  # Left-edge bin label (legacy reference)
+                    'phase_center_degrees': float((phase_bin + 0.5) * 30),
+                    'phase_mean_degrees': float(np.degrees(ph_mean_rad)),
+                    'phase_resultant_length': resultant_len,
                     'mean_coherence': mean_coherence,
                     'coherence_std': coherence_std,
-                    'n_pairs': len(phase_data)
+                    'n_pairs': int(len(phase_data)),
+                    'n_unique_dates': int(phase_data['date'].nunique()),
                 })
             
             if len(phase_coherence_data) >= 6:  # Need sufficient phase coverage
-                # Test for nutation modulation
-                phases = [d['phase_degrees'] for d in phase_coherence_data]
-                coherences = [d['mean_coherence'] for d in phase_coherence_data]
+                # Fit sinusoidal model using exact pair-weighted circular mean phase coordinates
+                phases_exact_rad = np.array([d['phase_mean_degrees'] for d in phase_coherence_data]) * np.pi / 180.0
+                phases_left_rad = np.array([d['phase_degrees'] for d in phase_coherence_data]) * np.pi / 180.0
+                coherences = np.array([d['mean_coherence'] for d in phase_coherence_data], dtype=float)
+                n_pairs_bins = np.array([d['n_pairs'] for d in phase_coherence_data], dtype=float)
                 
-                # Fit sinusoidal model to detect nutation signature
                 try:
                     def nutation_model(phase_rad, amplitude, phase_offset, baseline):
                         return amplitude * np.cos(phase_rad + phase_offset) + baseline
                     
-                    phase_rad = np.array(phases) * np.pi / 180
-                    popt, pcov = curve_fit(nutation_model, phase_rad, coherences, 
-                                         p0=[0.01, 0, np.mean(coherences)])
-                    
+                    popt, pcov = curve_fit(
+                        nutation_model, phases_exact_rad, coherences,
+                        p0=[0.01, 0, float(np.mean(coherences))],
+                    )
                     amplitude, phase_offset, baseline = popt
-                    r_squared = 1 - np.sum((coherences - nutation_model(phase_rad, *popt))**2) / np.sum((coherences - np.mean(coherences))**2)
+                    pred_exact = nutation_model(phases_exact_rad, *popt)
+                    r_squared = float(1 - np.sum((coherences - pred_exact) ** 2) / np.sum((coherences - np.mean(coherences)) ** 2))
+
+                    # Pair-count-weighted bin sensitivity and legacy left-edge sensitivity
+                    popt_w, _ = curve_fit(
+                        nutation_model, phases_exact_rad, coherences,
+                        p0=popt, sigma=1.0 / np.sqrt(np.maximum(n_pairs_bins, 1.0)),
+                    )
+                    w_norm = n_pairs_bins / np.sum(n_pairs_bins)
+                    y_bar_w = float(np.sum(w_norm * coherences))
+                    r2_weighted = float(
+                        1.0 - np.sum(w_norm * (coherences - nutation_model(phases_exact_rad, *popt_w)) ** 2)
+                        / np.sum(w_norm * (coherences - y_bar_w) ** 2)
+                    )
+                    popt_l, _ = curve_fit(nutation_model, phases_left_rad, coherences, p0=popt)
+                    r2_left = float(1 - np.sum((coherences - nutation_model(phases_left_rad, *popt_l)) ** 2) / np.sum((coherences - np.mean(coherences)) ** 2))
                     
                     nutation_results[nutation_name] = {
-                        'period_days': period_days,
+                        'period_days': float(period_days),
                         'amplitude': float(amplitude),
                         'phase_offset_rad': float(phase_offset),
                         'baseline': float(baseline),
-                        'r_squared': float(r_squared),
+                        'r_squared': r_squared,
+                        'r_squared_pair_weighted_bins': r2_weighted,
+                        'r_squared_left_edge_legacy': r2_left,
+                        'fit_weighting': 'unweighted across 12 phase-bin means; within-bin mean is pair-weighted; exact circular mean phase coordinates',
+                        'total_pairs_covered': int(np.sum(n_pairs_bins)),
                         'n_phase_bins': len(phase_coherence_data),
                         'phase_data': phase_coherence_data
                     }
@@ -6435,9 +6400,9 @@ def _analyze_event_window(event_data: pd.DataFrame, event_date: pd.Timestamp, wi
         day_range = max(abs(days.min()), abs(days.max()))
         center_bounds = [-day_range, day_range]  # Allow center anywhere in the event window
         
-        # Clamp initial guesses to be within bounds
-        initial_amp_guess = np.clip(initial_amp_guess, -0.1, 0.1)
-        baseline_guess = np.clip(np.mean(coherences), -1.0, 1.0)
+        # Clamp initial guesses strictly inside open bounds so curve_fit never fails on boundary equality
+        initial_amp_guess = float(np.clip(initial_amp_guess, -0.099, 0.099))
+        baseline_guess = float(np.clip(np.mean(coherences), -0.999, 0.999))
         
         p0 = [initial_amp_guess, 5.0, baseline_guess, 0.0] # amplitude, sigma, baseline, center_days
         
@@ -8214,10 +8179,11 @@ def generate_comprehensive_scientific_report(all_results: Dict, analysis_center:
             pval = geophysical_sigs['orbital_motion']['p_value']
             print_status(f"         Pearson Correlation: r = {corr:.4f}, p = {pval:.2e}", "INFO")
             
-            # Monte Carlo validation
+            # Monte Carlo validation (resolve nested global_all_pairs container)
             if ('temporal_orbital_tracking' in all_results and 
                 all_results['temporal_orbital_tracking'].get('monte_carlo_surrogate_test')):
-                mc_results = all_results['temporal_orbital_tracking']['monte_carlo_surrogate_test']
+                mc_container = all_results['temporal_orbital_tracking']['monte_carlo_surrogate_test']
+                mc_results = mc_container.get('global_all_pairs', mc_container)
                 mc_p = mc_results.get('empirical_p_value', 1.0)
                 mc_sigma = mc_results.get('sigma_equivalent', 0.0)
                 n_surrogates = mc_results.get('n_surrogates', 0)
@@ -8437,12 +8403,16 @@ def generate_comprehensive_scientific_report(all_results: Dict, analysis_center:
             'detected': has_orbital
         }
         
-        # Add Monte Carlo results if available
+        # Add Monte Carlo results if available (resolve nested global_all_pairs container)
         if ('temporal_orbital_tracking' in all_results and 
             all_results['temporal_orbital_tracking'].get('monte_carlo_surrogate_test')):
-            mc_results = all_results['temporal_orbital_tracking']['monte_carlo_surrogate_test']
+            mc_container = all_results['temporal_orbital_tracking']['monte_carlo_surrogate_test']
+            mc_results = mc_container.get('global_all_pairs', mc_container)
             orbital_motion_data.update({
+                'monte_carlo_method': mc_results.get('method', 'unknown'),
                 'monte_carlo_p_value': mc_results.get('empirical_p_value', 1.0),
+                'monte_carlo_p_two_sided': mc_results.get('p_two_sided_abs', mc_results.get('empirical_p_value', 1.0)),
+                'monte_carlo_p_negative_directional': mc_results.get('p_negative_directional'),
                 'monte_carlo_sigma_equivalent': mc_results.get('sigma_equivalent', 0.0),
                 'monte_carlo_n_surrogates': mc_results.get('n_surrogates', 0),
                 'monte_carlo_n_exceeding': mc_results.get('n_exceeding_observed', 0),
@@ -8680,10 +8650,11 @@ def generate_comprehensive_scientific_report(all_results: Dict, analysis_center:
             print_status(f"     Statistical significance: p = {geophysical_sigs['orbital_motion']['p_value']:.2e}", "INFO")
             print_status(f"     Temporal samples: {geophysical_sigs['orbital_motion']['n_samples']}", "INFO")
             
-            # Monte Carlo validation
+            # Monte Carlo validation (resolve nested global_all_pairs container)
             if ('temporal_orbital_tracking' in all_results and 
                 all_results['temporal_orbital_tracking'].get('monte_carlo_surrogate_test')):
-                mc_results = all_results['temporal_orbital_tracking']['monte_carlo_surrogate_test']
+                mc_container = all_results['temporal_orbital_tracking']['monte_carlo_surrogate_test']
+                mc_results = mc_container.get('global_all_pairs', mc_container)
                 mc_p = mc_results.get('empirical_p_value', 1.0)
                 mc_sigma = mc_results.get('sigma_equivalent', 0.0)
                 n_surrogates = mc_results.get('n_surrogates', 0)

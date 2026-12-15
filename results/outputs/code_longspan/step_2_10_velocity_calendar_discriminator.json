@@ -1,12 +1,14 @@
 {
   "step": "2.10",
   "title": "Velocity-tracking vs calendar-phase discriminator",
-  "timestamp": "2026-09-30T17:55:48.347940Z",
+  "timestamp": "2026-12-08T08:21:24.490841Z",
   "method": {
     "estimand": "EW/NS anisotropy ratio vs orbital-phase templates",
     "models": {
       "M_v": "a + b\u00b7|v_orb(t)| (Keplerian waveform, phase/shape fixed)",
       "M_v2": "a + b\u00b7|v_orb(t)|\u00b2 (kinetic proxy)",
+      "M_cmb": "a + b\u00b7|v_CMB + v_orb(t)| (CMB-rest-frame net speed; zero free phase)",
+      "M_comb": "a + b\u00b7|v_orb(t)| + c\u00b7|v_CMB + v_orb(t)| (drift composite)",
       "M_sin": "annual sinusoid, free phase/amplitude",
       "M_sin2": "annual + semiannual sinusoids (seasonal baseline)",
       "M_v_sin2": "velocity + semiannual hybrid"
@@ -34,6 +36,22 @@
           "bic": -151.97378396056595,
           "rss": 0.3163552073721422,
           "durbin_watson": 0.6488271131693629
+        },
+        "M_cmb": {
+          "r2": 0.8345842033686026,
+          "adj_r2": 0.8239122164891576,
+          "aic": -163.3449948931542,
+          "bic": -160.29227384392186,
+          "rss": 0.2476964957134244,
+          "durbin_watson": 0.8305506431254952
+        },
+        "M_comb": {
+          "r2": 0.8553173279246472,
+          "adj_r2": 0.840849060717112,
+          "aic": -165.8982547611522,
+          "bic": -161.3191731873037,
+          "rss": 0.2166503537952744,
+          "durbin_watson": 0.9420220400358666
         },
         "M_sin": {
           "r2": 0.8562857939659123,
@@ -63,18 +81,37 @@
       "cv_rmse_contiguous_5fold": {
         "M_v": 0.12538386775942947,
         "M_v2": 0.12528139122043508,
+        "M_cmb": 0.09523518993505689,
+        "M_comb": 0.10678897995458315,
         "M_sin": 0.10496594453773717,
         "M_sin2": 0.15039960023643323,
         "M_v_sin2": 0.18281075526124332
       },
       "delta_aic_sin_minus_v": -11.183761733404936,
       "delta_bic_sin_minus_v": -9.657401208788798,
+      "delta_aic_cmb_minus_v": -8.402150092712333,
+      "delta_bic_cmb_minus_v": -8.402150092712333,
+      "delta_aic_cmb_minus_sin": 2.781611640692603,
+      "delta_bic_cmb_minus_sin": 1.2552511160764652,
+      "delta_aic_comb_minus_sin": 0.2283517726945945,
+      "delta_bic_comb_minus_sin": 0.22835177269462292,
+      "cmb_frame_reconciliation": {
+        "r_obs_vs_net_cmb_speed": -0.9135558020004048,
+        "cmb_dipole_ra_dec_speed_kms": [
+          167.94,
+          -6.94,
+          369.82
+        ],
+        "net_speed_min_doy": 165.0,
+        "net_speed_max_doy": 345.0,
+        "note": "Zero free phase template |v_CMB + v_orb(t)| evaluated at the Planck 2018 CMB dipole. Exploratory seasonal-phase diagnostic: must be interpreted jointly with hemispheric controls and direction/speed uniqueness checks rather than as a standalone CMB-frame identification."
+      },
       "nested_f_tests": {
         "v_given_annual_basis": {
           "F": 1.6118612801224446,
           "df1": 1,
           "df2": 30,
-          "p": 0.21399091844537443
+          "p": 0.21399091844537454
         },
         "annual_basis_given_v": {
           "F": 8.292767964723254,
@@ -122,6 +159,22 @@
           "rss": 5.536294453322836,
           "durbin_watson": 0.40743531926396437
         },
+        "M_cmb": {
+          "r2": 0.0693165255758097,
+          "adj_r2": 0.009272430451668479,
+          "aic": -58.094813658954784,
+          "bic": -55.04209260972246,
+          "rss": 5.474179907087874,
+          "durbin_watson": 0.4111011906049497
+        },
+        "M_comb": {
+          "r2": 0.06961696573278031,
+          "adj_r2": -0.023421337693941613,
+          "aic": -56.105791198315174,
+          "bic": -51.52670962446669,
+          "rss": 5.4724127504596884,
+          "durbin_watson": 0.4113390302475633
+        },
         "M_sin": {
           "r2": 0.06915612711853547,
           "adj_r2": -0.023928260169610915,
@@ -150,18 +203,37 @@
       "cv_rmse_contiguous_5fold": {
         "M_v": 0.5378630381635646,
         "M_v2": 0.5381501627535349,
+        "M_cmb": 0.5205910132891122,
+        "M_comb": 0.6549915469035423,
         "M_sin": 0.6563300021667349,
         "M_sin2": 0.3851359091967772,
         "M_v_sin2": 0.30962965800529985
       },
       "delta_aic_sin_minus_v": 1.6781151958970497,
       "delta_bic_sin_minus_v": 3.2044757205132086,
+      "delta_aic_cmb_minus_v": -0.3277440224149686,
+      "delta_bic_cmb_minus_v": -0.3277440224149686,
+      "delta_aic_cmb_minus_sin": -2.0058592183120183,
+      "delta_bic_cmb_minus_sin": -3.532219742928177,
+      "delta_aic_comb_minus_sin": -0.016836757672407998,
+      "delta_bic_comb_minus_sin": -0.016836757672407998,
+      "cmb_frame_reconciliation": {
+        "r_obs_vs_net_cmb_speed": 0.2632803174865336,
+        "cmb_dipole_ra_dec_speed_kms": [
+          167.94,
+          -6.94,
+          369.82
+        ],
+        "net_speed_min_doy": 165.0,
+        "net_speed_max_doy": 345.0,
+        "note": "Zero free phase template |v_CMB + v_orb(t)| evaluated at the Planck 2018 CMB dipole. Exploratory seasonal-phase diagnostic: must be interpreted jointly with hemispheric controls and direction/speed uniqueness checks rather than as a standalone CMB-frame identification."
+      },
       "nested_f_tests": {
         "v_given_annual_basis": {
           "F": 49.2250960702415,
           "df1": 1,
           "df2": 30,
-          "p": 8.492663816639379e-08
+          "p": 8.492663805537148e-08
         },
         "annual_basis_given_v": {
           "F": 24.989348764316777,
@@ -209,6 +281,22 @@
           "rss": 3.1355326299154243,
           "durbin_watson": 0.5126195541993711
         },
+        "M_cmb": {
+          "r2": 0.5239790528340045,
+          "adj_r2": 0.49326802398458536,
+          "aic": -68.98285239201995,
+          "bic": -65.93013134278763,
+          "rss": 3.9741307402661925,
+          "durbin_watson": 0.4108125621370765
+        },
+        "M_comb": {
+          "r2": 0.6268907476435169,
+          "adj_r2": 0.5895798224078685,
+          "aic": -75.26493215954956,
+          "bic": -70.68585058570108,
+          "rss": 3.1149573523926595,
+          "durbin_watson": 0.5154122577705996
+        },
         "M_sin": {
           "r2": 0.6308839147542054,
           "adj_r2": 0.5939723062296258,
@@ -237,18 +325,37 @@
       "cv_rmse_contiguous_5fold": {
         "M_v": 0.3527269657852945,
         "M_v2": 0.3540980812424665,
+        "M_cmb": 0.3693835471060253,
+        "M_comb": 0.3863798765841358,
         "M_sin": 0.3860815878379476,
         "M_sin2": 0.5022323651283606,
         "M_v_sin2": 0.44490958316995627
       },
       "delta_aic_sin_minus_v": 1.6037884558825368,
       "delta_bic_sin_minus_v": 3.130148980498703,
+      "delta_aic_cmb_minus_v": 8.251711276213413,
+      "delta_bic_cmb_minus_v": 8.251711276213413,
+      "delta_aic_cmb_minus_sin": 6.6479228203308764,
+      "delta_bic_cmb_minus_sin": 5.1215622957147104,
+      "delta_aic_comb_minus_sin": 0.3658430528012673,
+      "delta_bic_comb_minus_sin": 0.3658430528012673,
+      "cmb_frame_reconciliation": {
+        "r_obs_vs_net_cmb_speed": -0.7238639739854478,
+        "cmb_dipole_ra_dec_speed_kms": [
+          167.94,
+          -6.94,
+          369.82
+        ],
+        "net_speed_min_doy": 165.0,
+        "net_speed_max_doy": 345.0,
+        "note": "Zero free phase template |v_CMB + v_orb(t)| evaluated at the Planck 2018 CMB dipole. Exploratory seasonal-phase diagnostic: must be interpreted jointly with hemispheric controls and direction/speed uniqueness checks rather than as a standalone CMB-frame identification."
+      },
       "nested_f_tests": {
         "v_given_annual_basis": {
           "F": 10.983431671206958,
           "df1": 1,
           "df2": 30,
-          "p": 0.002408942324117036
+          "p": 0.002408942324117147
         },
         "annual_basis_given_v": {
           "F": 5.731908349700789,
@@ -296,6 +403,22 @@
           "rss": 6.4705865307898165,
           "durbin_watson": 0.43990616774590785
         },
+        "M_cmb": {
+          "r2": 0.02858226526813057,
+          "adj_r2": -0.034089846650054545,
+          "aic": -52.082445256734026,
+          "bic": -49.0297242075017,
+          "rss": 6.53306915044599,
+          "durbin_watson": 0.4353328513238664
+        },
+        "M_comb": {
+          "r2": 0.03961624652445761,
+          "adj_r2": -0.05642212882309661,
+          "aic": -50.47084897709151,
+          "bic": -45.89176740324302,
+          "rss": 6.458862390599047,
+          "durbin_watson": 0.440626034516672
+        },
         "M_sin": {
           "r2": 0.04338783330725693,
           "adj_r2": -0.05227338336201748,
@@ -324,18 +447,37 @@
       "cv_rmse_contiguous_5fold": {
         "M_v": 0.5822663744375322,
         "M_v2": 0.5823781846914482,
+        "M_cmb": 0.5824623077401959,
+        "M_comb": 0.7262554929783398,
         "M_sin": 0.72626562946089,
         "M_sin2": 0.4334837777818752,
         "M_v_sin2": 0.33178778957846267
       },
       "delta_aic_sin_minus_v": 1.8475199129985498,
       "delta_bic_sin_minus_v": 3.3738804376147087,
+      "delta_aic_cmb_minus_v": 0.3697101633370039,
+      "delta_bic_cmb_minus_v": 0.3697101633370039,
+      "delta_aic_cmb_minus_sin": -1.4778097496615459,
+      "delta_bic_cmb_minus_sin": -3.0041702742777048,
+      "delta_aic_comb_minus_sin": 0.1337865299809735,
+      "delta_bic_comb_minus_sin": 0.1337865299809735,
+      "cmb_frame_reconciliation": {
+        "r_obs_vs_net_cmb_speed": 0.1690629032878908,
+        "cmb_dipole_ra_dec_speed_kms": [
+          167.94,
+          -6.94,
+          369.82
+        ],
+        "net_speed_min_doy": 165.0,
+        "net_speed_max_doy": 345.0,
+        "note": "Zero free phase template |v_CMB + v_orb(t)| evaluated at the Planck 2018 CMB dipole. Exploratory seasonal-phase diagnostic: must be interpreted jointly with hemispheric controls and direction/speed uniqueness checks rather than as a standalone CMB-frame identification."
+      },
       "nested_f_tests": {
         "v_given_annual_basis": {
           "F": 41.993123674032326,
           "df1": 1,
           "df2": 30,
-          "p": 3.673120826386267e-07
+          "p": 3.673120824165821e-07
         },
         "annual_basis_given_v": {
           "F": 21.158358455882404,
@@ -383,6 +525,22 @@
           "rss": 3.2083202748787953,
           "durbin_watson": 0.5518148062762533
         },
+        "M_cmb": {
+          "r2": 0.510737481007949,
+          "adj_r2": 0.47917215720201034,
+          "aic": -69.52408655490741,
+          "bic": -66.4713655056751,
+          "rss": 3.91136880464373,
+          "durbin_watson": 0.4577983943561449
+        },
+        "M_comb": {
+          "r2": 0.6016484576481433,
+          "adj_r2": 0.5618133034129577,
+          "aic": -74.51327297277197,
+          "bic": -69.93419139892349,
+          "rss": 3.1845885093480493,
+          "durbin_watson": 0.5554257808921128
+        },
         "M_sin": {
           "r2": 0.6051300728171176,
           "adj_r2": 0.5656430800988295,
@@ -411,18 +569,37 @@
       "cv_rmse_contiguous_5fold": {
         "M_v": 0.35200798261440713,
         "M_v2": 0.35301099773456907,
+        "M_cmb": 0.3591293600573609,
+        "M_comb": 0.37768832226814175,
         "M_sin": 0.37796637286987006,
         "M_sin2": 0.5534774362952183,
         "M_v_sin2": 0.49561186977440774
       },
       "delta_aic_sin_minus_v": 1.6154265778034755,
       "delta_bic_sin_minus_v": 3.1417871024196415,
+      "delta_aic_cmb_minus_v": 6.90308115486674,
+      "delta_bic_cmb_minus_v": 6.90308115486674,
+      "delta_aic_cmb_minus_sin": 5.287654577063265,
+      "delta_bic_cmb_minus_sin": 3.7612940524470986,
+      "delta_aic_comb_minus_sin": 0.2984681591987055,
+      "delta_bic_comb_minus_sin": 0.2984681591987055,
+      "cmb_frame_reconciliation": {
+        "r_obs_vs_net_cmb_speed": -0.7146589963107924,
+        "cmb_dipole_ra_dec_speed_kms": [
+          167.94,
+          -6.94,
+          369.82
+        ],
+        "net_speed_min_doy": 165.0,
+        "net_speed_max_doy": 345.0,
+        "note": "Zero free phase template |v_CMB + v_orb(t)| evaluated at the Planck 2018 CMB dipole. Exploratory seasonal-phase diagnostic: must be interpreted jointly with hemispheric controls and direction/speed uniqueness checks rather than as a standalone CMB-frame identification."
+      },
       "nested_f_tests": {
         "v_given_annual_basis": {
           "F": 8.434748970120202,
           "df1": 1,
           "df2": 30,
-          "p": 0.006847055429917592
+          "p": 0.006847055429917703
         },
         "annual_basis_given_v": {
           "F": 4.435975848815212,
@@ -451,8 +628,79 @@
       }
     }
   },
+  "global_frame_uniqueness_audit": {
+    "fixed_speed_kms": 369.82,
+    "cmb_aic": -163.3449948931542,
+    "cmb_r": -0.9135558020004048,
+    "cmb_r2": 0.8345842033686026,
+    "grid_total_directions": 2376,
+    "cmb_aic_rank_1based": 206,
+    "best_grid_direction": {
+      "ra_deg": 0.0,
+      "dec_deg": 0.0,
+      "aic": -169.31163514302142,
+      "r": 0.928013196034209,
+      "r2": 0.8612084920136269
+    },
+    "speed_profile_at_cmb_direction": {
+      "0.0": {
+        "aic": -154.94284480044178,
+        "r": -0.8878132138416692,
+        "r2": 0.7882123026718735
+      },
+      "20.0": {
+        "aic": -157.8184304182015,
+        "r": -0.8974340697451971,
+        "r2": 0.8053879095394278
+      },
+      "50.0": {
+        "aic": -158.46258634975,
+        "r": -0.8994666621597435,
+        "r2": 0.8090402763367904
+      },
+      "100.0": {
+        "aic": -161.27133193380746,
+        "r": -0.9078444097210807,
+        "r2": 0.8241814722618178
+      },
+      "200.0": {
+        "aic": -162.71026301976653,
+        "r": -0.9118481887602605,
+        "r2": 0.8314671193453679
+      },
+      "369.82": {
+        "aic": -163.3449948931542,
+        "r": -0.9135558020004048,
+        "r2": 0.8345842033686026
+      },
+      "500.0": {
+        "aic": -163.53426349721477,
+        "r": -0.9140582416664486,
+        "r2": 0.8355024691583599
+      },
+      "1000.0": {
+        "aic": -163.7978601816081,
+        "r": -0.9147528966097783,
+        "r2": 0.8367728618559797
+      }
+    },
+    "cmb_is_unique_optimum": false,
+    "note": "At fixed 369.82 km/s, the CMB dipole direction does not uniquely minimize AIC on the sky, and increasing background speed monotonically lowers AIC slightly without an optimum at 369.82 km/s."
+  },
+  "hemispheric_consistency_audit": {
+    "GLOBAL_delta_aic_cmb_minus_v": -8.402150092712333,
+    "N_HEMI_delta_aic_cmb_minus_v": -0.3277440224149686,
+    "N_HEMI_r_cmb": 0.2632803174865336,
+    "S_HEMI_delta_aic_cmb_minus_v": 8.251711276213413,
+    "S_HEMI_cv_rmse_M_v": 0.3527269657852945,
+    "S_HEMI_cv_rmse_M_cmb": 0.3693835471060253,
+    "S_QUIET_delta_aic_cmb_minus_v": 6.90308115486674,
+    "cmb_template_replicates_across_hemispheres": false,
+    "conclusion": "GLOBAL-only composite improves in-sample AIC (\u0394AIC=-8.40), but the CMB net-speed template is NOT confirmed in the hemispheric controls: Southern hemisphere strongly favours pure heliocentric orbital speed M_v (\u0394AIC=+8.25, CV RMSE 0.3527 vs 0.3694; S_QUIET \u0394AIC=+6.90), and Northern hemisphere shows weak opposite-sign correlation (r=+0.263, R\u00b2=0.069). Pure heliocentric orbital-speed coupling remains the robust hemisphere-validated signal; CMB-frame identification is downgraded to an exploratory GLOBAL seasonal cue."
+  },
   "headline_interpretation": [
     "Annual sinusoid preferred over velocity template (\u0394AIC>2)",
+    "Exploratory GLOBAL-only CMB net-speed cue: |v_CMB + v_orb(t)| lowers GLOBAL in-sample AIC (\u0394AIC=-8.40, r=-0.914), but does NOT replicate across hemispheres (S_HEMI \u0394AIC=+8.25, N_HEMI r=+0.263) and is non-unique in direction (rank 206/2376) and speed; it motivates epoch-resolved daily/weekly frame tests rather than establishing CMB-frame identification",
     "Annual basis adds information beyond velocity (F=8.3, p=0.00136)"
   ]
 }

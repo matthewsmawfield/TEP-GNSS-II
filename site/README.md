@@ -3,21 +3,19 @@
 **Publication website for TEP-GNSS-II (Paper 2)**
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.21 (Cairo)  
-**Date:** 29 September 2026
+**Version:** v0.23 (Cairo)  
+**Date:** 12 December 2026
 **Status:** Preprint
 
 ## Overview
 
 This is the website for Paper 2 of the TEP-GNSS project, which presents a 25-year confirmatory analysis using CODE analysis center data (165M+ station pairs).
 
-## Key Findings
+## Current Findings
 
-- Confirms orbital velocity correlation (r = -0.888; surrogate p < 2×10⁻⁷, 0/5M exceeded; t-test p ≈ 2.6×10⁻⁴ with N_eff ≈ 11)
-- 56 planetary event responses (19 surviving family-wide Bonferroni/Holm correction, 38 BH-FDR, 28 BY-FDR across all 156 tests)
-- 18.6-year nutation cycle detection (R² = 0.641)
-- 21+ cycles of Chandler wobble (R² = 0.106)
-- Network coherence over 25.3 years
+The canonical abstract, results, and conclusions are maintained in `components/abstract.html`, `components/section_3_results.html`, and `components/section_5_conclusions.html`; the repository-level `../README.md` is synchronized from that abstract. This site README does not maintain a second numerical summary.
+
+In particular, the current manuscript reports dependence-aware orbital-coupling controls, the resolved exploratory status of the GLOBAL CMB seasonal cue, and estimator-specific MGEX corroboration. Consult those canonical sections for the current numbers and qualifications.
 
 ## Development
 

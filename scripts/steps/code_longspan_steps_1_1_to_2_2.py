@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Exploratory driver: CODE-only long-span run (Steps 1.1 -> 2.8) with isolated namespace.
+Exploratory driver: CODE-only long-span run (Steps 1.1 -> 2.2) with isolated namespace.
 This script does not modify the main pipeline or its outputs/logs.
 
 Usage:
-  python scripts/code_longspan/code_longspan_steps_1_1_to_2_2.py \
+  python scripts/steps/code_longspan_steps_1_1_to_2_2.py \
     --namespace code_longspan_2000_2025 \
     --date-start 2000-03-01 \
     --date-end 2025-06-30
@@ -33,7 +33,7 @@ def run_step(pyfile: Path, args_list=None, env=None) -> None:
     if env:
         current_env.update(env)
     # Ensure PYTHONPATH includes project root
-    current_env["PYTHONPATH"] = f"{ROOT}:{current_env.get('PYTHONPATH','')}" if current_env.get('PYTHONPATH') else str(ROOT)
+    current_env["PYTHONPATH"] = f"{ROOT}{os.pathsep}{current_env.get('PYTHONPATH','')}" if current_env.get('PYTHONPATH') else str(ROOT)
     current_env["PYTHONUNBUFFERED"] = "1"
     print(f"\n>>> Running: {' '.join(cmd)}\n")
     res = subprocess.run(cmd, cwd=ROOT, env=current_env)
@@ -79,30 +79,26 @@ def main():
         skip_steps_2_1_2_2 = False
 
     # Step 1.1 (exploratory copy, CODE-only)
-    run_step(ROOT / "scripts/code_longspan/step_1_1_code_longspan.py", env=env)
+    run_step(ROOT / "scripts/steps/step_1_1_code_longspan.py", env=env)
 
     # Step 1.2 (exploratory copy)
-    run_step(ROOT / "scripts/code_longspan/step_1_2_code_longspan.py", env=env)
+    run_step(ROOT / "scripts/steps/step_1_2_code_longspan.py", env=env)
 
     # Step 2.0 (exploratory copy, force center=code)
-    run_step(ROOT / "scripts/code_longspan/step_2_0_code_longspan.py", args_list=["--center", "code"], env=env)
+    run_step(ROOT / "scripts/steps/step_2_0_code_longspan.py", args_list=["--center", "code"], env=env)
 
     # Steps 2.1 & 2.2 only if pair-level writing was enabled
     if not skip_steps_2_1_2_2:
         # Step 2.1 (exploratory copy)
-        run_step(ROOT / "scripts/code_longspan/step_2_1_code_longspan.py", env=env)
+        run_step(ROOT / "scripts/steps/step_2_1_code_longspan.py", env=env)
 
         # Step 2.2 (exploratory copy)
-        run_step(ROOT / "scripts/code_longspan/step_2_2_code_longspan.py", args_list=["--center", "code"], env=env)
+        run_step(ROOT / "scripts/steps/step_2_2_code_longspan.py", args_list=["--center", "code"], env=env)
 
-    # Step 2.8: Draconitic Falsification (Critical Validation)
-    print("\n" + "="*60)
-    print("Running Step 2.8: Draconitic Falsification (Critical Check)")
-    print("="*60 + "\n")
-    run_step(ROOT / "scripts/code_longspan/step_2_8_draconitic_falsification.py", env=env)
-    
+    # Step 2.8 uses the published daily series, not this run's namespace.
+    # Run it separately as documented in the README.
     if not skip_steps_2_1_2_2:
-        print("\nAll exploratory steps completed successfully (CODE-only long span, full pipeline: Steps 1.1 -> 2.8).\n")
+        print("\nAll exploratory steps completed successfully (CODE-only long span, full pipeline: Steps 1.1 -> 2.2).\n")
     else:
         print("\nSteps 1.1, 1.2, and 2.0 completed successfully (CODE-only long span).")
         print("Steps 2.1 and 2.2 skipped (pair-level writing disabled).\n")

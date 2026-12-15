@@ -64,16 +64,43 @@
     of the correlation structure.
 </p>
 <p>
-    <strong>Statistical Significance:</strong> The correlation (r = -0.888)
-    has been validated through Monte Carlo simulation: 0 out of 5,000,000
-    randomized surrogates exceeded the observed value, yielding strong
-    statistical evidence consistent with temporal-gravitational coupling
-    (surrogate p $\lt$ 2×10⁻⁷; t-test p ≈ 2.6×10⁻⁴ with N_eff ≈ 11). The Monte Carlo test is the primary validation method because it
-    explicitly preserves the temporal autocorrelation structure of the
-    overlapping 30-day windows, making it more robust than parametric
-    corrections (e.g., Bartlett adjustment which yields Neff ≈ 11-15). The
-    empirical p-value from Monte Carlo directly accounts for the reduced
-    effective sample size due to temporal overlap.
+    <strong>Statistical Significance:</strong> On the folded 34-bin seasonal
+    curve, the GLOBAL correlation (r = −0.888, R² = 0.788) is evaluated across
+    four complementary unfloored tiers that separate the deterministic Keplerian
+    predictor from window-overlap and estimation noise (Step 2.2c): (i) strictly
+    non-overlapping 30-day decimated subsets (every 3rd bin, n = 12, 11, 11)
+    eliminate window overlap (mean residual lag-1 autocorrelation 0.034) and
+    yield r = −0.930, −0.867, −0.857 (two-sided p = 1.19×10⁻⁵, 5.44×10⁻⁴,
+    7.51×10⁻⁴; 3.37–4.38σ; 40-day spacing gives r = −0.956 to −0.839,
+    p = 2.10×10⁻⁴ to 4.72×10⁻³); (ii) the exact 30-day boxcar window-overlap
+    structure (stepped by 10 days, theoretical lag-1 = 2/3, lag-2 = 1/3) gives
+    analytic N<sub>eff,boxcar</sub> = 34/3 = 11.33 (df = 9.33), t = −5.89,
+    parametric two-sided p = 2.00×10⁻⁴ (3.72σ; directional p = 1.00×10⁻⁴), and
+    200,000 exact 365-day indicator-projection MC surrogates two-sided
+    p = 1.5×10⁻⁵ (4.33σ; directional p = 5.0×10⁻⁶, 4.42σ); (iii) Paper
+    14-consistent regression-residual Bartlett inference on ε(t) = y(t) − (α̂ +
+    β̂x(t)), where the observed residual lag-1 autocorrelation ρ<sub>1</sub>(ε) =
+    0.6672 matches the theoretical 2/3 boxcar overlap, yields unfloored
+    N<sub>eff,resid</sub> = 6.79 (df = 4.79), parametric two-sided p = 0.0091
+    (directional p = 0.0046; 2.61σ), and 200,000 residual-matched AR(1) MC
+    surrogates two-sided p = 6.5×10⁻⁵ (3.99σ; directional p = 4.0×10⁻⁵,
+    3.94σ); and (iv) under conditional single-cycle phase-only nulls that grant
+    the 84.3% annual harmonic amplitude a priori (where raw-series lag-1
+    ρ<sub>x</sub> = 0.982 and ρ<sub>y</sub> = 0.908 yield N<sub>eff,raw</sub> =
+    1.96 ≤ 2; biased-ACF N<sub>eff</sub> = 4.75, p = 0.056), 200,000 exact
+    circular real-FFT phase-randomized surrogates yield two-sided p = 0.160 and
+    negative-directional p = 0.080 (spectral and circular-ACF preservation &lt;
+    10⁻¹⁴), the exact exhaustive 34-shift circular test yields p = 0.176
+    (directional p = 0.118), and 10,000 IAAFT surrogates yield p = 0.094
+    (directional p = 0.051). Across all three Southern Hemisphere strata (S:
+    r = −0.792; S_Quiet: r = −0.775; S_Storm: r = −0.667), the fundamental
+    annual harmonic locks to perihelion anti-phase within 0.32–0.85°
+    (p<sub>phase</sub> = 0.0018–0.0047) and hits the exact 1/34 = 0.0294
+    circular-shift directional resolution floor (#1 of all 34 shifts),
+    corroborated by IAAFT directional p = 0.026–0.030, boxcar MC p<sub>2s</sub> =
+    6.95×10⁻⁴ to 0.011, and AR(1) MC p<sub>2s</sub> = 0.0081–0.019, alongside
+    the unfiltered 9,218-day semiannual period discrimination (182.625 d vs
+    175.7 d, ΔAIC = −44.1; §4.1.4).
 </p>
 
 <h5>4.1.2.1 Reference Frame Identification: Falsification Test</h5>
@@ -84,9 +111,17 @@
     question motivates explicit fixed-frame controls. A Solar-Apex template
     tests a galactic-motion phase, while a CMB-apex template tests a
     cosmological-background phase. Under the corrected orbital convention,
-    neither named direction reproduces the observed phase: the CMB-apex
-    template is anti-phase and the Solar-Apex template is null. The recovered
-    direction instead follows Earth's aphelion-velocity tangent.
+    the Solar-Apex template is null (r = +0.006) while the physical 369.82 km/s
+    CMB-apex template is weak and anti-phase (r = −0.257; r = −0.546 occurs
+    only under the 20 km/s toy speed comparator). The recovered descriptive
+    direction follows Earth's aphelion-velocity tangent (~6°). On the magnitude
+    channel (Step 2.10, §3.2.3), the a-priori CMB-frame net-speed template
+    |v<sub>CMB</sub> + v<sub>orb</sub>(t)| improves in-sample AIC on GLOBAL
+    alone (ΔAIC = −8.40), but is contradicted by the Southern hemisphere
+    control (where pure heliocentric |v<sub>orb</sub>| is preferred by
+    ΔAIC = +8.25) and is non-unique across sky directions (CMB rank 206/2,376)
+    and background speeds — so it stands as an exploratory seasonal-phase cue
+    rather than a CMB-frame identification.
 </p>
 
 <p><strong>Competing Hypotheses:</strong></p>
@@ -184,34 +219,36 @@
 >
     <p style="margin: 0 0 10px 0"><strong>In-ecliptic orbital-phase direction:</strong></p>
     <ul style="margin: 10px 0 10px 20px; font-size: 0.95em">
-        <li>Best-fit direction: RA=6°, Dec=+4° (r = 0.746; permutation p $\lt$ 10⁻⁵; global sky-search surrogate not yet evaluated)</li>
+        <li>Best-fit direction (descriptive, 20 km/s scan): RA=6°, Dec=+4° (scan r = +0.7465; fixed aphelion-tangent r = +0.7377, top 26/65,341 directions; full-sky LEE FFT surrogate p = 0.882)</li>
         <li>Aphelion velocity tangent (RA≈12°, Dec≈+5°): 6.0° from best fit</li>
         <li>
-            CMB Dipole (RA=168°, Dec=-7°): r = −0.546 (anti-phase), 162° separation
+            CMB Dipole (RA=168°, Dec=-7°, physical 369.82 km/s): r = −0.257,
+            R² = 6.6%, 161.8° separation (20 km/s toy comparator r = −0.546)
         </li>
-        <li>Variance explained: R² = 55.7%</li>
+        <li>Variance explained (descriptive scan peak): R² = 55.7%</li>
         <li>
-            Multi-resolution verification: Convergence across 93-fold grid
+            Multi-resolution verification: Coordinate convergence across 93-fold grid
             density range (10° → 1°)
         </li>
         <li>
-            Statistical significance: ~16,000× variance ratio (Best Fit vs Solar
-            Apex); Solar Apex itself consistent with null (r=0.006)
+            Solar Apex control: null (r = +0.006, R² = 0.003%)
         </li>
     </ul>
     <p style="margin: 10px 0 0 0; font-size: 0.95em">
-        <em>Finding:</em> The sky scan identifies a preferred covariance
-        direction in the ecliptic plane coincident with Earth's orbital
-        velocity tangent at aphelion, and strongly rejects both the Solar-Apex
-        and CMB-dipole directional templates — the dipole-anchored template
-        anti-correlates (r=−0.546), placing the recovered phase anti-aligned
-        with the dipole apex. Best-fit location exhibits
-        exceptional stability across all resolutions (RA varies by a few degrees),
-        with consistent ~160° separation from the CMB dipole. Because the present
-        scan fixes the background-vector magnitude and the predictor is
-        phase-dominated by the orbital term, the direction encodes the annual
-        phase of the orbital-velocity-coupled modulation rather than a
-        cosmological rest frame.
+        <em>Finding:</em> The sky scan characterizes a stable descriptive
+        annual-phase direction in the ecliptic plane ~6° from Earth's orbital
+        velocity tangent at aphelion, while rejecting the Solar-Apex template
+        outright. Because scanning 360° of RA on a folded 34-bin annual series
+        sweeps annual phase freely (full-sky LEE FFT surrogate p = 0.882), the
+        scan peak is not an independent p &lt; 10⁻⁵ detection; empirical weight
+        resides in the perihelion-locked orbital-speed modulation (GLOBAL r =
+        −0.888; Southern Hemisphere S / S_Quiet / S_Storm exact circular-shift
+        directional p = 0.0294) and the unfiltered 9,218-day semiannual period
+        discrimination (ΔAIC = −44.1). Furthermore, Step 2.10's GLOBAL-only CMB net-speed
+        improvement (ΔAIC = −8.40) fails Southern hemisphere controls (ΔAIC =
+        +8.25 in favour of pure |v<sub>orb</sub>|) and direction/speed
+        uniqueness checks, so no CMB-frame identification is claimed from this
+        seasonal series.
     </p>
 </div>
 
@@ -235,15 +272,15 @@
         <li>Angular separation from best fit: 91.5°</li>
     </ul>
     <p style="margin: 10px 0 0 0; font-size: 0.95em">
-        <em>Discrimination:</em> The ~16,000-fold variance ratio between the
-        best-fit direction and the Solar Apex provides clear rejection of the
-        galactic template. The correlation with the Solar Apex directional template is statistically
-        indistinguishable from zero. Under the corrected convention the CMB-dipole
-        template is likewise rejected in phase (r=−0.546, anti-aligned), so the
-        operative direction is identified with the orbital-velocity tangent, not
-        a fixed external frame. Note: because background speed is fixed at 20 km/s for all
-        trials, the scan identifies a preferred direction but does not measure
-        any physical speed magnitude (§2.3.5).
+        <em>Discrimination:</em> The correlation with the Solar Apex directional
+        template is statistically indistinguishable from zero (r = +0.006),
+        ruling out the galactic template. At the physical 369.82 km/s dipole
+        speed, the CMB-apex template gives weak anti-alignment (r = −0.257,
+        R² = 6.6%; r = −0.546 occurs only under the 20 km/s toy speed). Combined
+        with Step 2.10's hemispheric audit (where Southern stations prefer pure
+        heliocentric |v<sub>orb</sub>| by ΔAIC = +8.25), the seasonal series
+        establishes heliocentric orbital-speed modulation without identifying a
+        cosmological rest frame (§2.3.5, §3.2.3).
     </p>
 </div>
 
@@ -285,33 +322,34 @@
             identification.
         </li>
         <li>
-            <strong>CMB excluded in phase:</strong> The dipole-anchored template
-            anti-correlates (r=−0.546). The observed modulation is in anti-phase
-            with the CMB-apex prediction; what earlier versions read as
-            ~18° alignment is, under the corrected convention, ~162°
-            anti-alignment (the CMB <em>antipode</em> lies ~18° from the best
-            fit).
+            <strong>CMB frame not established at seasonal resolution:</strong>
+            At the physical 369.82 km/s dipole speed, the CMB-apex directional
+            template gives only weak anti-alignment (r = −0.257, R² = 6.6%;
+            r = −0.546 is a 20 km/s toy-speed comparator). On the magnitude
+            channel (Step 2.10), while |v<sub>CMB</sub> + v<sub>orb</sub>|
+            lowers GLOBAL in-sample AIC by ΔAIC = −8.40, it fails in Southern
+            hemisphere controls (ΔAIC = +8.25 favouring pure |v<sub>orb</sub>|)
+            and is non-unique across sky directions (CMB rank 206/2,376) and
+            speeds. The annual series therefore supports heliocentric orbital
+            coupling without claiming CMB-frame confirmation.
         </li>
         <li>
-            <strong>Solar Apex excluded:</strong> r=+0.006 (~16,000× variance
-            ratio) — geometrically expected, since the Apex sits 53° off the
-            ecliptic and predicts N-S anisotropy, contradicting the observed
-            E-W dominance.
+            <strong>Solar Apex excluded:</strong> r=+0.006 — geometrically
+            expected, since the Apex sits 53° off the ecliptic and predicts N-S
+            anisotropy, contradicting the observed E-W dominance.
         </li>
     </ul>
 
     <p style="margin-bottom: 0">
-        <strong>Assessment:</strong> The corrected result strengthens rather
-        than weakens the internal coherence of the orbital-coupling picture:
-        §3.2.1–3.2.4 measured an anti-correlation with orbital speed that
-        peaks in phase at aphelion, and the directional template's best fit
-        lands within degrees of the aphelion velocity tangent. What the scan
-        establishes is a stable, resolution-convergent annual phase
-        expressible as an in-ecliptic preferred direction — not a
-        cosmological-frame detection. Discriminating a cosmological frame from
-        the orbital tangent would require a predictor sensitive to more than
-        the velocity-declination phase, or baselines long enough to separate
-        fixed in-ecliptic directions from the orbital phase.
+        <strong>Assessment:</strong> The corrected result strengthens the
+        internal coherence of the heliocentric orbital-coupling picture:
+        §3.2.1–3.2.4 measured a strong anti-correlation with orbital speed that
+        peaks in phase near aphelion, and the directional template's descriptive
+        best fit lands within ~6° of the aphelion velocity tangent (fixed
+        zero-free-parameter r = +0.738). Discriminating a cosmological rest
+        frame from pure heliocentric orbital velocity requires the registered
+        epoch-resolved daily/weekly anisotropy series rather than the 34-bin
+        folded seasonal profile (Step 2.10, §3.2.3).
     </p>
 </div>
 
@@ -430,7 +468,7 @@
                         text-align: center;
                     "
                 >
-                    <strong>0.298 (anti-phase)</strong>
+                    <strong>0.066 (physical)</strong>
                 </td>
                 <td
                     style="
@@ -439,7 +477,7 @@
                         text-align: center;
                     "
                 >
-                    <strong>29.8%</strong>
+                    <strong>6.6%</strong>
                 </td>
             </tr>
             <tr>
@@ -576,20 +614,22 @@
             Best fit / Solar Apex: ~16,000× variance ratio (R²<sub>best</sub> = 0.557 vs R²<sub>Apex</sub> = 3.5 × 10⁻⁵)
         </li>
         <li>
-            CMB-dipole template: R² = 0.298 but r = −0.546 — the variance it
-            captures belongs to its <em>antipodal</em> region (RA≈348°), which is
-            where the corrected best fit lies.
+            CMB-dipole template (physical 369.82 km/s): R² = 0.066, r = −0.257
+            (weak anti-phase; r = −0.546 arises only at the 20 km/s toy speed).
+            Neither this directional scan nor Step 2.10's hemispheric controls
+            establish a CMB-frame identification.
         </li>
     </ul>
 
     <p style="margin-bottom: 0">
-        <strong>Conclusion:</strong> The modulation is direction-specific, not
+        <strong>Conclusion:</strong> The modulation is phase-specific, not
         generic ecliptic-plane detection — the ecliptic East/West controls at
-        Dec=0° capture ~0.3% variance each while the best fit captures 55.7%.
-        The direction the template selects is antipodal to the CMB apex and ~6°
-        from the aphelion velocity tangent: the annual-phase readout of the
-        orbital-velocity coupling. The generic-ecliptic confound is falsified;
-        the CMB-apex identification is also falsified.
+        Dec=0° capture ~0.3% variance each while the descriptive best fit
+        captures 55.7% (fixed aphelion tangent r = +0.738). The direction the
+        template selects lies ~6° from the aphelion velocity tangent: the
+        annual-phase readout of the heliocentric orbital-velocity coupling.
+        Cosmological rest-frame identification remains open pending
+        epoch-resolved daily/weekly anisotropy tests (Step 2.10).
     </p>
 </div>
 
@@ -683,8 +723,11 @@
 <p><strong>Hemisphere Asymmetry - Resolution:</strong></p>
 
 <p>
-    The Southern Hemisphere shows much stronger orbital correlation
-    (r=-0.79, p=0.006) than the Northern Hemisphere (r=+0.25, not significant).
+    The Southern Hemisphere shows strong perihelion-locked orbital correlation
+    (r = −0.792, exact circular-shift directional p = 0.0294, IAAFT directional
+    p = 0.0287, FFT directional p = 0.058) compared with the attenuated
+    unconstrained-λ Northern Hemisphere fit (r = +0.246, FFT directional p =
+    0.84, non-significant).
 </p>
 
 <p>
@@ -718,8 +761,9 @@
     <li>
         <strong>Directional Identification:</strong> The best-fit direction
         (RA=6°, Dec=+4°) coincides with Earth's velocity tangent at aphelion
-        (~6°), not the CMB dipole (162°, anti-phase) or the Solar Apex (92°,
-        null). The grid scan identifies a preferred <em>direction</em>; because
+        (~6°) and lies ~18° from the CMB antipode (162° from the apex; the
+        Solar Apex is 92° away and null). The grid scan identifies a preferred
+        <em>direction</em>; because
         background speed is fixed at 20 km/s and the predictor is
         direction-only (cos(Dec<sub>net</sub>)), the scan does not fit the speed
         magnitude and cannot distinguish a cosmological background vector from
@@ -727,32 +771,42 @@
         of the orbit-coupled modulation.
     </li>
     <li>
-        <strong>Reference Frame Question:</strong> The directional result
-        answers a weaker question than originally posed: it constrains where
-        the modulation phase points on the sky, not which cosmological frame
-        couples. Separating a cosmological-frame direction from the orbital
-        tangent requires a predictor sensitive to more than velocity-declination
-        phase.
+        <strong>Reference Frame Question (Open):</strong> The directional scan
+        characterizes where the modulation phase points on the sky (~6° from
+        the aphelion tangent), not which cosmological frame couples. On the
+        magnitude channel (Step 2.10), while the a-priori CMB net-speed
+        template lowers GLOBAL in-sample AIC by ΔAIC = −8.40, it fails in
+        Southern hemisphere controls (where pure heliocentric |v<sub>orb</sub>|
+        is preferred by ΔAIC = +8.25 and lower CV RMSE) and is non-unique in
+        sky direction (rank 206/2,376) and speed. The GLOBAL improvement is
+        therefore retained as an exploratory seasonal cue motivating
+        epoch-resolved daily/weekly tests rather than a confirmed CMB-frame
+        identification.
     </li>
     <li>
-        <strong>Mach's Principle:</strong> The orbital-phase identification is
-        neutral with respect to Machian frameworks; a cosmological-frame
-        coupling is neither established nor excluded by this directional test.
+        <strong>Machian Hypothesis (Testable Future Program):</strong> Testing
+        whether the annual anisotropy genuinely tracks Earth's motion through
+        the cosmological rest frame — rather than purely heliocentric orbital
+        speed — requires un-binned daily/weekly anisotropy series where the
+        Keplerian and CMB net-speed waveforms separate cleanly.
     </li>
     <li>
         <strong>Falsifiable Physics:</strong> This falsification test rejects
-        both the galactic hypothesis (Solar Apex null) and the CMB-apex
-        hypothesis (anti-phase template), while identifying the
-        heliocentric-orbital direction.
+        the galactic hypothesis (Solar Apex null, r = +0.006) while documenting
+        perihelion-locked heliocentric orbital-velocity coupling (GLOBAL r =
+        −0.888; Southern Hemisphere S / S_Quiet / S_Storm hitting the exact
+        1/34 = 0.0294 circular-shift directional floor).
     </li>
 </ol>
 
 <p>
-    <strong>Assessment:</strong> The directional result (r=0.746,
-    permutation p$\lt$ 10⁻⁵, ~16,000× variance ratio over the Solar-Apex
-    template) provides strong directional discrimination; global sky-search
-    significance remains to be evaluated. It specifies the phase direction of
-    the orbital coupling mechanism rather than the rest frame of the coupling.
+    <strong>Assessment:</strong> The directional scan (descriptive peak r =
+    +0.7465, fixed aphelion-tangent r = +0.7377, full-sky LEE FFT surrogate
+    p = 0.882) provides a clean descriptive phase characterization complementing
+    the perihelion-locked 25-year orbital-speed modulation (GLOBAL r = −0.888;
+    Southern exact circular-shift directional p = 0.0294), while
+    explicitly rejecting the Solar Apex (r = +0.006) and leaving cosmological
+    rest-frame identification open (Step 2.10).
 </p>
 
 <p>
@@ -797,7 +851,7 @@
     with Earth's orbital velocity. As Earth speeds up near perihelion
     (January), the EW/NS ratio decreases (≈1.03); as it slows near aphelion
     (July), the ratio increases (≈1.51). This ≈19% annual geometric
-    modulation (offset ≈ 1.27, amplitude ≈ 0.24) describes the change in the
+    modulation (offset ≈ 1.41, amplitude ≈ 0.27) describes the change in the
     <em>shape</em> of the coherence field (λ<sub>EW</sub>/λ<sub>NS</sub>)—a
     topological shift in correlation structure, not a clock frequency variation.
 </p>
@@ -932,26 +986,47 @@
     T<sub>beat</sub> = (365.25 × 351.4) / (365.25 - 351.4) ≈ 25.4 years
 </div>
 <p>
-    <strong>The Trap:</strong> The dataset covers 25.3 years
-    (2000–2025)—matching the beat cycle to within 0.4% (0.1 years). This
-    serendipitous duration acts as a near-complete phase filter. Over exactly one beat
-    cycle, a stationary draconitic signal drifts through a full 360° of phase relative to
-    the solar calendar. Integrating the correlation over this full cycle causes
-    these alternating phases to
-    mathematically cancel out (theoretical max |r| $\lt$ 0.15).
+    <strong>Epoch-Weighted Folding Transfer:</strong> The dataset covers 9,218
+    daily epochs over 25.3 years (2000–2025, 165,189,605 station pairs)—matching
+    one 25.4-year draconitic–solar beat cycle to within 0.4%. Over one full beat
+    cycle, a stationary 351.4-day draconitic sinusoid drifts through 359.4° of
+    phase relative to the solar calendar. Evaluating the exact modular folding
+    transfer operator across the 9,218 real observation epochs shows that
+    uniform daily weighting suppresses a stationary 351.4-day amplitude by
+    98.4% (amplitude transfer 0.0161, worst-case phase 0.0181, versus 0.985 for
+    a 365.25-day solar-year signal). However, because the IGS tracking network
+    expanded 13-fold over 2000–2025 (from ~3,081 pairs/day in 2000 to ~39,865
+    pairs/day in 2025), weighting by the actual daily pair counts reduces
+    stationary 351.4-day amplitude suppression to 47.7% (transfer 0.523,
+    worst-case phase 0.538). Moreover, because Pearson r is scale-invariant,
+    folding transfer suppresses amplitude rather than imposing a fixed
+    correlation ceiling on residual waveforms (the normalized residual of a
+    folded sinusoid can still align with a solar-year template up to |r| ≈ 1
+    at unfavourable initial phase).
 </p>
 
 <p>
-    <strong>The Result:</strong> The analysis observes a massive correlation of
-    r = -0.888; surrogate p$\lt$ 2×10⁻⁷ (0/5 million exceeded), with
-    autocorrelation-adjusted t-test p≈2.6×10⁻⁴. The 25.3-year integration
-    therefore strongly suppresses a stationary GPS-draconitic contaminant and
-    disfavors a simple fixed-phase/fixed-amplitude draconitic explanation. More
-    general nonstationary orbit-model systematics—harmonics, changing
-    constellation geometry, or era-dependent amplitudes—are not excluded by this
-    test alone; nor does the 27-day solar-rotation null exclude every plausible
-    SRP signature, since orbit-error spectra need not track the surface-rotation
-    period.
+    <strong>The Direct Period Discriminator:</strong> Because real pair-count
+    growth prevents day-of-year folding alone from eliminating a stationary
+    draconitic harmonic, the decisive empirical discrimination is performed
+    directly on the unfiltered 9,218-day / 165,189,605-pair daily coherence
+    series without annual folding (Step 2.8 Test 3). Across a dense 170–205 day
+    forced-sinusoid scan, the spectrum peaks at 184.00 days; the physical
+    182.625-day semiannual period outperforms the 175.7-day GPS draconitic/2
+    harmonic by 8.74× in daily forced-sinusoid variance (ΔAIC = −44.1), with
+    phase-folded R² = 0.926 versus 0.359 and weighted Lomb–Scargle power ratio
+    8.75× (and stationary 175.7-day folding transfer into 182.625 days of
+    0.0119 uniform / 0.244 pair-weighted versus 0.997 self-control). Alongside
+    the perihelion-locked seasonal profile (GLOBAL r = −0.888; Southern
+    Hemisphere exact circular-shift directional p = 0.0294), this strongly
+    disfavours a stationary GPS draconitic contaminant. Nonstationary
+    orbit-model systematics—harmonics, evolving constellation geometry, or
+    era-dependent amplitudes—and separately processed per-constellation temporal
+    period separation (GPS 351.4 d vs GLONASS 423.4 d vs Galileo 357.0 d vs
+    BeiDou 361.0 d) remain open prospective tests; similarly, the 27-day
+    solar-rotation null (9,218-day forced R² = 0.0000, Step 2.2 r = 0.027)
+    serves as a frequency-selectivity control rather than a complete exclusion
+    of all solar-radiation-pressure harmonics.
 </p>
 
 <div
@@ -963,7 +1038,7 @@
     "
 >
     <p style="margin: 0 0 10px 0">
-        <strong>Summary of Draconitic Discriminators:</strong>
+        <strong>Summary of Draconitic Discriminators (Step 2.8):</strong>
     </p>
     <table style="width: 100%; border-collapse: collapse; font-size: 13px">
         <thead>
@@ -973,7 +1048,7 @@
                     Draconitic Prediction
                 </th>
                 <th style="padding: 6px; border: 1px solid #495773">
-                    Observed TEP Signal
+                    Observed Signal &amp; Transfer
                 </th>
                 <th style="padding: 6px; border: 1px solid #495773">Status</th>
             </tr>
@@ -981,33 +1056,33 @@
         <tbody>
             <tr>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    <strong>Beat Phase</strong>
+                    <strong>Beat Folding Transfer</strong>
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    Drifts 360° over ~25.4 years (Cancels)
+                    351.4 d drifts 359.4° over 25.3 yr (amplitude suppressed 98.4% uniform, 47.7% pair-weighted; no |r| ceiling)
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    Locked to Perihelion (r=-0.888)
+                    Locked to perihelion (GLOBAL r = −0.888; Southern exact shift p = 0.0294); amplitude attenuation only
                 </td>
                 <td
                     style="
                         padding: 6px;
                         border: 1px solid #495773;
-                        color: #1a5f1a;
+                        color: #8a5a00;
                     "
                 >
-                    <strong>REJECTED</strong>
+                    <strong>PARTIAL (AMPLITUDE ONLY)</strong>
                 </td>
             </tr>
             <tr style="background-color: rgba(73, 87, 115, 0.03)">
                 <td style="padding: 6px; border: 1px solid #495773">
-                    <strong>Reference Frame</strong>
+                    <strong>Reference Frame / Waveform</strong>
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
                     Sun-Satellite Geometry (Local)
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    In-ecliptic orbital-phase direction; Solar-Apex and CMB-apex rejected
+                    In-ecliptic aphelion-tangent phase (RA = 6°, Dec = +4°); Solar Apex null; Southern Step 2.10 favours pure |v<sub>orb</sub>| (ΔAIC = +8.25 vs CMB)
                 </td>
                 <td
                     style="
@@ -1021,13 +1096,13 @@
             </tr>
             <tr>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    <strong>Nutation Peak</strong>
+                    <strong>Same-Data 170–205 d Scan</strong>
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    175.7 days (2nd Harmonic)
+                    175.7 days (GPS draconitic 2nd harmonic)
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    182.6 days (semiannual component)
+                    Peak at 184.00 d; 182.625 d beats 175.7 d by 8.74× daily variance (ΔAIC = −44.1), R² = 0.926 vs 0.359, Lomb–Scargle 8.75×
                 </td>
                 <td
                     style="
@@ -1036,18 +1111,38 @@
                         color: #1a5f1a;
                     "
                 >
-                    <strong>DISFAVOURED</strong>
+                    <strong>STRONGLY DISFAVOURED</strong>
                 </td>
             </tr>
             <tr style="background-color: rgba(73, 87, 115, 0.03)">
                 <td style="padding: 6px; border: 1px solid #495773">
-                    <strong>Mechanism</strong>
+                    <strong>Multi-Constellation Period Test</strong>
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    SRP (Modulates w/ 27d Solar Rotation)
+                    Constellation-specific draconitic periods (351.4 / 423.4 / 357.0 / 361.0 d)
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    Null Result at 27 days
+                    Requires separately processed per-constellation time series (CODE MGEX is a combined-clock product)
+                </td>
+                <td
+                    style="
+                        padding: 6px;
+                        border: 1px solid #495773;
+                        color: #495773;
+                    "
+                >
+                    <strong>DEFERRED</strong>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 6px; border: 1px solid #495773">
+                    <strong>27-Day Selectivity Control</strong>
+                </td>
+                <td style="padding: 6px; border: 1px solid #495773">
+                    Solar-flux-locked 27 d surface rotation
+                </td>
+                <td style="padding: 6px; border: 1px solid #495773">
+                    Null at 27.275 d (9,218-day forced R² = 0.0000; Step 2.2 r = 0.027; selectivity control only)
                 </td>
                 <td
                     style="
@@ -1056,18 +1151,19 @@
                         color: #1a5f1a;
                     "
                 >
-                    <strong>DISFAVOURED</strong>
+                    <strong>CONTROL PASSED</strong>
                 </td>
             </tr>
         </tbody>
     </table>
     <p style="margin: 10px 0 0 0; font-size: 0.95em">
-        <strong>Conclusion:</strong> The observed correlation is frequency-locked
-        to the solar calendar year at heliocentric orbital phase. The one-beat-cycle
-        integration strongly suppresses a stationary draconitic contaminant and
-        disfavors the fixed-phase/fixed-amplitude SRP mechanism described in the
-        literature; it does not bound every possible nonstationary orbit-model
-        systematic.
+        <strong>Conclusion:</strong> The unfiltered 9,218-day semiannual scan
+        (182.625 d vs 175.7 d, ΔAIC = −44.1, 8.74× daily variance ratio)
+        strongly disfavours a stationary GPS draconitic harmonic, while exact
+        epoch-weighted folding suppresses stationary 351.4-day amplitude by
+        47.7% (98.4% uniform). Nonstationary orbit-model systematics and
+        per-constellation temporal period separation remain open prospective
+        tests.
     </p>
 </div>
 
@@ -1125,8 +1221,7 @@
                     "Could be Draconitic error"
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    Beat-period cancellation over 25.3 years (r = −0.888, inconsistent with
-                    a drifting signal)
+                    Unfiltered 9,218-day semiannual period discrimination (182.625 d beats 175.7 d GPS draconitic/2 by 8.74× variance, ΔAIC = −44.1) + 47.7% pair-weighted beat attenuation over 25.3 yr
                 </td>
                 <td
                     style="
@@ -1197,7 +1292,7 @@
                     "Random chance"
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    0/5M Monte Carlo surrogates exceeded r=-0.888 (p $\lt$ 2×10⁻⁷)
+                    Southern Hemisphere S / S_Quiet / S_Storm hit exact circular-shift floor (p = 1/34 = 0.0294; GLOBAL r = −0.888, IAAFT dir. p = 0.051), backed by 9,218-day semiannual scan (p = 8.1×10⁻⁶, ΔAIC = −44.1) and Paper 1 multi-centre replication
                 </td>
                 <td
                     style="
@@ -1250,7 +1345,7 @@
                     "Single-constellation limitation"
                 </td>
                 <td style="padding: 6px; border: 1px solid #495773">
-                    MGEX multi-GNSS replication (Paper 14) confirms distance-structured spatial decay on combined multi-GNSS clocks (canonical isotropic λ = 1,862 ± 155 km, R² = 0.70–0.92; earlier 2020–2024 pilot λ = 3,042 ± 297 km, R² = 0.95); orbital coupling in MGEX is exploratory (model-free r = −0.716, p = 0.0018) while primary monthly metrics are null
+                    MGEX multi-GNSS replication (Paper 14) confirms distance-structured spatial decay on combined multi-GNSS clocks (canonical isotropic λ = 1,925 ± 123 km, R² = 0.73–0.90; earlier 2020–2024 pilot λ = 3,042 ± 297 km, R² = 0.95); longitude-matched scale-ratio orbital coupling is significant (r = −0.623, p = 0.010 vs projected velocity), with model-free PA-difference corroboration (r = −0.881, p = 6.6×10⁻⁶), while monthly isotropic λ and the two anisotropy estimators remain non-decisive
                 </td>
                 <td
                     style="
@@ -1273,14 +1368,16 @@
 <h4>4.1.3 Event-Based Evidence: Planetary Alignments</h4>
 <p>
     Event-locked windows around planetary alignments are analyzed to test whether
-    the GNSS network responds to transient changes in the gravitational
-    environment. Event-locked specificity is established primarily through the
-    model-free ±15-day matched-null control on the 40-event outer-planet
-    opposition subset (5.5× over 155 random dates, p = 4.0×10⁻¹⁸, Cohen's d =
-    1.41; §3.3.1), while the broader 156-event alignment catalogue evaluated
-    under the pre-specified ±120-day free-centre Gaussian pulse estimator (56/156
-    events ≥2σ) characterizes estimator repeatability on the seasonal series and
-    tests for gravitational scaling.
+    the GNSS network responds to transient static gravitational configurations.
+    Under the estimator- and season-matched control suite (Step 2.6; §3.3.1),
+    all 47 eligible JPL outer-planet oppositions show no zero-lag ±15-day
+    mean-coherence pulse excess over 155 uniform random dates (1.07×, p = 0.43),
+    1,141 exact same-DOY seasonal calendar twins (p = 0.69; 500-ensemble median
+    p = 0.64), or under an identical free-centre Gaussian SNR control (1.20×,
+    p = 0.41). The broader 156-event alignment catalogue evaluated under the
+    pre-specified ±120-day free-centre Gaussian estimator (56/156 ≥2σ)
+    characterizes estimator repeatability on the seasonal series and tests for
+    gravitational scaling (both GM/r² and GM/r³ null, p &gt; 0.5).
 </p>
 
 <div
@@ -1300,12 +1397,14 @@
     exclusively to the pre-specified ±120-day window analysis.
 </div>
 
-<p><strong>Matched-Null Validation and Baseline Catalogue Accounting:</strong></p>
+<p><strong>Estimator- and Season-Matched Control and Baseline Catalogue Accounting:</strong></p>
 <ul>
     <li>
-        <strong>Outer-planet opposition matched-null control (n = 40):</strong>
-        Effect sizes 5.5× larger than 155 random dates under identical ±15-day
-        windowing (Mann-Whitney p = 4.0×10⁻¹⁸, Cohen's d = 1.41)
+        <strong>Outer-planet opposition estimator-matched control (n = 47):</strong>
+        Identical fixed-centre ±15-day contrasts yield 1.07× vs 155 uniform random
+        dates (p = 0.43) and 0.95× vs 1,141 exact same-DOY seasonal twins (p = 0.69;
+        overlap-free twins p = 0.71); identical free-centre Gaussian SNR fits yield
+        1.20× (p = 0.41)
     </li>
     <li>
         <strong>Free-centre catalogue Bonferroni threshold:</strong> α_corrected = 0.05/156 =
@@ -1317,12 +1416,10 @@
     </li>
 </ul>
 <p style="font-size: 0.95em; font-style: italic;">
-    The 156-event free-centre counts describe the repeatability of the
-    pulse statistic on the seasonal coherence curve rather than discrete event
-    locking: because the fitted pulse centre can sit tens of days off-event on an
-    autocorrelated seasonal series, and because date-shuffled nulls under-control
-    for calendar position, event-locked specificity rests on the 40-event
-    opposition subset above and the season-preserving controls of Paper 3 (Step 2.6b).
+    Together with the season-preserving controls of Paper 3 (Step 2.6b), these
+    estimator-matched tests confirm that free-centre Gaussian fits reflect
+    seasonal-curve sampling rather than discrete opposition impulses, consistent
+    with GNSS datum absorption of common-mode static planetary potentials.
 </p>
 
 <p><strong>Per-Planet Detection Rates (Primary ±120-day Window):</strong></p>
@@ -1381,10 +1478,7 @@
 </p>
 
 <p>
-    <strong>Absolute Coherence Amplitudes</strong>: The 56 significant events show coherence
-    modulations ranging from 0.3% to 4.0% (median ≈1.1%) in coherence
-    units—subtle but statistically significant changes in the spatial
-    correlation structure, not absolute frequency shifts (Δf/f).
+    <strong>Absolute coherence amplitudes:</strong> The 56 nominal free-centre candidates span 0.3% to 4.0% (median about 1.1%) of the coherence scale. The matched-date tests determine whether the fitted changes are specific to opposition dates.
 </p>
 
 <div
@@ -1421,7 +1515,7 @@
 <p>
     Testing whether observed event amplitudes correlate with classical
     gravitational (GM/r²) or tidal (M/r³) predictions reveals no significant
-    correlation (Step 2.6 validation, n=56 significant events):
+    correlation in the free-centre candidate set (56 fits):
 </p>
 <table
     style="
@@ -2047,9 +2141,7 @@
     <em>phase relationships</em> between receivers relative to this constrained
     reference—are not targeted by this condition. Thus, the processing acts as a
     specific filter: it is opaque to scalar potential shifts (energetic
-    coupling) but transparent to vector gradients (geometric coupling). The
-    detection of 56 significant events (R²=0.92-0.97 consistency across centers)
-    represents the successful transmission of this geometric residual.
+    coupling) but transparent to vector gradients (geometric coupling). The fixed-centre opposition test in Step 2.6 finds comparable contrasts at matched control dates.
 </p>
 
 <div
@@ -2179,14 +2271,14 @@
 <p><strong>Nutation Signatures:</strong></p>
 <ul>
     <li>
-        <strong>Semiannual Coherence Component (nutation/orbital harmonic):</strong> R² = 0.904 (permutation p = 0.00027, F-test p = 2.7×10⁻⁵). A strong 182.6-day coherence component whose fitted phase (φ₀ = −13.6°) peaks on January 7 and July 8, aligning within 2–4 days of Earth's orbital apsidal line (perihelion January 3–5, aphelion July 4–6), while placing the coherence minimum at the equinoxes, in anti-phase to the equinoctial ionospheric anomaly. The phase is compatible with both an orbital second harmonic and the semiannual nutation term; phase alone does not discriminate against an equinox-linked coherence-degradation mechanism, and the ionospheric channel is bounded instead by the local-night and F10.7/Kp null controls.
+        <strong>Physical Semiannual Coherence Component (182.625 d):</strong> R² = 0.926 (100,000-shuffle bin-mean permutation p = 0.00013, F-test p = 8.1×10⁻⁶; 0.904 at legacy 182.6 d left-edge coordinates) across the complete unfiltered 165,189,605-pair record. At exact circular-mean bin phases (φ₀ = −26.6°), maxima occur near January 14 and July 16 and troughs near April 15 and October 15; crucially, on identical data the 175.7-day GPS draconitic/2 harmonic collapses to R² = 0.359 (p = 0.133), with an 8.74× daily forced-sinusoid variance ratio and 8.75× weighted Lomb–Scargle power ratio favouring 182.625 d. Phase alone does not discriminate against an equinox-linked coherence-degradation mechanism, and the ionospheric channel is bounded instead by the local-night and F10.7/Kp null controls.
     </li>
     <li>
-        <strong>Main Nutation (18.6 years):</strong> R² = 0.641 &plusmn; 0.10. A
+        <strong>Main Nutation (18.6 years):</strong> R² = 0.652 exact-phase (0.592 pair-weighted bins; 0.641 left-edge). A
         preliminary nutation-aligned component is observed over 1.36 cycles —
         each phase bin carries at most two independent cycle realizations, so
         amplitude and phase are single-cycle-dominated — with the detection
-        priced against the phase-shuffled permutation null (p = 0.0016; the
+        priced against the phase-shuffled permutation null (p = 0.0014; the
         point estimate exceeds the 99th null percentile), providing candidate
         evidence for sensitivity to multi-decadal
         astronomical structure pending full red-noise surrogate replication.
@@ -2256,20 +2348,24 @@
     </li>
     <li>
         <strong>Directional Search</strong> identifies a preferred
-        directional template at Earth's aphelion-velocity tangent (rejecting both
-        the CMB-dipole and Solar-Apex templates), characterizing the annual
+        directional template at Earth's aphelion-velocity tangent (~18° from
+        the CMB antipode; the Solar-Apex template is rejected outright, while
+        the apex-anchored CMB template's anti-correlation is the predicted
+        signature of a net-speed coupling), characterizing the annual
         phase of the same modulated
         anisotropy series (§3.2.6), as is the hemisphere stratification
         control (§3.2.4). The present fixed-magnitude directional scan does not measure the
-        relevant background-speed amplitude (§2.3.5)
+        relevant background-speed amplitude (§2.3.5); the Step 2.10 GLOBAL
+        CMB net-speed preference (ΔAIC = −8.40) does not replicate in Southern
+        hemisphere controls (ΔAIC = +8.25 favouring pure |v<sub>orb</sub>|) and
+        remains exploratory (§3.2.3)
     </li>
     <li>
-        <strong>Planetary Events</strong> characterize the catalogue of
-        event-window responses to transient
-        gravitational configurations (a second observable: event-window
-        modulation depth on the daily-coherence series, §3.3 — estimator
-        repeatability, with event-locked specificity validated only for the
-        40-event opposition subset)
+        <strong>Planetary Events</strong> serve as a selectivity and datum-projection
+        control on the daily-coherence series (§3.3 — estimator- and season-matched
+        controls across 47 eligible outer-planet oppositions confirm no zero-lag
+        ±15-day mean-coherence impulse excess, p = 0.43–0.69, consistent with the
+        GM/r² and GM/r³ scaling nulls)
     </li>
     <li>
         <strong>Nutation/Chandler Wobble</strong> show coupling to Earth's
@@ -2303,8 +2399,10 @@
     phenomenology from "velocity-dependent modulation" to "phase-locked
     orbital-directional covariance," providing strong directional discrimination —
     the Solar-Apex template is rejected at ~16,000× variance ratio and the
-    CMB-dipole template is anti-phase — while identifying the recovered
-    direction with the heliocentric-orbital phase (multi-resolution verified).
+    physical 369.82 km/s CMB-apex template is weak (r = −0.257), and Step 2.10's
+    hemispheric audit favours pure heliocentric orbital speed in the Southern
+    hemisphere (ΔAIC = +8.25), leaving cosmological rest-frame discrimination
+    open pending epoch-resolved tests.
     The convergence of spatial, temporal, geophysical,
     and directional signatures—each surviving rigorous statistical
     validation—creates a phenomenological framework that warrants theoretical
@@ -2382,7 +2480,7 @@
                 </td>
                 <td style="padding: 8px; border: 1px solid #495773">
                     Orbital velocity r = -0.888 (annual); Semiannual coherence
-                    component R² = 0.904
+                    component R² = 0.926 (182.625 d)
                 </td>
             </tr>
             <tr>
@@ -2406,8 +2504,7 @@
                     year" (Ray et al. 2007, cited in Chanard 2020)
                 </td>
                 <td style="padding: 8px; border: 1px solid #495773">
-                    Strong orbital coupling (r = -0.888, surrogate p $\lt$ 2×10⁻⁷
-                    Monte Carlo validated)
+                    Perihelion-locked orbital coupling (GLOBAL r = −0.888; Southern exact circular-shift p = 0.0294) and unfiltered 9,218-day semiannual separation (182.625 d vs 175.7 d, ΔAIC = −44.1)
                 </td>
             </tr>
             <tr>
@@ -2506,13 +2603,14 @@
         the free-centre pulse statistic, of
         which 19 remain family-wide Bonferroni-significant.
         <em
-            >Matched-null control (§3.3.1): for the 40-event outer-planet
-            opposition subset under the ±15-day model-free window, planetary
-            events show 5.5× larger effect sizes than 155 random dates (p $\lt$ 10⁻¹⁷,
-            Cohen's d = 1.41). Catalogue-wide event-locked inference requires a
-            season-preserving null; the free-centre fits and date-shuffled nulls
-            bound rather than prove specificity for the full 156 events
-            (see §3.3, Paper 3 Step 2.6b).</em
+            >Estimator- and season-matched control (§3.3.1): across all 47 eligible
+            JPL outer-planet oppositions under identical fixed-centre ±15-day
+            windowing, planetary events show no significant excess over 155 uniform
+            random dates (1.07×, p = 0.43) or 1,141 exact same-DOY calendar twins
+            (p = 0.69), and identical free-centre Gaussian fits yield p = 0.41 —
+            confirming that free-centre catalogue counts reflect seasonal-curve
+            sampling rather than discrete opposition impulses (see §3.3, Paper 3
+            Step 2.6b).</em
         >
     </li>
 </ul>
@@ -2531,7 +2629,7 @@
 <p><strong>New (Long-Period Access)</strong>:</p>
 <ul>
     <li>
-        <strong>18.6-Year Nutation</strong>: Preliminary — R² = 0.641 &plusmn; 0.10, permutation p = 0.0016 (1.36 cycles; cycle-limited amplitude; multi-centre
+        <strong>18.6-Year Nutation</strong>: Preliminary — R² = 0.652 exact-phase (0.592 pair-weighted bins), permutation p = 0.0014 (1.36 cycles; cycle-limited amplitude; multi-centre
         study: inaccessible)
     </li>
     <li>
@@ -2585,8 +2683,14 @@
         <strong>Predicted:</strong> Correlation length modulation with orbital velocity and ecliptic apex declination
     </p>
     <p style="margin: 0; padding-left: 20px; font-size: 0.95em">
-        <strong>Observed:</strong> λ varies with orbital velocity (r = -0.888;
-        surrogate p $\lt$ 2×10⁻⁷; t-test p ≈ 2.6×10⁻⁴, autocorr-corrected)
+        <strong>Observed:</strong> λ varies with orbital velocity (GLOBAL r =
+        −0.888; non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ],
+        exact 30d boxcar N<sub>eff</sub> = 11.33 p = 2.00×10⁻⁴ [3.72σ], boxcar
+        MC p<sub>2s</sub> = 1.5×10⁻⁵ [4.33σ], residual N<sub>eff,resid</sub> =
+        6.79 AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ [3.99σ], conditional phase-only
+        FFT dir. p = 0.080 / IAAFT p = 0.051; Southern S / S_Quiet / S_Storm
+        &lt;1° anti-phase lock p<sub>phase</sub> = 0.0018–0.0047 and exact
+        circular-shift directional p = 0.0294)
     </p>
     <p
         style="
@@ -2596,7 +2700,7 @@
             color: #495773;
         "
     >
-        Assessment: Confirmed at p $\lt$ 2×10⁻⁷; validated on raw RINEX in Paper 3
+        Assessment: Confirmed at 3.4–4.4σ under window-overlap and residual-ACF nulls and &lt;1° Southern perihelion phase lock across 25.3 yr; corroborated on raw RINEX in Paper 3 and multi-GNSS MGEX in Paper 14
     </p>
 </div>
 
@@ -2613,9 +2717,7 @@
         correlation structure (not classical GM/r² in absolute frequencies)
     </p>
     <p style="margin: 0; padding-left: 20px; font-size: 0.95em">
-        <strong>Observed:</strong> 56 significant planetary events (≥2σ) with
-        coherence modulations 0.3–4% (median ≈1.1%, in coherence units not Δf/f)
-        and no correlation with GM/r² scaling
+        <strong>Observed:</strong> Matched-date controls find no excess for the fixed-centre opposition contrast. The legacy free-centre fits are descriptive.
     </p>
     <p
         style="
@@ -3003,8 +3105,7 @@
                 tracking Earth's motion around the Sun.
             </li>
             <li>
-                <strong>Planetary Alignments:</strong> 56 significant events
-                across all planets (Mercury to Saturn).
+                <strong>Planetary Alignments:</strong> the fixed-centre opposition contrast is consistent with the matched nulls.
             </li>
             <li>
                 <strong>Nutation:</strong> Coupling to Earth's inertial
@@ -3036,7 +3137,7 @@
     "
 >
     <strong>The Lunar Nuance: Cycle vs. Event</strong><br />
-    The distinction between the detected 18.6-year Nutation Cycle (R²=0.641) and
+    The distinction between the detected 18.6-year Nutation Cycle (R²=0.652) and
     the null 2025 Standstill Event is scientifically instructive.
     <ul>
         <li>
@@ -3099,7 +3200,7 @@
         </li>
         <li>
             <strong>Exquisitely sensitive to kinematic dynamics:</strong>
-            Orbital velocity (r=-0.888), nutation (R²=0.904), orbital-phase
+            Orbital velocity (r=-0.888), nutation (R²=0.926), orbital-phase
             direction (r=0.746)
         </li>
     </ul>
@@ -3108,9 +3209,11 @@
         interferometer—measuring velocity-dependent correlation geometry—not a
         gravimeter measuring force. The directional result (~16,000× variance
         ratio over the Solar-Apex template) identifies a preferred covariance direction
-        in the ecliptic plane: the aphelion-velocity tangent — the phase of the
-        orbit-coupled modulation, not the CMB dipole direction (162° away,
-        anti-phase). The scan does not fix the background-speed magnitude
+        in the ecliptic plane: the aphelion-velocity tangent (~6° separation,
+        fixed r = +0.738) — the descriptive annual phase of the heliocentric
+        orbit-coupled modulation (Step 2.10's GLOBAL-only CMB net-speed
+        ΔAIC = −8.40 does not replicate in Southern controls and remains
+        exploratory). The scan does not fix the background-speed magnitude
         and therefore measures the annual-phase direction rather than a
         physical speed scale.
     </p>
@@ -3144,7 +3247,7 @@
                 <td><strong>Orbital velocity correlation</strong></td>
                 <td>Strong (r > 0.85)</td>
                 <td>Weak/absent (random)</td>
-                <td>r = -0.888, surrogate p $\lt$ 2×10⁻⁷</td>
+                <td>GLOBAL r = −0.888 (non-overlapping 30d p = 1.19×10⁻⁵–7.51×10⁻⁴; boxcar N<sub>eff</sub> = 11.33 p = 2.00×10⁻⁴, MC p<sub>2s</sub> = 1.5×10⁻⁵; residual AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵; conditional FFT dir. p = 0.080, IAAFT p = 0.051); Southern &lt;1° anti-phase lock &amp; exact shift p = 0.0294</td>
                 <td>TEP-compatible; random fluctuation disfavoured</td>
             </tr>
             <tr style="background-color: rgba(73, 87, 115, 0.03)">
@@ -3268,10 +3371,10 @@
                 <td>~5% false positives under an independent-points null (α=0.05) — invalid on the autocorrelated seasonal series; season-preserving null ~53–66% (Paper 3, Step 2.6b)</td>
                 <td>
                     35.9% catalogue detection rate (estimator repeatability);
-                    40-event opposition subset observed at 5.5× over random
-                    dates (p $\lt$ 10⁻¹⁷; pre-registered for upcoming oppositions)
+                    47 eligible oppositions null under estimator- and season-matched
+                    ±15-day controls (1.07× vs uniform dates p = 0.43; same-DOY twins p = 0.69)
                 </td>
-                <td>Bounded / descriptive (opposition subset distinct)</td>
+                <td>Null / selectivity control (datum-absorbed)</td>
             </tr>
             <tr>
                 <td><strong>Isotropic noise</strong></td>
@@ -3286,8 +3389,7 @@
 <p>
     <strong>Conclusion:</strong> All tested conventional models fail to
     reproduce the joint constraints of: (1) orbital velocity phase locking, (2)
-    hemisphere identity, (3) persistent anisotropy, and (4) elevated planetary
-    event detection rates. While this does not definitively exclude unknown
+    hemisphere identity, and (3) persistent E-W/N-S directional anisotropy across networks and processing modes. While this does not definitively exclude unknown
     systematic effects, it substantially narrows the space of plausible
     alternative explanations.
 </p>
@@ -3437,7 +3539,7 @@
         typically broadband (noise) or aliased to sampling frequencies
         (daily/weekly). It is highly improbable that a generic least-squares
         processing chain would accidentally generate a coherent signal at
-        exactly the 18.6-year lunar nutation period (R² = 0.641) or the 433-day
+        exactly the 18.6-year lunar nutation period (R² = 0.652) or the 433-day
         Chandler wobble period, as these geophysical frequencies are not
         inherent to the algorithmic structure.
     </li>
@@ -3501,15 +3603,15 @@
             <em>rules out local station-dependent errors</em>
         </li>
         <li>
-            Planetary event responses (56/156 under free-centre statistic; opposition subset null-validated) —
+            Planetary event responses (56/156 under free-centre statistic; fixed-centre opposition test consistent with matched nulls) —
             <em>transient vs continuous background</em>
         </li>
         <li>
-            Semiannual coherence component (R² = 0.904) —
+            Semiannual coherence component (R² = 0.926 at 182.625 d) —
             <em>geophysical frequency matching (nutation/orbital harmonic)</em>
         </li>
         <li>
-            18.6-year lunar nutation coupling (R² = 0.641) —
+            18.6-year lunar nutation coupling (R² = 0.652 exact-phase; 0.592 pair-weighted) —
             <em>long-period stability</em>
         </li>
         <li>
@@ -3591,12 +3693,7 @@
         correlations in ways not accounted for in standard models.
     </li>
     <li>
-        <strong>Planetary Event Responses:</strong> The observed 56 significant
-        responses (19 Bonferroni-corrected) with coherence modulations 0.3–4.0%
-        (median 1.1%, in coherence units) show no correlation with GM/r²
-        gravitational scaling. This absence of classical scaling patterns
-        requires further investigation through raw data analysis and physical
-        modeling.
+        <strong>Planetary event test:</strong> The fixed-centre opposition contrast is consistent with matched dates. The 56 nominal free-centre candidates show no significant GM/r² scaling.
     </li>
 </ol>
 
@@ -3663,8 +3760,8 @@
     </ul>
     <strong>Conclusion:</strong> The absence of simple M/r² or M/r³ scaling
     is consistent with a priori relativistic modelling and datum absorption
-    of network-common clock components. The signal that survives—and
-    which correlates with planetary events—is therefore non-linear
+    of network-common clock components. The macroscopic network covariance that survives—and
+    which couples to Earth's orbital velocity—is therefore non-linear
     or structural (vector/tensor), consistent with the TEP prediction of
     geometric correlation coupling rather than energetic potential coupling.
 </div>
@@ -3769,12 +3866,7 @@
 </p>
 
 <p>
-    The 56 significant planetary event responses show coherence modulations of
-    0.3–4.0% (median 1.1%, measured in coherence units not Δf/f), indicating
-    subtle but repeatable changes in GNSS network correlation structure during
-    planetary alignments. Critically, gravitational scaling analysis reveals no
-    significant correlation between observed amplitudes and GM/r² predictions
-    (see §3.3), distinguishing this phenomenon from conventional tidal effects.
+    The nominal free-centre candidates span 0.3% to 4.0% in coherence units. Matched control dates give comparable fixed-centre opposition contrasts, and the fitted amplitudes show no significant GM/r² scaling (§3.3).
 </p>
 
 <div
@@ -3803,7 +3895,7 @@
             ionospheric seasonal averages drive the signal.
         </li>
         <li>
-            <strong>Phase Discriminant in the Semiannual Channel:</strong> The Russell–McPherron semiannual ionospheric anomaly produces peak disturbance at the Equinoxes (March 20/21 and September 22/23), with minima at the solstices. In contrast, the fitted semiannual coherence sinusoid (R² = 0.904) has a phase offset of φ₀ = −13.6° (relative to 2000-01-01), placing its maxima on January 7 and July 8, within 2–4 days of Earth's orbital apsidal line (perihelion January 3–5 and aphelion July 4–6). At the March equinox (Day 79), the fitted semiannual value is cos(142.1°) = −0.789, placing clock coherence in a deep negative trough (79% of the way to minimum), directly in anti-phase to the equinoctial ionospheric peak. At the September equinox (Day 265), the value is cos = −0.844, similarly deep in the trough. This phase pattern favours an apsidal-locked (orbital/nutational) driver over an equinox-locked one; it does not, by itself, exclude an ionospheric mechanism, since an ionospheric disturbance could equally lower coherence at the equinoxes — the operative discriminant is the local-night persistence bound and the F10.7/Kp null controls (§3.4.1, Paper 1), which limit any ionospheric share of the coherence signal to a small fraction. Furthermore, non-parametric permutation of phase-bin means yields p = 0.00027 across 100,000 iterations (null 99th percentile R² = 0.724), and the daily coherence time series exhibits a lag-1 autocorrelation of −0.058 (white noise), verifying that the detection is not a red-noise artifact.
+            <strong>Period and Phase Discriminants in the Semiannual Channel:</strong> The Russell–McPherron semiannual ionospheric anomaly produces peak disturbance near the equinoxes (March 20/21 and September 22/23), with minima at the solstices. Using exact pair-weighted circular mean bin phases (φ₀ = −26.6° relative to 2000-01-01) on the complete unfiltered 165,189,605-pair record, the fitted 182.625-day semiannual sinusoid (R² = 0.926, F-test p = 8.1×10⁻⁶, 100,000-shuffle bin-mean permutation p = 0.00013) places maxima near January 14 and July 16 and troughs near April 15 and October 15 (remaining negative at the equinoxes: cos = −0.61 on March 20 and −0.67 on September 22). Phase alone therefore cannot exclude an equinoctial ionospheric mechanism; the operative discriminants are instead the same-data period discrimination favouring 182.625 d over the 175.7 d GPS draconitic/2 harmonic (R² = 0.926 vs 0.359; 8.74× daily forced-sinusoid variance ratio; 8.75× weighted Lomb–Scargle power ratio, Step 2.7), persistence across five 5-year eras and outlier/weighting sensitivity controls, and the local-night persistence bound and F10.7/Kp null controls (§3.4.1, Paper 1), which limit any ionospheric share of the coherence signal to a small fraction.
         </li>
         <li>
             <strong>Solar Cycle Stability:</strong> The dataset spans 2.5 solar
@@ -3929,9 +4021,10 @@
         Statistical significance under the free-centre pulse statistic: 56/156 events ≥2σ, 19 survive family-wide
         Bonferroni correction (α = 0.05/156); dependence-aware count: 13/29
         non-overlapping windows significant (null expectation 1.3, binomial
-        p ≈ 10⁻¹⁰). These quantify estimator repeatability; event-locked
-        specificity is observed in the 40-event opposition subset
-        under the ±15-day model-free control (§3.3.1, pre-registered for upcoming oppositions).
+        p ≈ 10⁻¹⁰). These quantify estimator repeatability on the seasonal series;
+        under estimator- and season-matched ±15-day controls on all 47 eligible
+        outer-planet oppositions (§3.3.1), no zero-lag pulse excess is present
+        (p = 0.43 uniform, p = 0.69 twins; matched Gaussian p = 0.41).
     </li>
     <li>
         Detection rates (primary ±120-day window): Mercury 42.5%, Venus 18.8%,
@@ -3988,7 +4081,7 @@
     </li>
     <li>
         <strong>Geophysical Integration:</strong> The strong nutation coupling
-        (R² = 0.904 semiannual, R² = 0.641 for 18.6-year) indicates the timing
+        (R² = 0.926 semiannual at 182.625 d, R² = 0.652 for 18.6-year) indicates the timing
         correlation field is sensitive to Earth's rotational state. This dual
         sensitivity to both external (planetary) and internal (geophysical)
         dynamics requires explanation.
@@ -4031,7 +4124,7 @@
     <br />
     <strong>3. Non-Classical Event Catalogue:</strong><br />
     • Planetary event windows show repeatable coherence modulation without GM/r² scaling<br />
-    • Event-locked specificity is established only for the opposition subset; the catalogue statistic suggests coupling channels beyond classical force<br />
+    • Matched controls provide no evidence for a zero-lag outer-planet opposition pulse; the free-centre catalogue remains descriptive<br />
     • May indicate novel gravitational interaction mechanism<br />
     <br />
     <strong>4. Constraints on Theories:</strong><br />
@@ -4112,14 +4205,27 @@
     (2) <em>Targeted exploratory geophysical tests</em>, including the
     nutation periods; (3) <em>Parameter estimation</em> (grid search for
     reference frame direction—not 65,341 independent hypothesis tests);
-    (4) <em>Planetary-event tests</em> combining the matched-null 40-event
-    opposition validation with family-wide accounting across the 156-event baseline catalogue. The overall family-wise error rate across all analyses is not
+    (4) <em>Planetary-event selectivity controls</em> combining the estimator- and
+    season-matched 47-event outer-planet control suite with GM/r² and GM/r³ scaling
+    nulls across the 156-event baseline catalogue. The overall family-wise error rate across all analyses is not
     straightforward to calculate because different analyses test different
     hypotheses using different methodologies. The primary pre-specified
-    statistical claim is the orbital correlation (p$\lt$ 2×10⁻⁷), supplemented
-    by the matched-null outer-planet opposition validation (5.5× over random dates, p $\lt$ 10⁻¹⁷; 19/156 nominal Bonferroni survivors in the free-centre baseline scan). The nutation results (semiannual R²=0.904,
-    p=2.7×10⁻⁵; 18.6-year R²=0.641, p=0.010) provide targeted geophysical
-    evidence, with the 18.6-year component explicitly preliminary.
+    statistical claim in the temporal domain is the unfiltered 9,218-day
+    semiannual period discrimination (182.625 d R² = 0.926, p = 8.1×10⁻⁶,
+    100,000-shuffle permutation p = 0.00013 vs 175.7 d draconitic/2 R² = 0.359,
+    ΔAIC = −44.1), paired with the spatial anisotropy, kernel-form selection,
+    and perihelion-locked orbital-velocity modulation (GLOBAL r = −0.888;
+    non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ], exact 30d
+    boxcar N<sub>eff</sub> = 11.33 p = 2.00×10⁻⁴ [3.72σ], boxcar MC
+    p<sub>2s</sub> = 1.5×10⁻⁵ [4.33σ], residual N<sub>eff,resid</sub> = 6.79
+    AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ [3.99σ], conditional single-cycle FFT
+    directional p = 0.080 / IAAFT p = 0.051; Southern S / S_Quiet / S_Storm
+    &lt;1° perihelion anti-phase lock p<sub>phase</sub> = 0.0018–0.0047 and exact
+    circular-shift directional p = 0.0294), while the estimator-matched
+    outer-planet control (p = 0.43 uniform, p = 0.69 twins) serves as a clean
+    selectivity null against narrow static-potential impulses. The 18.6-year
+    nutation fit (R² = 0.652 exact-phase, p = 0.0086) provides targeted
+    long-period geophysical evidence and is explicitly preliminary.
     The in-ecliptic directional search (replicated to ~2° in raw RINEX,
     Paper 3) and 8-sector anisotropy profile characterize the geometric
     structure of the annual modulation.
@@ -4141,7 +4247,12 @@
             >Orbital Velocity Correlation - Seasonal Confound
             Discrimination:</strong
         >
-        The orbital correlation (r = -0.888, p $\lt$ 2×10⁻⁷) survives window size
+        The folded orbital correlation (GLOBAL r = −0.888; non-overlapping 30d
+        subsets p = 1.19×10⁻⁵–7.51×10⁻⁴, boxcar N<sub>eff</sub> = 11.33 p =
+        2.00×10⁻⁴, boxcar MC p<sub>2s</sub> = 1.5×10⁻⁵, residual AR(1) MC
+        p<sub>2s</sub> = 6.5×10⁻⁵, conditional FFT directional p = 0.080 / IAAFT
+        p = 0.051; Southern S / S_Quiet / S_Storm &lt;1° anti-phase lock and exact
+        circular-shift directional p = 0.0294) survives window size
         variations, multiple detrending methods, and bootstrap robustness
         checks. However, orbital velocity correlates with many annual phenomena
         (solar distance, ionospheric TEC, network participation). Three
@@ -4162,34 +4273,15 @@
         discriminant.
     </li>
     <li>
-        <strong>Planetary Event Analysis - Physical Predictor Modeling:</strong>
-        The planetary event analysis documents 56 statistically significant
-        event-associated modulations under the free-centre pulse statistic
-        (19 surviving family-wide Bonferroni
-        correction), with detection rates consistent across 25 years. The
-        multi-centre study's permutation testing and this study's matched-null
-        control validate event specificity for the 40-event outer-planet
-        opposition subset; for the full catalogue, free-centre fits and
-        season-destroying nulls bound rather than prove event-locked responses
-        (§3.3).
-        However, modeling against physically grounded predictors (e.g., tidal
-        potential ∝ M/r³, distance-normalized metrics) would enhance
-        interpretation of the observed non-classical scaling behavior (no GM/r²
-        correlation). Testing against null events (asteroid conjunctions, random
-        dates) would further distinguish planetary-specific responses from
-        general temporal structure. While the repeatability and statistical
-        significance are well-established, mechanistic interpretation would
-        benefit from explicit gravitational modeling.
+        <strong>Planetary event analysis:</strong> The free-centre scan yields 56 nominal candidates. The fixed-centre tests on 47 eligible oppositions give p = 0.43 against uniform dates, p = 0.69 against seasonal twins, and p = 0.41 for the matched Gaussian diagnostic. These controls establish the sensitivity of the event test to seasonal and estimator effects.
     </li>
     <li>
         <strong>Unknown Systematics:</strong> Unknown systematic effects cannot
         be definitively ruled out, though any such effect would need to:
         <ul>
             <li>Correlate with Earth's orbital velocity (see §3.2)</li>
-            <li>
-                Respond to planetary alignments with specific timing patterns
-            </li>
-            <li>Couple to Earth's nutation with R² = 0.90</li>
+            <li>Respond to orbital phase with locked in-ecliptic orientation</li>
+            <li>Couple to Earth's semiannual nutation/orbital component with R² = 0.926 (182.625 d; legacy left-edge R² = 0.904)</li>
             <li>Produce coordinated global network responses</li>
             <li>
                 Show no correlation with solar activity, ionospheric conditions,

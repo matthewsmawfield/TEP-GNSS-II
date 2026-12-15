@@ -14,7 +14,7 @@
 </p>
 <p>
     The theoretical basis for this investigation is the Temporal Equivalence
-    Principle (TEP), in which matter and clocks couple universally to the canonical causal metric $\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B(\phi)\bigl(\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi-2(U\cdot\nabla\phi)U_{(\mu}\Pi_{\nu)}{}^\alpha\nabla_\alpha\phi\bigr)$ ($U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$; Paper 0, §2.2, Step 80), predicting that motion through gravitational fields
+    Principle (TEP), in which matter and clocks couple universally to the canonical causal metric $\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2 U_\mu U_\nu\bigr]$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$; Paper 0, §2.2), predicting that motion through gravitational fields
     should induce measurable modulations in the correlation structure of
     distributed timing networks. Unlike classical relativistic effects that
     manifest as clock rate differences, TEP predicts that the
@@ -149,13 +149,13 @@
     </p>
 
     <p>
-        <strong>1. Action and Coupling:</strong> The scalar time field φ is
-        governed by the Einstein-frame action, where the baseline action displays the
+        <em>1. Action and Coupling:</em> The scalar time field φ is
+        governed by the universal chronometric action, where the baseline action displays the
         canonical kinetic form $X - V(\phi)$, the high-gradient unit-term benchmark is
-        $P(X,\phi) = X - V(\phi) + X|X|/\Lambda_X^4$, and the master action selects the
-        zero-free-parameter two-branch kinetic completion
-        $P(X,\phi) = -V(\phi) + \frac{2k}{3\Lambda_X^2}X|X|^{1/2} + \frac{X|X|}{\Lambda_X^4}$
-        ($P_{,X}(\xi) = k\sqrt{\xi} + 2\xi$, $k = 4\sqrt{2}\,g_t/a_0 \simeq 16.03$, Paper 0 §2.2 &amp; §7)
+        $P(X,\phi) = X - V(\phi) + X|X|/\Lambda_T^4$, and the master action selects the
+        zero-free-parameter two-branch chronometric completion
+        $\Lambda_T^4\mathcal{P}(\xi) - V(\phi) = -V(\phi) + \frac{2k}{3\Lambda_T^2}X|X|^{1/2} + \frac{X|X|}{\Lambda_T^4}$
+        ($\mathcal{P}'(\xi) = k\sqrt{\xi} + 2\xi$, $k = 4\sqrt{2}\,g_t/a_0 \simeq 16.03$, derived cosmic-drift scale $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} = 1.91\text{ meV}$, Paper 0 §2.2 &amp; §7)
         providing screening in high-acceleration regimes:
     </p>
     <div
@@ -327,11 +327,10 @@
                     Correlation structure modulates with orbital velocity and ecliptic declination
                 </td>
                 <td style="padding: 8px; border: 1px solid #495773">
-                    r = -0.888 (95% CI: [-0.94, -0.81]); surrogate p $\lt$ 2×10⁻⁷
-                    (0/5M); t-test p ≈ 2.6×10⁻⁴ (N_eff ≈ 11)
+                    r = −0.888 (95% CI (Fisher z): [−0.94, −0.79]; non-overlapping 30d subsets r = −0.930 to −0.857, p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact 30d boxcar N<sub>eff</sub> = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p<sub>2s</sub> = 1.5×10⁻⁵ [4.33σ]; residual N<sub>eff,resid</sub> = 6.79, AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ [3.99σ]; conditional single-cycle phase-only FFT dir. p = 0.080, IAAFT p = 0.051); Southern strata lock within 0.32–0.85° of 180° anti-phase (p<sub>phase</sub> = 0.0018–0.0047) and hit exact 1/34 = 0.0294 circular-shift floor
                 </td>
                 <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Confirmed (p $\lt$ 2×10⁻⁷)</strong>
+                    <strong>Confirmed (3.4–4.4σ window/residual nulls; Southern &lt;1° perihelion lock)</strong>
                 </td>
             </tr>
             <tr style="background-color: rgba(73, 87, 115, 0.03)">
@@ -693,8 +692,7 @@
                     nulls passed<br />Hemisphere &amp; seasonal controls
                 </td>
                 <td>
-                    <strong>Strengthened:</strong> r = −0.888 (surrogate p $\lt$ 2×10⁻⁷,
-                    0/5M; t-test p ≈ 2.6×10⁻⁴)<br />25.3-year baseline<br />Hemisphere
+                    <strong>Extended to 25.3 yr:</strong> GLOBAL r = −0.888 (non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact 30d boxcar N<sub>eff</sub> = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p<sub>2s</sub> = 1.5×10⁻⁵ [4.33σ]; residual N<sub>eff,resid</sub> = 6.79, AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ [3.99σ]; conditional phase-only FFT dir. p = 0.080, IAAFT p = 0.051); Southern S / S_Quiet / S_Storm lock within 0.32–0.85° of perihelion anti-phase and hit exact circular-shift floor p = 1/34 = 0.0294<br />25.3-year folded baseline<br />Hemisphere
                     stratification is the proper discriminant (see §3.2.2;
                     partial correlation is inappropriate for coupled orbital
                     variables)
@@ -708,19 +706,17 @@
                 <td>
                     <strong>Multi-Resolution Verification:</strong> Grid search
                     across 79,330 sky directions (65,341 at 1° resolution; §2.3.5, §3.2.6)<br />
-                    <strong>Best fit:</strong> RA=6°, Dec=+4° (r=0.746;
-                    permutation p $\lt$ 10⁻⁵)<br />
+                    <strong>Best fit (descriptive):</strong> RA=6°, Dec=+4° (scan r=+0.7465;
+                    fixed aphelion-tangent r=+0.7377; full-sky LEE FFT surrogate p=0.88)<br />
                     <strong>Aphelion tangent:</strong> ~6° from best fit — the
                     orbital-phase readout<br />
-                    <strong>CMB Dipole:</strong> RA=168°, Dec=-7° → 162° from
-                    best fit (template anti-correlates, r=−0.55)<br />
-                    <strong>Solar Apex:</strong> RA=272°, Dec=+30° → r=0.006,
+                    <strong>CMB Dipole (369.82 km/s):</strong> RA=168°, Dec=-7° → 162° from
+                    best fit (weak anti-phase, r=−0.257; 20 km/s toy comparator r=−0.546)<br />
+                    <strong>Solar Apex:</strong> RA=272°, Dec=+30° → r=+0.006,
                     p=0.97<br />
-                    <strong>Variance Ratio: ~16,000×</strong> |
-                    <strong>Convergence verified</strong> across 10°, 5°, 2.5°,
-                    1° resolutions<br />
-                    Identifies the heliocentric-orbital phase direction,
-                    excludes both named fixed-frame templates
+                    <strong>Step 2.10 frame check:</strong> GLOBAL-only CMB net-speed ΔAIC=−8.40
+                    fails hemispheric controls (Southern hemisphere favours pure orbital speed by
+                    ΔAIC=+8.25) and direction/speed uniqueness checks; Solar Apex excluded
                 </td>
             </tr>
             <tr>
@@ -730,8 +726,8 @@
                     Carlo permutation validated<br />3–6σ confidence
                 </td>
                 <td>
-                    <strong>Validated opposition subset:</strong> 40-event
-                    outer-planet opposition subset at 5.5× over matched random dates (p $\lt$ 10⁻¹⁷)<br /> Amplitude metrics
+                    <strong>Estimator- &amp; season-matched control:</strong> 47 eligible
+                    outer-planet oppositions show no zero-lag ±15-day pulse excess (1.07× vs random dates, p = 0.43; same-DOY twins p = 0.69)<br /> Amplitude metrics
                     processing-dependent (GM/r² null)<br />156-event free-centre
                     catalogue (56/156 ≥2σ) descriptive (§3.3)
                 </td>
@@ -751,7 +747,7 @@
                 <td><strong>18.6-Year Nutation</strong></td>
                 <td><em>Not testable (baseline $\lt$ 2.5 years)</em></td>
                 <td>
-                    <strong>Preliminary:</strong> R² = 0.641, p = 0.010<br />1.4
+                    <strong>Preliminary:</strong> R² = 0.652 (0.592 pair-weighted), p = 0.0086<br />1.36
                     complete cycles observed<br />Preliminary — requires longer-baseline or red-noise validation
                 </td>
             </tr>
@@ -759,7 +755,7 @@
                 <td><strong>Semiannual Nutation</strong></td>
                 <td><em>Not explicitly tested</em></td>
                 <td>
-                    <strong>New Detection:</strong> R² = 0.904, p = 2.7×10⁻⁵<br />50+
+                    <strong>New Detection:</strong> R² = 0.926 (182.625 d), p = 8.1×10⁻⁶<br />50+
                     complete cycles
                 </td>
             </tr>

@@ -85,66 +85,37 @@ def extract_orbital_anisotropy_data(results):
     
     return df
 
-def generate_monte_carlo_surrogates(df, n_surrogates=5000000):
-    """Generate Monte Carlo surrogates by shuffling EW/NS ratio."""
-    print_status(f"Generating {n_surrogates:,} Monte Carlo surrogates...", "INFO")
-    
-    orbital_speed = df['orbital_speed_kms'].values
-    ew_ns_ratio = df['ew_ns_ratio'].values
-    
-    # Observed correlation
-    r_obs, p_obs = stats.pearsonr(orbital_speed, ew_ns_ratio)
-    print_status(f"  Observed correlation: r = {r_obs:.6f}, p = {p_obs:.2e}", "INFO")
-    
-    # Generate surrogates
-    surrogate_correlations = []
-    
-    # Use batching for memory efficiency
-    batch_size = 100000
-    n_batches = n_surrogates // batch_size
-    remainder = n_surrogates % batch_size
-    
-    for batch in range(n_batches):
-        if batch % 10 == 0:
-            print_status(f"  Processing batch {batch+1}/{n_batches}...", "INFO")
-        
-        batch_surrogates = []
-        for _ in range(batch_size):
-            shuffled_ratio = np.random.permutation(ew_ns_ratio)
-            r_surr, _ = stats.pearsonr(orbital_speed, shuffled_ratio)
-            batch_surrogates.append(r_surr)
-        
-        surrogate_correlations.extend(batch_surrogates)
-    
-    # Process remainder
-    if remainder > 0:
-        for _ in range(remainder):
-            shuffled_ratio = np.random.permutation(ew_ns_ratio)
-            r_surr, _ = stats.pearsonr(orbital_speed, shuffled_ratio)
-            surrogate_correlations.append(r_surr)
-    
-    surrogate_correlations = np.array(surrogate_correlations)
-    
-    # Calculate empirical p-value
-    n_exceeded = np.sum(np.abs(surrogate_correlations) >= np.abs(r_obs))
-    p_empirical = (n_exceeded + 1) / (n_surrogates + 1)  # Add 1 to avoid p=0
-    
-    # Calculate sigma equivalent
-    from scipy.stats import norm
-    sigma_equivalent = norm.ppf(1 - p_empirical/2)
-    
-    print_status(f"  Surrogates exceeding observed: {n_exceeded:,} / {n_surrogates:,}", "INFO")
-    print_status(f"  Empirical p-value: {p_empirical:.2e}", "SUCCESS")
-    print_status(f"  Sigma equivalent: {sigma_equivalent:.2f}σ", "SUCCESS")
-    
+def generate_monte_carlo_surrogates(df, n_surrogates=200000, random_seed=20261209):
+    """Run shared FFT phase-randomized autocorrelation-preserving surrogates (no random permutation)."""
+    from scripts.utils.surrogates import fft_phase_randomized_surrogates
+
+    print_status(f"Running {n_surrogates:,} FFT phase-randomized surrogates via scripts.utils.surrogates...", "INFO")
+    df_sorted = df.sort_values('day_of_year')
+    orbital_speed = df_sorted['orbital_speed_kms'].to_numpy(dtype=float)
+    ew_ns_ratio = df_sorted['ew_ns_ratio'].to_numpy(dtype=float)
+
+    res = fft_phase_randomized_surrogates(
+        orbital_speed, ew_ns_ratio, n_surrogates=n_surrogates, random_seed=random_seed
+    )
+    print_status(
+        f"  Observed r = {res['observed_correlation']:.6f} | "
+        f"FFT two-sided p = {res['p_two_sided_abs']:.4f}, directional p = {res['p_negative_directional']:.4f}",
+        "SUCCESS"
+    )
     return {
-        'r_obs': r_obs,
-        'p_obs': p_obs,
-        'surrogate_correlations': surrogate_correlations,
-        'p_empirical': p_empirical,
-        'sigma_equivalent': sigma_equivalent,
-        'n_exceeded': n_exceeded,
-        'n_surrogates': n_surrogates
+        'method': res['method'],
+        'r_obs': res['observed_correlation'],
+        'p_obs': res['observed_p_value_raw'],
+        'p_empirical': res['p_two_sided_abs'],
+        'p_two_sided_abs': res['p_two_sided_abs'],
+        'p_negative_directional': res['p_negative_directional'],
+        'sigma_equivalent': res['sigma_two_sided'],
+        'sigma_negative_directional': res['sigma_negative_directional'],
+        'n_exceeded': res['n_exceeding_abs'],
+        'n_exceeded_negative': res['n_exceeding_negative'],
+        'n_surrogates': res['n_surrogates'],
+        'compact_histogram_signed': res['compact_histogram_signed'],
+        'preservation_diagnostics': res['preservation_diagnostics'],
     }
 
 def create_orbital_velocity_panel(df, mc_results, results):

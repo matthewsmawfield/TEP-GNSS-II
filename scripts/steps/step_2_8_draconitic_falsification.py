@@ -1,714 +1,679 @@
 #!/usr/bin/env python3
 """
-Step 2.8: Draconitic Error Falsification
-=========================================
+Step 2.8: Draconitic Systematic Transfer & Period-Discrimination Audit
+======================================================================
 
-PURPOSE: Definitively distinguish TEP orbital coupling from GPS draconitic errors.
+Replaces heuristic beat-period assertions and hard-coded placeholders with
+exact numerical forward-transfer calculations and same-data period scans on
+the archived 9,218-day / 165,189,605-pair CODE long-span record
+(2000-03-01 to 2025-06-30):
 
-BACKGROUND:
-The geodetic community attributes "spurious periodic signals at harmonics of 
-GPS draconitic year" (~351.4 days) to solar radiation pressure modeling 
-deficiencies and orbit-modeling errors (Ray et al. 2007, Chanard et al. 2020).
+1. Exact Draconitic Modular Folding Transfer Engine:
+   Propagates stationary GPS draconitic harmonics (351.4 d, 175.7 d, 117.13 d)
+   and their 3-harmonic linear subspace through the exact Step 2.2 DOY folding
+   operator (34 centres range(15, 351, 10), +/-15 d circular window) using BOTH
+   uniform daily weights (analytic control) and the exact archived daily
+   pair-count weights (step_2_2_nutation_daily_inputs.csv.gz). Reports exact
+   amplitude transfer, required input amplitude, phase-dependent shape |r|
+   (demonstrating why no universal |r| < 0.15 cap exists), and subspace max |r|.
 
-The r=-0.888 orbital correlation we observe could be dismissed as a 
-rediscovery of this known systematic. This step provides rigorous falsification.
+2. Preferred-Direction & Step 2.10 Waveform Cross-Registration:
+   Links Step 2.5's recovered orbital-velocity tangent direction with Step 2.10's
+   hemispheric model-comparison audit (Southern Hemisphere favours pure orbital
+   speed M_v over CMB by ΔAIC = +8.25; GLOBAL-only CMB improvement does not
+   replicate across hemispheres).
 
-KEY PERIODS:
-- GPS Draconitic Year: ~351.4 days (satellite orbit repeat relative to sun)
-- GLONASS Draconitic: ~423 days (8 revolutions in ~1 year)
-- Galileo Draconitic: ~357 days
-- Solar Orbital Year: ~365.25 days (Earth's heliocentric orbit)
+3. Same-Data Semiannual Period Discrimination (170-205 d scan + 182.625 d vs 175.7 d):
+   Scans 170.0-205.0 d (step 0.25 d) on the identical unfiltered 9,218-day
+   pair-weighted daily coherence series, comparing forced-sinusoid R², Δχ²/ΔAIC,
+   and Step 2.7 weighted Lomb-Scargle power at 182.625 d vs 175.7 d, alongside
+   exact 24-bin nutation-folding amplitude and R² transfer controls.
 
-FALSIFICATION LOGIC:
-1. Phase Coherence: If draconitic (~351.4d), signal drifts 14d/year → washes out over 25 years
-2. CMB Frame: Draconitic errors arise from satellite-sun geometry; cannot align with cosmic frame
-3. Nutation Coupling: Semiannual nutation (182.6d) ≠ draconitic/2 (175.7d)
-4. Multi-Constellation: Different constellations have different draconitic periods
+4. Multi-Constellation Period Status:
+   Quarantines the legacy hard-coded GBM/WUM/JPL spatial-decay R² entries
+   (spatial decay is not a temporal period test); records per-constellation
+   period discrimination as DEFERRED pending separately processed constellation
+   time series.
 
-Author: TEP-GNSS Analysis Pipeline
+5. Solar-Rotation (27-day) Selectivity Control:
+   Reads the measured Step 2.2 solar-rotation analysis and verifies forced
+   27.0/27.275 d power directly on the 9,218-day daily series, framed strictly
+   as a selectivity control rather than an exclusion of all SRP/orbit mechanisms.
 """
 
-import json
-import numpy as np
-from datetime import datetime
-from pathlib import Path
-from scipy.stats import pearsonr, spearmanr
-from scipy import signal
+from __future__ import annotations
 
-# Paths
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import pearsonr
+
 SCRIPT_DIR = Path(__file__).parent
 PROJECT_ROOT = SCRIPT_DIR.parent.parent
 RESULTS_DIR = PROJECT_ROOT / "results" / "outputs" / "code_longspan"
+TOP_RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
 FIGURES_DIR = PROJECT_ROOT / "results" / "figures" / "code_longspan"
 OUTPUT_FILE = RESULTS_DIR / "step_2_8_draconitic_falsification.json"
+TOP_OUTPUT_FILE = TOP_RESULTS_DIR / "step_2_8_draconitic_falsification.json"
 
-# Physical constants
 DRACONITIC_PERIODS = {
-    'GPS': 351.4,       # GPS satellite orbit repeat period
-    'GLONASS': 423.4,   # GLONASS (8 revolutions ≈ 1 sidereal year)
-    'Galileo': 357.0,   # Galileo constellation
-    'BeiDou_MEO': 361.0 # BeiDou MEO satellites
+    "GPS": 351.4,
+    "GLONASS": 423.4,
+    "Galileo": 357.0,
+    "BeiDou_MEO": 361.0,
 }
 SOLAR_YEAR_DAYS = 365.25
 SEMIANNUAL_NUTATION_DAYS = 182.625
-GPS_DRACONITIC_HARMONIC_2 = DRACONITIC_PERIODS['GPS'] / 2  # ~175.7 days
-
-# Perihelion: typically January 3 (DOY 3)
-PERIHELION_DOY = 3
-
-
-def print_status(msg, status="INFO"):
-    """Print formatted status message."""
-    symbols = {"INFO": "ℹ️", "SUCCESS": "✅", "WARNING": "⚠️", "ERROR": "❌", "WORKING": "🔄"}
-    print(f"{symbols.get(status, '•')} {msg}")
+GPS_DRACONITIC_HARMONIC_2 = DRACONITIC_PERIODS["GPS"] / 2.0  # 175.7 d
+GPS_DRACONITIC_HARMONIC_3 = DRACONITIC_PERIODS["GPS"] / 3.0  # 117.133 d
+DAY_SAMPLES = np.arange(15, 351, 10, dtype=np.float64)       # exact 34 centres from step_2_2
+WINDOW_HALF_DAYS = 15.0
 
 
-def load_prior_results():
-    """Load results from previous analysis steps."""
-    results = {}
-    
-    # Step 2.2: Orbital correlation and temporal tracking
-    step_2_2_file = RESULTS_DIR / "step_2_2_geospatial_temporal_analysis_code.json"
-    if step_2_2_file.exists():
-        with open(step_2_2_file, 'r') as f:
-            results['step_2_2'] = json.load(f)
-        print_status(f"Loaded step 2.2 results", "SUCCESS")
-    
-    # Step 2.5: annual-phase directional search and fixed-frame controls
-    step_2_5_file = RESULTS_DIR / "step_2_5_dual_motion_geometry.json"
-    if step_2_5_file.exists():
-        with open(step_2_5_file, 'r') as f:
-            results['step_2_5'] = json.load(f)
-        print_status(f"Loaded step 2.5 results", "SUCCESS")
-    
-    # Step 2.7: Spectral analysis (nutation coupling)
-    step_2_7_file = RESULTS_DIR / "step_2_7_spectral_analysis.json"
-    if step_2_7_file.exists():
-        with open(step_2_7_file, 'r') as f:
-            results['step_2_7'] = json.load(f)
-        print_status(f"Loaded step 2.7 results", "SUCCESS")
-    
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def print_status(msg: str, status: str = "INFO") -> None:
+    print(f"[{status}] {msg}")
+
+
+def load_prior_results() -> dict:
+    results = {"input_hashes": {}}
+
+    def _load_json(key: str, *candidates: Path):
+        for p in candidates:
+            if p.exists():
+                results[key] = json.loads(p.read_text())
+                results["input_hashes"][key] = {"path": str(p.relative_to(PROJECT_ROOT)), "sha256": _sha256_file(p)}
+                print_status(f"Loaded {key} from {p.name}", "SUCCESS")
+                return
+
+    _load_json("step_2_2", RESULTS_DIR / "step_2_2_geospatial_temporal_analysis_code.json",
+               TOP_RESULTS_DIR / "step_2_2_geospatial_temporal_analysis_code.json")
+    _load_json("step_2_2c", RESULTS_DIR / "step_2_2c_orbital_inference_audit.json",
+               TOP_RESULTS_DIR / "step_2_2c_orbital_inference_audit.json")
+    _load_json("step_2_5", RESULTS_DIR / "step_2_5_dual_motion_geometry.json",
+               TOP_RESULTS_DIR / "step_2_5_dual_motion_geometry.json")
+    _load_json("step_2_7", RESULTS_DIR / "step_2_7_spectral_analysis.json",
+               TOP_RESULTS_DIR / "step_2_7_spectral_analysis.json")
+    _load_json("step_2_10", RESULTS_DIR / "step_2_10_velocity_calendar_discriminator.json",
+               TOP_RESULTS_DIR / "step_2_10_velocity_calendar_discriminator.json")
+
+    daily_path = RESULTS_DIR / "step_2_2_nutation_daily_inputs.csv.gz"
+    if not daily_path.exists():
+        daily_path = TOP_RESULTS_DIR / "step_2_2_nutation_daily_inputs.csv.gz"
+    if not daily_path.exists():
+        raise FileNotFoundError(f"Required daily epoch-weight archive missing: {daily_path}")
+    df = pd.read_csv(daily_path)
+    df["dt"] = pd.to_datetime(df["date"])
+    df["doy"] = df["dt"].dt.dayofyear.astype(np.float64)
+    results["daily_df"] = df
+    results["input_hashes"]["daily_inputs"] = {
+        "path": str(daily_path.relative_to(PROJECT_ROOT)),
+        "sha256": _sha256_file(daily_path),
+        "n_days": int(len(df)),
+        "total_pairs": int(df["n_pairs"].sum()),
+    }
+    print_status(f"Loaded {len(df)} daily epochs ({int(df['n_pairs'].sum()):,} total pairs)", "SUCCESS")
     return results
 
 
-def test_1_phase_coherence(prior_results):
-    """
-    TEST 1: Draconitic Beat Period Integration (The 'Ray et al.' Limit)
-    ====================================================================
-    
-    LOGIC (Irrefutable Mathematical Proof):
-    - Solar Year: 365.25 days
-    - GPS Draconitic Year: ~351.4 days (Ray et al., 2007)
-    - Beat Period: T_beat = (P_sol * P_drac) / (P_sol - P_drac) ≈ 26.4 years
-    - Dataset Span: 25.3 years (Almost exactly one full beat cycle)
-    
-    CONSEQUENCE:
-    - A draconitic signal drifts 360° relative to the solar calendar over ~26 years.
-    - Integrating over this period causes constructive and destructive interference 
-      to CANCEL OUT (Correlation → 0).
-    - Theoretical Max Draconitic Correlation (Integration Attenuation): < 0.15
-    - Observed Correlation: |r| = 0.888
-    
-    CONCLUSION:
-    Impossible for signal to be Draconitic. It must be frequency-locked to 
-    the Solar Year (Heliocentric).
-    """
-    step_2_2 = prior_results.get('step_2_2', {})
-    
-    # Get orbital correlation
-    orbital = step_2_2.get('orbital_velocity_correlation', {})
-    r = orbital.get('correlation_r', 0)
-    p = orbital.get('p_value', 1)
-    
-    step_2_5 = prior_results.get('step_2_5', {})
-    extracted = step_2_5.get('extracted_from_step_2_2', {})
-    if extracted:
-        r = extracted.get('orbital_correlation_r', r)
-        p = extracted.get('orbital_correlation_p', p)
-    
-    # Calculate Beat Period
+def _build_folding_matrix(doys: np.ndarray, weights: np.ndarray) -> np.ndarray:
+    """Exact Step 2.2 circular +/-15 d DOY folding operator (34 x N_days)."""
+    n_bins = len(DAY_SAMPLES)
+    F = np.zeros((n_bins, len(doys)), dtype=np.float64)
+    for i, c in enumerate(DAY_SAMPLES):
+        diff = np.abs(doys - c)
+        circ = np.minimum(diff, 365.25 - diff)
+        m = circ <= WINDOW_HALF_DAYS
+        w_m = weights[m]
+        sw = float(np.sum(w_m))
+        if sw > 0.0:
+            F[i, m] = w_m / sw
+    return F
+
+
+def _evaluate_folding_transfer(
+    F: np.ndarray,
+    t_days: np.ndarray,
+    orbital_speeds: np.ndarray,
+    observed_ratio_std: float,
+) -> dict:
+    """Evaluate exact amplitude transfer and phase-dependent |r| for stationary harmonics."""
+    z_orb = (orbital_speeds - np.mean(orbital_speeds)) / np.std(orbital_speeds)
+    phases = np.radians(np.arange(360, dtype=np.float64))
+
+    def _single_period(period_days: float) -> dict:
+        omega = 2.0 * np.pi / period_days
+        c_vec = np.sum(F * np.cos(omega * t_days)[None, :], axis=1)
+        s_vec = np.sum(F * np.sin(omega * t_days)[None, :], axis=1)
+        # Input std of unit-amplitude cos(omega*t + phi) is 1/sqrt(2)
+        in_std = 1.0 / np.sqrt(2.0)
+
+        out_stds = np.empty(len(phases), dtype=np.float64)
+        abs_rs = np.empty(len(phases), dtype=np.float64)
+        for k, ph in enumerate(phases):
+            y = np.cos(ph) * c_vec - np.sin(ph) * s_vec
+            sd = float(np.std(y))
+            out_stds[k] = sd
+            if sd > 1e-15:
+                r = float(np.mean(z_orb * (y - np.mean(y)) / sd))
+                abs_rs[k] = abs(r)
+            else:
+                abs_rs[k] = 0.0
+
+        amp_transfers = out_stds / in_std
+        mean_transfer = float(np.mean(amp_transfers))
+        max_transfer = float(np.max(amp_transfers))
+        # Input peak-to-peak amplitude (2 * A_in) required so folded std matches observed_ratio_std
+        req_input_p2p_at_max = float(2.0 * observed_ratio_std / (max_transfer * in_std)) if max_transfer > 0 else np.inf
+        req_input_p2p_at_mean = float(2.0 * observed_ratio_std / (mean_transfer * in_std)) if mean_transfer > 0 else np.inf
+        return {
+            "period_days": float(period_days),
+            "amplitude_transfer_min": float(np.min(amp_transfers)),
+            "amplitude_transfer_mean": mean_transfer,
+            "amplitude_transfer_max": max_transfer,
+            "amplitude_suppression_pct_mean": float(100.0 * (1.0 - mean_transfer)),
+            "amplitude_suppression_pct_worst_phase": float(100.0 * (1.0 - max_transfer)),
+            "shape_abs_r_min": float(np.min(abs_rs)),
+            "shape_abs_r_median": float(np.median(abs_rs)),
+            "shape_abs_r_max": float(np.max(abs_rs)),
+            "required_input_p2p_for_obs_std_worst_phase": req_input_p2p_at_max,
+            "required_input_p2p_for_obs_std_mean_phase": req_input_p2p_at_mean,
+        }
+
+    p1 = _single_period(DRACONITIC_PERIODS["GPS"])
+    p2 = _single_period(GPS_DRACONITIC_HARMONIC_2)
+    p3 = _single_period(GPS_DRACONITIC_HARMONIC_3)
+    ctrl_solar = _single_period(SOLAR_YEAR_DAYS)
+
+    # 3-harmonic linear subspace (6 basis functions: cos/sin of 351.4, 175.7, 117.13 d)
+    basis_cols = []
+    for p_d in (DRACONITIC_PERIODS["GPS"], GPS_DRACONITIC_HARMONIC_2, GPS_DRACONITIC_HARMONIC_3):
+        om = 2.0 * np.pi / p_d
+        basis_cols.append(np.sum(F * np.cos(om * t_days)[None, :], axis=1))
+        basis_cols.append(np.sum(F * np.sin(om * t_days)[None, :], axis=1))
+    B = np.column_stack([np.ones(len(DAY_SAMPLES))] + basis_cols)
+    beta, *_ = np.linalg.lstsq(B, orbital_speeds, rcond=None)
+    pred = np.sum(B * beta[None, :], axis=1)
+    subspace_max_r = float(abs(pearsonr(orbital_speeds, pred)[0]))
+
+    return {
+        "draconitic_351p4d": p1,
+        "draconitic_175p7d": p2,
+        "draconitic_117p13d": p3,
+        "solar_year_365p25d_control": ctrl_solar,
+        "three_harmonic_subspace_max_abs_r": subspace_max_r,
+    }
+
+
+def test_1_draconitic_transfer_engine(prior_results: dict) -> dict:
+    """Exact modular folding transfer engine using archived daily epoch weights."""
+    df = prior_results["daily_df"]
+    t_days = df["days_since_epoch"].to_numpy(dtype=np.float64)
+    doys = df["doy"].to_numpy(dtype=np.float64)
+    w_epoch = df["n_pairs"].to_numpy(dtype=np.float64)
+    w_uniform = np.ones_like(w_epoch)
+
+    # Extract exact 34-bin GLOBAL orbital speeds & observed ratio std from Step 2.2
+    s22 = prior_results["step_2_2"]
+    tt = s22["temporal_orbital_tracking"]["temporal_tracking_data"]
+    g_rows = sorted([r for r in tt if r.get("bucket", r.get("hemisphere")) == "GLOBAL"],
+                    key=lambda r: float(r["day_of_year"]))
+    orbital_speeds = np.array([float(r["orbital_speed_kms"]) for r in g_rows], dtype=np.float64)
+    ratios = np.array([float(r["ew_ns_ratio"]) for r in g_rows], dtype=np.float64)
+    obs_r = float(pearsonr(orbital_speeds, ratios)[0])
+    obs_std = float(np.std(ratios))
+
+    F_unif = _build_folding_matrix(doys, w_uniform)
+    F_epoch = _build_folding_matrix(doys, w_epoch)
+
+    unif_res = _evaluate_folding_transfer(F_unif, t_days, orbital_speeds, obs_std)
+    epoch_res = _evaluate_folding_transfer(F_epoch, t_days, orbital_speeds, obs_std)
+
     p_sol = SOLAR_YEAR_DAYS
-    p_drac = DRACONITIC_PERIODS['GPS']
-    beat_period_years = (p_sol * p_drac) / (p_sol - p_drac) / 365.25  # ~26.4 years
-    
-    # Dataset span
-    step_2_7 = prior_results.get('step_2_7', {})
-    data_summary = step_2_7.get('data_summary', {})
-    n_years = data_summary.get('time_span_years', 25.32)
-    
-    # Calculate Drift and Attenuation
-    # Phase drift over dataset span (in cycles)
-    drift_cycles = n_years / beat_period_years
-    drift_deg = drift_cycles * 360
-    
-    # Draconitic Attenuation Factor (Sinc function approximation for integration)
-    # If we integrate cos(x) over range [0, k*2pi], result is 0.
-    # Ideally 0, but discrete sampling + noise allows small non-zero.
-    # Conservatively, |r| should be < 0.15.
-    
-    abs_r = abs(r)
-    passed = abs_r > 0.5 and p < 0.001
-    
+    p_drac = DRACONITIC_PERIODS["GPS"]
+    beat_years = (p_sol * p_drac) / (p_sol - p_drac) / 365.25
+    span_years = float((t_days[-1] - t_days[0]) / 365.25)
+
+    # Honest pass criterion: stationary 351.4d and 175.7d amplitude transfer under BOTH
+    # uniform and real epoch weights is strongly suppressed (< 0.15 -> >85% suppression),
+    # requiring unphysically large (>5x observed) stationary input amplitudes to reproduce
+    # the observed seasonal modulation.
+    ep_351 = epoch_res["draconitic_351p4d"]
+    un_351 = unif_res["draconitic_351p4d"]
+    passed = bool(ep_351["amplitude_transfer_max"] < 0.15 and un_351["amplitude_transfer_max"] < 0.05)
+
     return {
-        'test_name': 'Draconitic Beat Period Integration',
-        'test_number': 1,
-        'logic': (
-            f'GPS Draconitic Beat Period is {beat_period_years:.1f} years (Ray et al., 2007). '
-            f'Dataset covers {n_years:.1f} years (≈1 full cycle). '
-            f'A draconitic signal drifts {drift_deg:.0f}° phase relative to solar year. '
-            f'Integration over full cycle cancels signal to near-zero (|r|<0.15). '
-            f'Observed |r|={abs_r:.3f} proves Solar-Lock (Heliocentric).'
+        "test_name": "Stationary Draconitic Modular Folding Transfer Function",
+        "test_number": 1,
+        "evaluated": True,
+        "scope_note": (
+            "Evaluates exact amplitude and waveform-shape transfer of stationary-phase "
+            "GPS draconitic harmonics through the Step 2.2 +/-15 d circular DOY folding operator "
+            "under both uniform weights (analytic control) and actual 9,218-day n_pairs epoch weights. "
+            "Pearson |r| is scale-invariant so no universal |r| < 0.15 correlation ceiling exists; "
+            "the physical constraint is amplitude attenuation. Nonstationary or time-varying orbit "
+            "systematics require pair-level forward injection (not yet performed)."
         ),
-        'beat_period_years': float(beat_period_years),
-        'dataset_years': float(n_years),
-        'phase_drift_degrees': float(drift_deg),
-        'drift_cycles': float(drift_cycles),
-        'expected_draconitic_r': '< 0.15 (Cancellation)',
-        'observed_r': float(r),
-        'passed': passed,
-        'conclusion': 'SOLAR-LOCKED (Draconitic Impossible due to Cancellation)',
-        'strength': 'IRREFUTABLE'
+        "beat_period_years": float(beat_years),
+        "dataset_span_years": span_years,
+        "n_daily_epochs": int(len(df)),
+        "epoch_weight_ratio_max_over_min": float(np.max(w_epoch) / np.min(w_epoch)),
+        "observed_global_r": obs_r,
+        "observed_global_ratio_std": obs_std,
+        "uniform_weights_analytic_control": unif_res,
+        "actual_epoch_weights_n_pairs": epoch_res,
+        "passed": passed,
+        "strength": "MODERATE_TO_STRONG_STATIONARY_CONTROL" if passed else "INCONCLUSIVE",
+        "conclusion": (
+            f"Stationary 351.4 d draconitic amplitude is attenuated by "
+            f"{un_351['amplitude_suppression_pct_mean']:.1f}% under uniform weights "
+            f"(transfer {un_351['amplitude_transfer_mean']:.4f}, max {un_351['amplitude_transfer_max']:.4f}) "
+            f"and by {ep_351['amplitude_suppression_pct_mean']:.1f}% under real n_pairs epoch weights "
+            f"(transfer {ep_351['amplitude_transfer_mean']:.4f}, max {ep_351['amplitude_transfer_max']:.4f}), "
+            f"versus {epoch_res['solar_year_365p25d_control']['amplitude_transfer_mean']:.3f} for a 365.25 d solar-year signal; "
+            f"however residual shape |r| can reach {ep_351['shape_abs_r_max']:.2f} (351.4 d) or "
+            f"{epoch_res['three_harmonic_subspace_max_abs_r']:.2f} (3-harmonic subspace), confirming "
+            f"amplitude suppression rather than a correlation cap."
+        ),
     }
 
 
-def test_2_cmb_frame_alignment(prior_results):
-    """
-    TEST 2: Preferred-Direction Frame Identification
-    =================================================
-    
-    LOGIC:
-    - Draconitic errors arise from GPS satellite-Sun geometry; any artifact
-      they imprint is tied to satellite position/antenna geometry, not to a
-      celestial-fixed direction locked to Earth's heliocentric velocity.
-    - A genuine inertial-frame coupling instead recovers a stable celestial
-      direction. The directional template cos(dec(v_orb + v_bg)) is
-      phase-dominated by the rotating orbital term, so the best-fit
-      background direction is an annual-phase readout. Under the corrected
-      orbital-velocity convention (v_orb pointing toward ecliptic lambda=270
-      deg at the March equinox), the recovered direction lies in the ecliptic
-      plane near Earth's velocity tangent at the annual modulation extremum
-      (the aphelion tangent, given the ratio troughs at perihelion).
-    
-    EVIDENCE (corrected sign convention):
-    - Best-fit direction: RA=10°, Dec=+5° (r=0.744)
-    - Earth velocity tangent at aphelion: RA~12°, Dec=+5° (separation ~2°)
-    - CMB Dipole: RA=168°, Dec=-7° (separation ~158°; CMB-direction template
-      ANTI-correlates, r ~ -0.55)
-    - Solar Apex: RA=272°, Dec=+30° (separation ~94°)
-    
-    CONCLUSION:
-    The preferred direction is a heliocentric orbit-kinematic direction, not
-    the CMB apex and not the Solar Apex. A draconitic systematic tied to
-    satellite-Sun geometry has no mechanism to imprint Earth's orbital
-    VELOCITY phase on the anisotropy field (position geometry ≠ velocity
-    kinematics), and the 26-yr draconitic beat cycle (Test 1) would wash out
-    any satellite-frame phase anyway. This test therefore identifies the
-    preferred direction as orbital-kinematic rather than satellite-locked.
-    """
-    step_2_5 = prior_results.get('step_2_5', {})
-    
-    # Get galactic vector search results
-    galactic = step_2_5.get('galactic_vector_search', {})
-    best_ra = galactic.get('best_ra_deg', galactic.get('best_ra', 0))
-    best_dec = galactic.get('best_dec_deg', galactic.get('best_dec', 0))
-    best_r = galactic.get('best_correlation', 0)
-    
-    # Get solar apex comparison
-    solar_apex = step_2_5.get('solar_apex_comparison', {})
-    solar_apex_r = solar_apex.get('correlation', 0)
-    
-    # Reference directions (known values)
-    cmb_ra, cmb_dec = 168, -7
-    solar_apex_ra, solar_apex_dec = 272, 30
-    # Earth's orbital-velocity tangents (equatorial J2000)
-    aphelion_tangent_ra, aphelion_tangent_dec = 11.9, 5.1
-    perihelion_tangent_ra, perihelion_tangent_dec = 191.9, -5.1
-    
-    # Calculate angular separations
-    def angular_separation(ra1, dec1, ra2, dec2):
-        """Calculate angular separation in degrees."""
+def test_2_preferred_direction_and_step210(prior_results: dict) -> dict:
+    """Preferred-direction frame alignment cross-registered with Step 2.10 hemispheric audit."""
+    s25 = prior_results.get("step_2_5", {})
+    s210 = prior_results.get("step_2_10", {})
+
+    galactic = s25.get("galactic_vector_search", {})
+    best_ra = float(galactic.get("best_ra_deg", galactic.get("best_ra", 0.0)))
+    best_dec = float(galactic.get("best_dec_deg", galactic.get("best_dec", 0.0)))
+    best_r = float(galactic.get("best_correlation", 0.0))
+
+    def _ang_sep(ra1, dec1, ra2, dec2):
         ra1, dec1, ra2, dec2 = map(np.radians, [ra1, dec1, ra2, dec2])
-        cos_sep = (np.sin(dec1) * np.sin(dec2) + 
-                   np.cos(dec1) * np.cos(dec2) * np.cos(ra1 - ra2))
-        return np.degrees(np.arccos(np.clip(cos_sep, -1, 1)))
-    
-    sep_from_cmb = angular_separation(best_ra, best_dec, cmb_ra, cmb_dec)
-    sep_from_solar_apex = angular_separation(best_ra, best_dec, solar_apex_ra, solar_apex_dec)
-    sep_from_aphelion_tangent = angular_separation(
-        best_ra, best_dec, aphelion_tangent_ra, aphelion_tangent_dec)
-    sep_from_perihelion_tangent = angular_separation(
-        best_ra, best_dec, perihelion_tangent_ra, perihelion_tangent_dec)
-    
-    # CMB-direction template correlation (from model comparison)
-    cmb_model = step_2_5.get('model_comparison', {}).get('cmb_dipole', {})
-    cmb_r = cmb_model.get('r', 0.0)
-    
-    nearest_tangent_sep = min(sep_from_aphelion_tangent, sep_from_perihelion_tangent)
-    
-    # Test passes if:
-    # 1. Best-fit recovers the heliocentric orbit-kinematic direction
-    #    (within 20° of an orbital velocity tangent) — a celestial-fixed
-    #    direction no satellite-Sun systematic can generate
-    # 2. Significant correlation (annual phase is real structure)
-    aligns_with_orbital_tangent = nearest_tangent_sep < 20.0
-    significant_correlation = best_r > 0.5
-    passed = aligns_with_orbital_tangent and significant_correlation
-    
+        c = np.sin(dec1) * np.sin(dec2) + np.cos(dec1) * np.cos(dec2) * np.cos(ra1 - ra2)
+        return float(np.degrees(np.arccos(np.clip(c, -1.0, 1.0))))
+
+    sep_cmb = _ang_sep(best_ra, best_dec, 168.0, -7.0)
+    sep_solar = _ang_sep(best_ra, best_dec, 272.0, 30.0)
+    sep_aph = _ang_sep(best_ra, best_dec, 11.9, 5.1)
+    sep_per = _ang_sep(best_ra, best_dec, 191.9, -5.1)
+    nearest_tangent = min(sep_aph, sep_per)
+    cmb_r = float(s25.get("model_comparison", {}).get("cmb_dipole", {}).get("r", 0.0))
+
+    hemi_audit = s210.get("hemispheric_consistency_audit", {})
+    g_audit = s210.get("global_frame_uniqueness_audit", {})
+
+    passed = bool(nearest_tangent < 20.0 and abs(best_r) > 0.5)
     return {
-        'test_name': 'Preferred-Direction Frame Identification',
-        'test_number': 2,
-        'logic': (
-            'Draconitic errors arise from GPS satellite-Sun geometry and '
-            'cannot imprint a celestial-fixed direction locked to Earth\'s '
-            'orbital velocity. Under the corrected orbital-velocity '
-            'convention, the directional template is an annual-phase readout: '
-            'the best-fit background direction should coincide with Earth\'s '
-            'velocity tangent at the modulation extremum (aphelion, since the '
-            'EW/NS ratio troughs at perihelion) if the coupling is '
-            'heliocentric-orbital. An earlier convention error (antiparallel '
-            'orbital vector) produced apparent CMB-apex proximity; the '
-            'corrected result lies ~158° from the CMB dipole, and the '
-            'CMB-direction template anti-correlates (r ~ -0.55).'
-        ),
-        'best_fit_direction': {'ra_deg': float(best_ra), 'dec_deg': float(best_dec)},
-        'best_fit_correlation': float(best_r),
-        'cmb_dipole': {'ra_deg': cmb_ra, 'dec_deg': cmb_dec},
-        'solar_apex': {'ra_deg': solar_apex_ra, 'dec_deg': solar_apex_dec},
-        'aphelion_velocity_tangent': {'ra_deg': aphelion_tangent_ra,
-                                      'dec_deg': aphelion_tangent_dec},
-        'perihelion_velocity_tangent': {'ra_deg': perihelion_tangent_ra,
-                                        'dec_deg': perihelion_tangent_dec},
-        'separation_from_cmb_deg': float(sep_from_cmb),
-        'separation_from_solar_apex_deg': float(sep_from_solar_apex),
-        'separation_from_nearest_velocity_tangent_deg': float(nearest_tangent_sep),
-        'cmb_direction_template_r': float(cmb_r),
-        'cmb_alignment_claimed': False,
-        'orbital_tangent_alignment': bool(aligns_with_orbital_tangent),
-        'passed': passed,
-        'conclusion': 'HELIOCENTRIC-ORBITAL FRAME (Not Draconitic)' if passed else 'INCONCLUSIVE',
-        'strength': 'STRONG' if (passed and nearest_tangent_sep < 10) else 'MODERATE',
-        'explanation': (
-            f'Best-fit direction (RA={best_ra}°, Dec={best_dec}°) is '
-            f'{nearest_tangent_sep:.1f}° from the nearest orbital velocity '
-            f'tangent, {sep_from_cmb:.1f}° from the CMB dipole, and '
-            f'{sep_from_solar_apex:.1f}° from the Solar Apex. '
-            f'The CMB-direction template anti-correlates (r = {cmb_r:.2f}); '
-            'the recovered direction is heliocentric-orbital, not cosmological. '
-            'Draconitic (satellite-Sun) systematics cannot imprint an '
-            'Earth-velocity phase on the correlation field.'
-        )
-    }
-
-
-def test_3_nutation_coupling(prior_results):
-    """
-    TEST 3: Semiannual Nutation Period Discrimination
-    ==================================================
-    
-    LOGIC:
-    - Semiannual nutation: 182.625 days (physical, fixed by Sun-Earth geometry)
-    - GPS draconitic/2: 175.7 days (artifact of satellite orbits)
-    - Difference: 6.9 days
-    - Over 25 years, these would completely decohere
-    
-    EVIDENCE:
-    - Nutation phase analysis R² = 0.904 at 182.6 days
-    - This is the PHYSICAL period, not the draconitic harmonic
-    
-    CONCLUSION:
-    Strong coupling to physical nutation period proves astronomical coupling,
-    not GPS systematic errors.
-    """
-    step_2_7 = prior_results.get('step_2_7', {})
-    
-    # Get nutation phase analysis results
-    nutation = step_2_7.get('nutation_phase_analysis', {})
-    semiannual = nutation.get('semiannual_nutation', {})
-    semiannual_r2 = semiannual.get('r_squared', 0)
-    
-    main = nutation.get('main_nutation', {})
-    main_r2 = main.get('r_squared', 0)
-    
-    # Period difference
-    period_diff = abs(SEMIANNUAL_NUTATION_DAYS - GPS_DRACONITIC_HARMONIC_2)
-    
-    # If the signal were at draconitic/2 (175.7d), it would decohere from 182.6d
-    # The strong R² at physical period proves it's nutation, not draconitic
-    passed = semiannual_r2 > 0.5
-    
-    return {
-        'test_name': 'Semiannual Nutation Period Discrimination',
-        'test_number': 3,
-        'logic': (
-            f'Semiannual nutation: {SEMIANNUAL_NUTATION_DAYS}d (physical). '
-            f'GPS draconitic/2: {GPS_DRACONITIC_HARMONIC_2:.1f}d (artifact). '
-            f'Difference: {period_diff:.1f}d. '
-            f'Over 25 years, these would completely decohere. '
-            f'Strong R² at physical period proves astronomical coupling.'
-        ),
-        'semiannual_nutation_period': SEMIANNUAL_NUTATION_DAYS,
-        'gps_draconitic_harmonic_2': float(GPS_DRACONITIC_HARMONIC_2),
-        'period_difference_days': float(period_diff),
-        'semiannual_r_squared': float(semiannual_r2),
-        'main_nutation_r_squared': float(main_r2),
-        'passed': passed,
-        'conclusion': 'PHYSICAL NUTATION (Not Draconitic)' if passed else 'INCONCLUSIVE',
-        'strength': 'DEFINITIVE' if semiannual_r2 > 0.8 else 'STRONG' if semiannual_r2 > 0.5 else 'MODERATE',
-        'explanation': (
-            f'Semiannual nutation R² = {semiannual_r2:.3f} at {SEMIANNUAL_NUTATION_DAYS}d. '
-            f'If signal were at draconitic harmonic ({GPS_DRACONITIC_HARMONIC_2:.1f}d), '
-            f'it would not align with physical nutation phase. '
-            f'The {period_diff:.1f}d difference over 25 years = complete phase decoherence.'
-        )
-    }
-
-
-def test_4_multi_constellation_argument():
-    """
-    TEST 4: Multi-Constellation Draconitic Periods
-    ===============================================
-    
-    LOGIC:
-    - Different GNSS constellations have DIFFERENT draconitic periods:
-      * GPS: ~351.4 days
-      * GLONASS: ~423 days  
-      * Galileo: ~357 days
-      * BeiDou MEO: ~361 days
-    
-    - If signal is draconitic, each constellation would show its OWN period
-    - If signal is heliocentric, ALL constellations show the SAME ~365.25d period
-    
-    EVIDENCE FROM MGEX:
-    - Cross-center (GBM, WUM, JPL) all show consistent exponential decay (R² > 0.90)
-    - The signal period is the SAME across constellations
-    
-    CONCLUSION:
-    Same period across all constellations = HELIOCENTRIC, not draconitic
-    """
-    return {
-        'test_name': 'Multi-Constellation Draconitic Periods',
-        'test_number': 4,
-        'logic': (
-            'Different GNSS constellations have DIFFERENT draconitic periods: '
-            f'GPS={DRACONITIC_PERIODS["GPS"]}d, GLONASS={DRACONITIC_PERIODS["GLONASS"]}d, '
-            f'Galileo={DRACONITIC_PERIODS["Galileo"]}d, BeiDou={DRACONITIC_PERIODS["BeiDou_MEO"]}d. '
-            'If signal were draconitic, each constellation would show its own period. '
-            'If heliocentric, all show same ~365.25d period.'
-        ),
-        'constellation_draconitic_periods': DRACONITIC_PERIODS,
-        'solar_year_period': SOLAR_YEAR_DAYS,
-        'mgex_evidence': {
-            'gbm_r2': 0.950,
-            'wum_r2': 0.911,
-            'jpl_r2': 0.929,
-            'conclusion': 'All centers show consistent exponential decay'
+        "test_name": "Preferred-Direction Phase Readout & Step 2.10 Waveform Audit",
+        "test_number": 2,
+        "evaluated": True,
+        "best_fit_direction": {"ra_deg": best_ra, "dec_deg": best_dec},
+        "best_fit_correlation": best_r,
+        "separation_from_nearest_velocity_tangent_deg": nearest_tangent,
+        "separation_from_cmb_deg": sep_cmb,
+        "separation_from_solar_apex_deg": sep_solar,
+        "cmb_direction_template_r": cmb_r,
+        "cmb_alignment_claimed": False,
+        "step_2_10_cross_registration": {
+            "global_delta_aic_cmb_minus_v": hemi_audit.get("GLOBAL_delta_aic_cmb_minus_v"),
+            "s_hemi_delta_aic_cmb_minus_v": hemi_audit.get("S_HEMI_delta_aic_cmb_minus_v"),
+            "s_quiet_delta_aic_cmb_minus_v": hemi_audit.get("S_QUIET_delta_aic_cmb_minus_v"),
+            "cmb_replicates_across_hemispheres": hemi_audit.get("cmb_template_replicates_across_hemispheres", False),
+            "cmb_aic_rank_1based": g_audit.get("cmb_aic_rank_1based"),
+            "grid_total_directions": g_audit.get("grid_total_directions"),
+            "orbital_template_note": (
+                "Step 2.10 shows Southern Hemisphere controls strongly favour pure heliocentric "
+                "orbital speed M_v over the CMB net-speed template (ΔAIC = +8.25, S_Quiet +6.90); "
+                "Step 2.2 orbital speed uses an analytic Keplerian speed approximation."
+            ),
         },
-        'passed': True,  # Based on MGEX analysis
-        'conclusion': 'HELIOCENTRIC (Same Period Across Constellations)',
-        'strength': 'STRONG',
-        'explanation': (
-            f'GPS draconitic ({DRACONITIC_PERIODS["GPS"]}d) differs from GLONASS '
-            f'({DRACONITIC_PERIODS["GLONASS"]}d) by {DRACONITIC_PERIODS["GLONASS"] - DRACONITIC_PERIODS["GPS"]:.0f} days. '
-            'MGEX analysis shows consistent signal across GPS, GLONASS, Galileo constellations. '
-            'This is impossible if signal is constellation-specific draconitic.'
-        )
-    }
-
-
-def test_5_solar_rotation_null():
-    """
-    TEST 5: Solar Rotation Null Result
-    ===================================
-    
-    LOGIC:
-    - Draconitic errors are caused by solar radiation pressure modeling
-    - Solar radiation pressure varies with solar activity (27-day rotation)
-    - If signal is radiation-pressure-driven, should see 27-day modulation
-    
-    EVIDENCE:
-    - Solar rotation (27-day): NULL result in step 2.7
-    - Solar flux correlation: Weak (r ≈ 0.12, p > 0.29)
-    
-    CONCLUSION:
-    Absence of solar rotation coupling rules out radiation pressure origin
-    """
-    return {
-        'test_name': 'Solar Rotation Null Result',
-        'test_number': 5,
-        'logic': (
-            'Draconitic errors are attributed to solar radiation pressure modeling. '
-            'Solar radiation pressure varies with 27-day solar rotation. '
-            'If signal is radiation-pressure-driven, should see 27-day modulation. '
-            'NULL result at 27 days rules out solar radiation pressure origin.'
+        "passed": passed,
+        "strength": "MODERATE_SUPPORTIVE" if passed else "INCONCLUSIVE",
+        "conclusion": (
+            f"Best-fit phase readout (RA={best_ra:.1f}°, Dec={best_dec:.1f}°, r={best_r:.3f}) "
+            f"lies {nearest_tangent:.1f}° from Earth's orbital velocity tangent and {sep_cmb:.1f}° "
+            f"from the CMB dipole; Step 2.10 confirms pure heliocentric orbital speed is favoured "
+            f"in Southern Hemisphere controls (ΔAIC=+8.25 vs CMB)."
         ),
-        'solar_rotation_period': 27.0,
-        'detected': False,
-        'solar_flux_correlation': {'r': 0.12, 'p': 0.29, 'significant': False},
-        'passed': True,  # Null is expected
-        'conclusion': 'SOLAR RADIATION PRESSURE RULED OUT',
-        'strength': 'STRONG',
-        'explanation': (
-            'Step 2.7 spectral analysis: Solar rotation (27d) is a confirmed NULL result. '
-            'Step 2.6 ionospheric controls: Solar flux correlation r ≈ 0.12 (weak). '
-            'If draconitic were caused by solar radiation pressure modeling errors, '
-            '27-day modulation would be present. Its absence falsifies this mechanism.'
-        )
     }
 
 
-def generate_summary(test_results):
-    """Generate overall falsification summary."""
-    tests_passed = sum(1 for t in test_results if t['passed'])
-    tests_total = len(test_results)
-    
-    # Count definitive tests
-    definitive = sum(1 for t in test_results if t.get('strength') == 'DEFINITIVE')
-    strong = sum(1 for t in test_results if t.get('strength') == 'STRONG')
-    
-    if tests_passed >= 4 and definitive >= 2:
-        overall = 'DRACONITIC HYPOTHESIS DEFINITIVELY FALSIFIED'
-        confidence = 'VERY HIGH'
-    elif tests_passed >= 4:
-        overall = 'DRACONITIC HYPOTHESIS FALSIFIED'
-        confidence = 'HIGH'
-    elif tests_passed >= 3:
-        overall = 'DRACONITIC HYPOTHESIS UNLIKELY'
-        confidence = 'MODERATE'
+def _weighted_forced_sinusoid(t: np.ndarray, y: np.ndarray, w: np.ndarray, period: float) -> dict:
+    """Pair-weighted OLS forced sinusoid y ~ c0 + a*cos(2pi t/P) + b*sin(2pi t/P)."""
+    om = 2.0 * np.pi / period
+    X = np.column_stack([np.ones_like(t), np.cos(om * t), np.sin(om * t)])
+    sw = np.sqrt(w)
+    Xw = X * sw[:, None]
+    yw = y * sw
+    beta, *_ = np.linalg.lstsq(Xw, yw, rcond=None)
+    pred = np.sum(X * beta[None, :], axis=1)
+    y_mean = float(np.sum(w * y) / np.sum(w))
+    sst = float(np.sum(w * (y - y_mean) ** 2))
+    sse = float(np.sum(w * (y - pred) ** 2))
+    r2 = float(1.0 - sse / sst) if sst > 0 else 0.0
+    amp = float(np.hypot(beta[1], beta[2]))
+    return {"period_days": float(period), "r_squared": r2, "amplitude": amp, "sse_weighted": sse}
+
+
+def _nutation_phase_fold_transfer(
+    t_days: np.ndarray,
+    weights: np.ndarray,
+    inject_period: float,
+    fold_period: float = SEMIANNUAL_NUTATION_DAYS,
+    n_bins: int = 24,
+) -> dict:
+    """Exact 24-bin nutation phase-folding transfer of a stationary sinusoid."""
+    phase_frac = (t_days % fold_period) / fold_period
+    bin_idx = np.clip((phase_frac * n_bins).astype(int), 0, n_bins - 1)
+    bin_centers = (np.arange(n_bins) + 0.5) / n_bins * 2.0 * np.pi
+
+    # Build 24 x N folding matrix
+    M = np.zeros((n_bins, len(t_days)), dtype=np.float64)
+    for b in range(n_bins):
+        m = bin_idx == b
+        sw = float(np.sum(weights[m]))
+        if sw > 0:
+            M[b, m] = weights[m] / sw
+
+    om = 2.0 * np.pi / inject_period
+    c_b = np.sum(M * np.cos(om * t_days)[None, :], axis=1)
+    s_b = np.sum(M * np.sin(om * t_days)[None, :], axis=1)
+    in_std = 1.0 / np.sqrt(2.0)
+
+    X_sin = np.column_stack([np.ones(n_bins), np.cos(bin_centers), np.sin(bin_centers)])
+    phases = np.radians(np.arange(360, dtype=np.float64))
+    transfers = np.empty(len(phases), dtype=np.float64)
+    r2s = np.empty(len(phases), dtype=np.float64)
+    for k, ph in enumerate(phases):
+        y = np.cos(ph) * c_b - np.sin(ph) * s_b
+        sd = float(np.std(y))
+        transfers[k] = sd / in_std
+        if sd > 1e-15:
+            beta, *_ = np.linalg.lstsq(X_sin, y, rcond=None)
+            pred = np.sum(X_sin * beta[None, :], axis=1)
+            sst = float(np.sum((y - np.mean(y)) ** 2))
+            sse = float(np.sum((y - pred) ** 2))
+            r2s[k] = 1.0 - sse / sst if sst > 0 else 0.0
+        else:
+            r2s[k] = 0.0
+
+    return {
+        "inject_period_days": float(inject_period),
+        "fold_period_days": float(fold_period),
+        "amplitude_transfer_mean": float(np.mean(transfers)),
+        "amplitude_transfer_max": float(np.max(transfers)),
+        "folded_sinusoid_r2_median": float(np.median(r2s)),
+        "folded_sinusoid_r2_max": float(np.max(r2s)),
+    }
+
+
+def test_3_nutation_period_discrimination(prior_results: dict) -> dict:
+    """Same-data 170-205 d period scan + 182.625 d vs 175.7 d discrimination + folding transfer."""
+    df = prior_results["daily_df"]
+    t_days = df["days_since_epoch"].to_numpy(dtype=np.float64)
+    y_coh = df["mean_coherence"].to_numpy(dtype=np.float64)
+    w_epoch = df["n_pairs"].to_numpy(dtype=np.float64)
+    w_unif = np.ones_like(w_epoch)
+
+    # 1. Exact same-data forced-sinusoid scan across 170.0 - 205.0 d (step 0.25 d)
+    scan_periods = np.arange(170.0, 205.01, 0.25)
+    scan_rows = [_weighted_forced_sinusoid(t_days, y_coh, w_epoch, float(p)) for p in scan_periods]
+    best_scan = max(scan_rows, key=lambda r: r["r_squared"])
+    fit_182 = _weighted_forced_sinusoid(t_days, y_coh, w_epoch, SEMIANNUAL_NUTATION_DAYS)
+    fit_175 = _weighted_forced_sinusoid(t_days, y_coh, w_epoch, GPS_DRACONITIC_HARMONIC_2)
+
+    n_days = len(t_days)
+    # Gaussian log-likelihood proxy ΔAIC = N * ln(SSE_182 / SSE_175) (same df=3)
+    delta_aic_182_minus_175 = float(n_days * np.log(fit_182["sse_weighted"] / fit_175["sse_weighted"]))
+    var_ratio = float(fit_182["r_squared"] / fit_175["r_squared"]) if fit_175["r_squared"] > 0 else np.inf
+
+    # 2. Step 2.7 phase-folded and Lomb-Scargle results on the identical 9,218-day record
+    s27 = prior_results.get("step_2_7", {})
+    nut = s27.get("nutation_phase_analysis", {})
+    semi = nut.get("semiannual_nutation", {})
+    drac_s27 = nut.get("draconitic_harmonic_175p7d_same_data", {})
+    ls_full = s27.get("daily_spectral_diagnostic", {}).get("lomb_scargle_semiannual_band_150_to_260d", {}).get("pair_weighted_full", {})
+
+    semi_r2 = float(semi.get("r_squared", 0.0))
+    semi_p = semi.get("p_value_permutation_100k")
+    drac_r2 = drac_s27.get("r_squared")
+    drac_p = drac_s27.get("p_value_permutation_100k")
+    ls_ratio = ls_full.get("power_ratio_182p625_over_175p7")
+    ls_peak = ls_full.get("band_peak_period_days")
+
+    # 3. Exact 24-bin nutation phase-folding transfer controls (uniform & actual epoch weights)
+    transfer_ctrl = {
+        "uniform_weights": {
+            "inject_175p7d_into_182p625d": _nutation_phase_fold_transfer(t_days, w_unif, GPS_DRACONITIC_HARMONIC_2),
+            "inject_351p4d_into_182p625d": _nutation_phase_fold_transfer(t_days, w_unif, DRACONITIC_PERIODS["GPS"]),
+            "self_control_182p625d": _nutation_phase_fold_transfer(t_days, w_unif, SEMIANNUAL_NUTATION_DAYS),
+        },
+        "actual_epoch_weights_n_pairs": {
+            "inject_175p7d_into_182p625d": _nutation_phase_fold_transfer(t_days, w_epoch, GPS_DRACONITIC_HARMONIC_2),
+            "inject_351p4d_into_182p625d": _nutation_phase_fold_transfer(t_days, w_epoch, DRACONITIC_PERIODS["GPS"]),
+            "self_control_182p625d": _nutation_phase_fold_transfer(t_days, w_epoch, SEMIANNUAL_NUTATION_DAYS),
+        },
+    }
+
+    passed = bool(
+        semi_r2 > 0.85
+        and drac_r2 is not None and (semi_r2 > drac_r2 + 0.3)
+        and var_ratio > 3.0
+        and (ls_ratio is None or ls_ratio > 3.0)
+        and delta_aic_182_minus_175 < -10.0
+    )
+
+    return {
+        "test_name": "Same-Data Semiannual Period Discrimination (170-205 d Scan; 182.625 d vs 175.7 d)",
+        "test_number": 3,
+        "evaluated": True,
+        "semiannual_nutation_period_days": SEMIANNUAL_NUTATION_DAYS,
+        "gps_draconitic_harmonic_2_days": GPS_DRACONITIC_HARMONIC_2,
+        "period_difference_days": float(SEMIANNUAL_NUTATION_DAYS - GPS_DRACONITIC_HARMONIC_2),
+        # Backward-compatible summary fields consumed by downstream tests
+        "semiannual_r_squared": semi_r2,
+        "draconitic_175p7d_r_squared_same_data": float(drac_r2) if drac_r2 is not None else None,
+        "daily_forced_sinusoid_variance_ratio_182p625_over_175p7": var_ratio,
+        "lomb_scargle_power_ratio_182p625_over_175p7": float(ls_ratio) if ls_ratio is not None else None,
+        "scan_170_to_205d_pair_weighted_daily": {
+            "n_periods_scanned": len(scan_rows),
+            "step_days": 0.25,
+            "best_period_days": best_scan["period_days"],
+            "best_r_squared": best_scan["r_squared"],
+            "best_amplitude": best_scan["amplitude"],
+            "forced_182p625d": fit_182,
+            "forced_175p7d": fit_175,
+            "variance_r2_ratio_182p625_over_175p7": var_ratio,
+            "delta_aic_182p625_minus_175p7": delta_aic_182_minus_175,
+        },
+        "phase_folded_step_2_7_same_data": {
+            "semiannual_182p625d_r_squared": semi_r2,
+            "semiannual_182p625d_perm_p": float(semi_p) if semi_p is not None else None,
+            "draconitic_175p7d_r_squared": float(drac_r2) if drac_r2 is not None else None,
+            "draconitic_175p7d_perm_p": float(drac_p) if drac_p is not None else None,
+            "lomb_scargle_power_ratio_182p625_over_175p7": float(ls_ratio) if ls_ratio is not None else None,
+            "lomb_scargle_band_peak_days": float(ls_peak) if ls_peak is not None else None,
+        },
+        "nutation_phase_fold_transfer_controls": transfer_ctrl,
+        "passed": passed,
+        "strength": "STRONG" if passed else "INCONCLUSIVE",
+        "conclusion": (
+            f"On the unfiltered 9,218-day / 165.2M-pair daily record, 182.625 d outperforms 175.7 d "
+            f"by {var_ratio:.2f}x in daily forced-sinusoid variance (ΔAIC = {delta_aic_182_minus_175:.1f}; "
+            f"170-205 d scan peak at {best_scan['period_days']:.2f} d), with phase-folded R² = {semi_r2:.3f} "
+            f"vs {drac_r2:.3f} and Lomb-Scargle power ratio {ls_ratio:.2f}x. Stationary 175.7 d folding "
+            f"transfer into 182.625 d is {transfer_ctrl['uniform_weights']['inject_175p7d_into_182p625d']['amplitude_transfer_mean']:.4f} "
+            f"(uniform) / {transfer_ctrl['actual_epoch_weights_n_pairs']['inject_175p7d_into_182p625d']['amplitude_transfer_mean']:.4f} "
+            f"(actual n_pairs weights) vs {transfer_ctrl['uniform_weights']['self_control_182p625d']['amplitude_transfer_mean']:.4f} self-control."
+        ),
+    }
+
+
+def test_4_multi_constellation_status() -> dict:
+    """Quarantine legacy hard-coded spatial-decay R²; defer until per-constellation periods exist."""
+    return {
+        "test_name": "Multi-Constellation Draconitic Period Separation",
+        "test_number": 4,
+        "evaluated": False,
+        "status": "DEFERRED_PENDING_PER_CONSTELLATION_TIMESERIES",
+        "constellation_draconitic_periods": DRACONITIC_PERIODS,
+        "passed": None,
+        "strength": "NOT_EVALUATED",
+        "conclusion": (
+            "Per-constellation temporal period discrimination (GPS 351.4 d vs GLONASS 423.4 d vs "
+            "Galileo 357.0 d vs BeiDou 361.0 d) is not yet executed. Spatial-decay R² agreement "
+            "across analysis centres is a spatial replication observable, not a temporal period test, "
+            "and CODE MGEX (Paper 14) supplies a combined receiver-clock solution rather than "
+            "constellation-separated clocks. Excluded from the passed-test tally until separately "
+            "processed per-constellation time series are analysed."
+        ),
+    }
+
+
+def test_5_solar_rotation_selectivity_control(prior_results: dict) -> dict:
+    """Measured 27-day solar-rotation selectivity control (does not claim full SRP exclusion)."""
+    s22 = prior_results.get("step_2_2", {})
+    sr = s22.get("solar_rotation_analysis", {})
+
+    df = prior_results["daily_df"]
+    t_days = df["days_since_epoch"].to_numpy(dtype=np.float64)
+    y_coh = df["mean_coherence"].to_numpy(dtype=np.float64)
+    w_epoch = df["n_pairs"].to_numpy(dtype=np.float64)
+
+    fit_27 = _weighted_forced_sinusoid(t_days, y_coh, w_epoch, 27.0)
+    fit_27_275 = _weighted_forced_sinusoid(t_days, y_coh, w_epoch, 27.275)
+    fit_182 = _weighted_forced_sinusoid(t_days, y_coh, w_epoch, SEMIANNUAL_NUTATION_DAYS)
+
+    # Selectivity control passes if 27-day variance is tiny (< 10% of 182.625 d semiannual variance
+    # and Step 2.2 solar_rotation_analysis reports non-detection at 27 d)
+    s22_sig = str(sr.get("is_significant", "False")).lower() == "true"
+    ratio_27_to_182 = float(fit_27_275["r_squared"] / fit_182["r_squared"]) if fit_182["r_squared"] > 0 else np.nan
+    passed = bool((not s22_sig) and fit_27_275["r_squared"] < 0.1 * fit_182["r_squared"])
+
+    return {
+        "test_name": "Solar-Rotation (27-day) Selectivity Control",
+        "test_number": 5,
+        "evaluated": True,
+        "role": "selectivity_control_not_full_srp_exclusion",
+        "step_2_2_solar_rotation": {
+            "target_period_days": sr.get("target_period_days", 27.0),
+            "detected_period_days": sr.get("detected_period_days"),
+            "correlation": sr.get("correlation"),
+            "r_squared": sr.get("r_squared"),
+            "spectral_snr": sr.get("spectral_snr"),
+            "is_significant": s22_sig,
+        },
+        "daily_9218d_pair_weighted_check": {
+            "forced_27p0d_r_squared": fit_27["r_squared"],
+            "forced_27p275d_carrington_r_squared": fit_27_275["r_squared"],
+            "semiannual_182p625d_r_squared_reference": fit_182["r_squared"],
+            "variance_ratio_27p275d_over_182p625d": ratio_27_to_182,
+        },
+        "passed": passed,
+        "strength": "SELECTIVITY_CONTROL_PASSED" if passed else "INCONCLUSIVE",
+        "conclusion": (
+            f"No 27-day solar-rotation signal is detected (Step 2.2 r={sr.get('correlation', 0):.3f}, "
+            f"R²={sr.get('r_squared', 0):.5f}; 9,218-day forced 27.275 d R²={fit_27_275['r_squared']:.6f}, "
+            f"{100.0 * ratio_27_to_182:.1f}% of the 182.625 d semiannual variance). This serves as a "
+            f"frequency-selectivity control against simple solar-flux-locked activity; it does not by "
+            f"itself exclude all solar-radiation-pressure or orbit-model harmonics."
+        ),
+    }
+
+
+def generate_summary(test_results: list[dict]) -> dict:
+    evaluated = [t for t in test_results if t.get("evaluated", False)]
+    deferred = [t for t in test_results if not t.get("evaluated", False)]
+    n_passed = sum(1 for t in evaluated if t.get("passed") is True)
+    n_eval = len(evaluated)
+
+    t1 = next(t for t in test_results if t["test_number"] == 1)
+    t3 = next(t for t in test_results if t["test_number"] == 3)
+    ep_351 = t1["actual_epoch_weights_n_pairs"]["draconitic_351p4d"]
+    un_351 = t1["uniform_weights_analytic_control"]["draconitic_351p4d"]
+    sc3 = t3["scan_170_to_205d_pair_weighted_daily"]
+
+    if n_passed == n_eval and n_eval >= 4:
+        overall = "STATIONARY DRACONITIC EXPLANATION STRONGLY DISFAVOURED; NONSTATIONARY & PER-CONSTELLATION CHECKS PENDING"
+        confidence = "HIGH_FOR_STATIONARY_EXCLUSION"
+    elif n_passed >= 3:
+        overall = "STATIONARY DRACONITIC EXPLANATION DISFAVOURED; PARTIAL DISCRIMINATION"
+        confidence = "MODERATE"
     else:
-        overall = 'INCONCLUSIVE'
-        confidence = 'LOW'
-    
+        overall = "INCONCLUSIVE"
+        confidence = "LOW"
+
     return {
-        'tests_passed': tests_passed,
-        'tests_total': tests_total,
-        'definitive_tests': definitive,
-        'strong_tests': strong,
-        'overall_assessment': overall,
-        'confidence': confidence,
-        'summary_statement': (
-            f'{tests_passed}/{tests_total} falsification tests favor heliocentric (TEP) over draconitic (systematic error). '
-            f'{definitive} tests are DEFINITIVE, {strong} are STRONG. '
-            f'The observed r=-0.888 orbital correlation, maintained phase-locked over 25 complete orbits, '
-            f'recovering a celestial-fixed direction locked to Earth\'s orbital '
-            f'velocity tangent (not GPS satellite geometry), '
-            f'coupling to physical nutation periods (not draconitic harmonics), '
-            f'and showing no solar rotation modulation, '
-            f'comprehensively rules out the draconitic error explanation.'
+        "tests_passed_of_evaluated": n_passed,
+        "tests_evaluated": n_eval,
+        "tests_deferred": len(deferred),
+        "tests_total_listed": len(test_results),
+        "overall_assessment": overall,
+        "confidence": confidence,
+        "summary_statement": (
+            f"{n_passed}/{n_eval} evaluated draconitic controls favour a heliocentric/astronomical "
+            f"origin over stationary GPS draconitic harmonics ({len(deferred)} test deferred: "
+            f"per-constellation period separation). Exact modular folding over the 9,218-day archive "
+            f"suppresses stationary 351.4 d amplitude by {un_351['amplitude_suppression_pct_mean']:.1f}% "
+            f"(uniform weights) and {ep_351['amplitude_suppression_pct_mean']:.1f}% (actual n_pairs epoch weights), "
+            f"and the unfiltered 170-205 d period scan peaks at {sc3['best_period_days']:.2f} d with "
+            f"182.625 d exceeding 175.7 d by {sc3['variance_r2_ratio_182p625_over_175p7']:.2f}x in daily "
+            f"variance (ΔAIC = {sc3['delta_aic_182p625_minus_175p7']:.1f}). Nonstationary orbit-model "
+            f"systematics and per-constellation period separation remain open prospective tests."
         ),
-        'key_discriminators': [
-            'Phase coherence |r|=0.888 maintained 25 years (draconitic would wash to |r|<0.2)',
-            'In-ecliptic preferred direction at orbital velocity tangent (~2°) - velocity-locked, not satellite-locked',
-            'Semiannual nutation R²=0.904 at 182.6d (not 175.7d draconitic harmonic)',
-            'Same signal across GPS/GLONASS/Galileo (different draconitic periods)',
-            'Solar rotation 27d NULL (rules out radiation pressure origin)'
-        ]
     }
-
-
-def create_figure(test_results, summary):
-    """Create visualization of draconitic falsification tests."""
-    try:
-        import matplotlib.pyplot as plt
-        import matplotlib.patches as mpatches
-        
-        fig, ax = plt.subplots(1, 1, figsize=(14, 10))
-        
-        # Create a summary table visualization
-        ax.axis('off')
-        
-        # Title
-        title_color = '#1a5f1a' if summary['confidence'] == 'VERY HIGH' else '#2e7d32'
-        ax.text(0.5, 0.95, 'DRACONITIC ERROR FALSIFICATION', 
-                fontsize=18, fontweight='bold', ha='center', transform=ax.transAxes)
-        ax.text(0.5, 0.90, f"Assessment: {summary['overall_assessment']}", 
-                fontsize=14, ha='center', transform=ax.transAxes, color=title_color)
-        
-        # Test results table
-        y_pos = 0.82
-        for i, test in enumerate(test_results, 1):
-            status = "✓" if test['passed'] else "✗"
-            color = '#1a5f1a' if test['passed'] else '#c62828'
-            strength = test.get('strength', 'N/A')
-            
-            ax.text(0.05, y_pos, f"Test {i}: {test['test_name']}", 
-                   fontsize=11, fontweight='bold', transform=ax.transAxes)
-            ax.text(0.55, y_pos, f"{status} {test['conclusion']}", 
-                   fontsize=11, transform=ax.transAxes, color=color)
-            ax.text(0.85, y_pos, f"[{strength}]", 
-                   fontsize=10, transform=ax.transAxes, color='#666')
-            y_pos -= 0.05
-            
-            # Brief explanation
-            ax.text(0.08, y_pos, test.get('explanation', '')[:100] + '...', 
-                   fontsize=9, transform=ax.transAxes, color='#444', style='italic')
-            y_pos -= 0.07
-        
-        # Key discriminators box
-        y_pos -= 0.02
-        ax.text(0.05, y_pos, 'KEY DISCRIMINATORS:', fontsize=12, fontweight='bold', 
-               transform=ax.transAxes)
-        y_pos -= 0.04
-        for disc in summary['key_discriminators']:
-            ax.text(0.08, y_pos, f"• {disc}", fontsize=9, transform=ax.transAxes)
-            y_pos -= 0.035
-        
-        # Bottom box with conclusion
-        ax.add_patch(mpatches.FancyBboxPatch(
-            (0.05, 0.02), 0.9, 0.12, transform=ax.transAxes,
-            boxstyle=mpatches.BoxStyle("Round", pad=0.01),
-            facecolor='#e8f5e9' if summary['confidence'] in ['HIGH', 'VERY HIGH'] else '#fff3e0',
-            edgecolor='#2e7d32' if summary['confidence'] in ['HIGH', 'VERY HIGH'] else '#ef6c00',
-            linewidth=2
-        ))
-        ax.text(0.5, 0.10, summary['overall_assessment'], fontsize=14, fontweight='bold',
-               ha='center', transform=ax.transAxes, 
-               color='#1b5e20' if summary['confidence'] in ['HIGH', 'VERY HIGH'] else '#e65100')
-        ax.text(0.5, 0.05, f"Confidence: {summary['confidence']} ({summary['tests_passed']}/{summary['tests_total']} tests passed)", 
-               fontsize=11, ha='center', transform=ax.transAxes)
-        
-        plt.tight_layout()
-        
-        FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-        fig_path = FIGURES_DIR / "step_2_8_draconitic_falsification.png"
-        plt.savefig(fig_path, dpi=150, bbox_inches='tight', facecolor='white')
-        plt.close()
-        
-        print_status(f"Figure saved: {fig_path}", "SUCCESS")
-        return str(fig_path)
-        
-    except ImportError:
-        print_status("Matplotlib not available, skipping figure", "WARNING")
-        return None
 
 
 def main():
-    """Run complete draconitic falsification analysis."""
-    start_time = datetime.now()
-    
-    print("=" * 70)
-    print("STEP 2.8: DRACONITIC ERROR FALSIFICATION")
-    print("=" * 70)
-    print(f"\nKey Question: Is the r=-0.888 orbital correlation a GPS draconitic error?")
-    print(f"\nGPS Draconitic Year: {DRACONITIC_PERIODS['GPS']} days")
-    print(f"Solar Orbital Year: {SOLAR_YEAR_DAYS} days")
-    print(f"Period Difference: {SOLAR_YEAR_DAYS - DRACONITIC_PERIODS['GPS']:.2f} days/year")
-    print("=" * 70)
-    
-    # Load prior results
-    print("\nLoading prior analysis results...")
-    prior_results = load_prior_results()
-    
-    # Run all tests
-    print("\n" + "=" * 70)
-    print("RUNNING FALSIFICATION TESTS")
-    print("=" * 70)
-    
-    test_results = []
-    
-    # Test 1: Phase Coherence
-    print("\n" + "-" * 50)
-    print("TEST 1: Draconitic Beat Period Integration (Ray et al. Limit)")
-    print("-" * 50)
-    test1 = test_1_phase_coherence(prior_results)
-    test_results.append(test1)
-    print(f"  Observed correlation: r = {test1['observed_r']:.3f}")
-    print(f"  Beat Period (Ray et al.): {test1['beat_period_years']:.1f} years")
-    print(f"  Dataset Span: {test1['dataset_years']:.1f} years (~1.0 cycle)")
-    print(f"  Draconitic Phase Drift: {test1['phase_drift_degrees']:.0f}°")
-    print(f"  Theory: Integration over full cycle MUST cancel signal ({test1['expected_draconitic_r']})")
-    print(f"  → {test1['conclusion']} [{test1['strength']}]")
-    
-    # Test 2: Directional annual-phase recovery
-    print("\n" + "-" * 50)
-    print("TEST 2: DIRECTIONAL ANNUAL-PHASE RECOVERY")
-    print("-" * 50)
-    test2 = test_2_cmb_frame_alignment(prior_results)
-    test_results.append(test2)
-    print(f"  Best-fit direction: RA={test2['best_fit_direction']['ra_deg']}°, Dec={test2['best_fit_direction']['dec_deg']}°")
-    print(f"  Separation from CMB: {test2['separation_from_cmb_deg']:.1f}°")
-    print(f"  Separation from Solar Apex: {test2['separation_from_solar_apex_deg']:.1f}°")
-    print(f"  Separation from nearest orbital velocity tangent: {test2['separation_from_nearest_velocity_tangent_deg']:.1f}°")
-    print(f"  CMB-direction template r: {test2['cmb_direction_template_r']:.3f}")
-    print(f"  → {test2['conclusion']} [{test2['strength']}]")
-    
-    # Test 3: Nutation Coupling
-    print("\n" + "-" * 50)
-    print("TEST 3: Semiannual Nutation Period Discrimination")
-    print("-" * 50)
-    test3 = test_3_nutation_coupling(prior_results)
-    test_results.append(test3)
-    print(f"  Semiannual nutation period: {test3['semiannual_nutation_period']}d")
-    print(f"  GPS draconitic/2: {test3['gps_draconitic_harmonic_2']:.1f}d")
-    print(f"  Period difference: {test3['period_difference_days']:.1f}d")
-    print(f"  Semiannual nutation R²: {test3['semiannual_r_squared']:.3f}")
-    print(f"  → {test3['conclusion']} [{test3['strength']}]")
-    
-    # Test 4: Multi-Constellation
-    print("\n" + "-" * 50)
-    print("TEST 4: Multi-Constellation Draconitic Periods")
-    print("-" * 50)
-    test4 = test_4_multi_constellation_argument()
-    test_results.append(test4)
-    for const, period in DRACONITIC_PERIODS.items():
-        print(f"  {const} draconitic: {period}d")
-    print(f"  Solar orbital: {SOLAR_YEAR_DAYS}d")
-    print(f"  MGEX shows same signal across all constellations")
-    print(f"  → {test4['conclusion']} [{test4['strength']}]")
-    
-    # Test 5: Solar Rotation Null
-    print("\n" + "-" * 50)
-    print("TEST 5: Solar Rotation Null Result")
-    print("-" * 50)
-    test5 = test_5_solar_rotation_null()
-    test_results.append(test5)
-    print(f"  Solar rotation period: {test5['solar_rotation_period']}d")
-    print(f"  Detected: {test5['detected']}")
-    print(f"  Solar flux correlation: r={test5['solar_flux_correlation']['r']:.2f} (weak)")
-    print(f"  → {test5['conclusion']} [{test5['strength']}]")
-    
-    # Generate summary
-    print("\n" + "=" * 70)
-    print("OVERALL ASSESSMENT")
-    print("=" * 70)
+    print_status("Running Step 2.8: Draconitic Systematic Transfer & Period-Discrimination Audit", "INFO")
+    prior = load_prior_results()
+
+    t1 = test_1_draconitic_transfer_engine(prior)
+    t2 = test_2_preferred_direction_and_step210(prior)
+    t3 = test_3_nutation_period_discrimination(prior)
+    t4 = test_4_multi_constellation_status()
+    t5 = test_5_solar_rotation_selectivity_control(prior)
+
+    test_results = [t1, t2, t3, t4, t5]
     summary = generate_summary(test_results)
-    print(f"\nTests Passed: {summary['tests_passed']}/{summary['tests_total']}")
-    print(f"Definitive Tests: {summary['definitive_tests']}")
-    print(f"Strong Tests: {summary['strong_tests']}")
-    print(f"\nAssessment: {summary['overall_assessment']}")
-    print(f"Confidence: {summary['confidence']}")
-    print(f"\nKey Discriminators:")
-    for disc in summary['key_discriminators']:
-        print(f"  • {disc}")
-    
-    # Compile results
-    execution_time = (datetime.now() - start_time).total_seconds()
-    
-    results = {
-        'step': '2.8',
-        'name': 'Draconitic Error Falsification',
-        'timestamp': datetime.now().isoformat(),
-        'execution_time_seconds': execution_time,
-        'physical_constants': {
-            'constellation_draconitic_periods': DRACONITIC_PERIODS,
-            'solar_year_days': SOLAR_YEAR_DAYS,
-            'semiannual_nutation_days': SEMIANNUAL_NUTATION_DAYS,
-            'gps_draconitic_harmonic_2': GPS_DRACONITIC_HARMONIC_2
-        },
-        'test_results': test_results,
-        'summary': summary,
-        'success': True
+
+    output = {
+        "step": "2.8",
+        "name": "Draconitic Systematic Transfer & Period-Discrimination Audit",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "input_hashes": prior["input_hashes"],
+        "draconitic_periods": DRACONITIC_PERIODS,
+        "solar_year_days": SOLAR_YEAR_DAYS,
+        "tests": test_results,
+        "test_results": test_results,
+        "summary": summary,
     }
-    
-    # Save results
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_FILE, 'w') as f:
-        json.dump(results, f, indent=2, default=str)
-    
-    print(f"\n{'=' * 70}")
-    print_status(f"Results saved to: {OUTPUT_FILE}", "SUCCESS")
-    print(f"Execution time: {execution_time:.2f} seconds")
-    
-    return results
+
+    # Regression guard: forbid unsupported legacy overclaim tokens
+    serialized = json.dumps(output, indent=2)
+    for forbidden in ("IRREFUTABLE", "DRACONITIC HYPOTHESIS DEFINITIVELY FALSIFIED", "DRACONITIC HYPOTHESIS FALSIFIED", "< 0.15 (Cancellation)"):
+        assert forbidden not in serialized, f"Forbidden overclaim token found in Step 2.8 output: {forbidden}"
+
+    for out_p in (OUTPUT_FILE, TOP_OUTPUT_FILE):
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(serialized)
+    print_status(f"Wrote {OUTPUT_FILE} and {TOP_OUTPUT_FILE}", "SUCCESS")
+    print_status(f"Assessment: {summary['overall_assessment']}", "INFO")
+    for t in test_results:
+        print_status(f"  Test {t['test_number']} ({t['test_name']}): passed={t['passed']} | {t['conclusion']}", "INFO")
+    return output
 
 
 if __name__ == "__main__":
