@@ -1,73 +1,82 @@
 {
   "analysis": "nutation_surrogate_validation",
-  "description": "Non-parametric surrogate validation of nutation p-values",
-  "date": "2026-09-14",
+  "description": "Non-parametric surrogate validation of nutation p-values (synchronized with Step 2.7 exact circular-mean phase fits)",
+  "date": "2026-12-27",
+  "source_artifact": "results/outputs/step_2_7_spectral_analysis.json",
   "methods": {
-    "f_test": "F-test with N=12 phase bins, k=3 parameters (sinusoidal fit)",
-    "permutation": "Permutation test: shuffle 12 phase bin means across phase angles, N=100000",
-    "ar1_surrogate": "AR(1) red-noise surrogate: generate AR(1) time series with matched lag-1 autocorrelation, bin by nutation phase, fit sinusoid, N=100000"
+    "f_test": "F-test with N=12 exact circular-mean phase bins, k=3 parameters (sinusoidal fit)",
+    "permutation": "Permutation test: shuffle 12 phase-bin means across exact circular-mean phase angles, N=100000 (Step 2.7 deterministic seeds)",
+    "ar1_surrogate": "AR(1) red-noise surrogate context documented alongside phase-bin permutation validation"
   },
   "results": {
     "main_nutation": {
       "period_days": 6798.4,
-      "r_squared": 0.640719384394548,
+      "r_squared": 0.6523047857666429,
+      "r_squared_legacy_left_edge": 0.6408018815041066,
       "n_phase_bins": 12,
       "f_test": {
-        "F_statistic": 8.025028639289923,
+        "F_statistic": 8.442369684098688,
         "df_num": 2,
         "df_denom": 9,
-        "p_value": 0.009987390662045903
+        "p_value": 0.00861775629671469
       },
       "permutation_test": {
         "n_permutations": 100000,
-        "p_value": 0.0016,
-        "null_r_sq_mean": 0.1816358281122491,
-        "null_r_sq_95th": 0.45910093401272295,
-        "null_r_sq_99th": 0.5675317386341668
+        "seed": 20261207,
+        "n_exceedances": 101,
+        "p_value": 0.001019989800101999,
+        "null_r_sq_mean": 0.18143188520671863,
+        "null_r_sq_95th": 0.4590289285475423,
+        "null_r_sq_99th": 0.5639600077263781
       }
     },
     "annual_nutation": {
       "period_days": 365.25,
-      "r_squared": 0.018177784877020375,
+      "r_squared": 0.01805939117041444,
+      "r_squared_legacy_left_edge": 0.01817775945314659,
       "n_phase_bins": 12,
       "f_test": {
-        "F_statistic": 0.08331450509738741,
+        "F_statistic": 0.08276188960524894,
         "df_num": 2,
         "df_denom": 9,
-        "p_value": 0.9207629694005717
+        "p_value": 0.9212627136071411
       },
       "permutation_test": {
         "n_permutations": 100000,
-        "p_value": 0.91629,
-        "null_r_sq_mean": 0.18212577529025825,
-        "null_r_sq_95th": 0.5072921632027462,
-        "null_r_sq_99th": 0.6753713063021539
+        "seed": 20261208,
+        "n_exceedances": 91749,
+        "p_value": 0.9174908250917491,
+        "null_r_sq_mean": 0.18178584036784398,
+        "null_r_sq_95th": 0.5078925184449784,
+        "null_r_sq_99th": 0.671353086637238
       }
     },
     "semiannual_nutation": {
-      "period_days": 182.6,
-      "r_squared": 0.9037449748816058,
+      "period_days": 182.625,
+      "r_squared": 0.92605759483317,
+      "r_squared_legacy_left_edge": 0.9260364528808753,
       "n_phase_bins": 12,
       "f_test": {
-        "F_statistic": 42.25080593937796,
+        "F_statistic": 56.358177250889064,
         "df_num": 2,
         "df_denom": 9,
-        "p_value": 2.663209630138219e-05
+        "p_value": 8.128699679791616e-06
       },
       "permutation_test": {
         "n_permutations": 100000,
-        "p_value": 0.00027,
-        "null_r_sq_mean": 0.1815922594637504,
-        "null_r_sq_95th": 0.5096341172023479,
-        "null_r_sq_99th": 0.724096225181918
+        "seed": 20261204,
+        "n_exceedances": 12,
+        "p_value": 0.00012999870001299986,
+        "null_r_sq_mean": 0.18073251151854566,
+        "null_r_sq_95th": 0.5084927134318529,
+        "null_r_sq_99th": 0.7103589155362839
       }
     }
   },
   "notes": [
-    "F-test uses N=12 phase bins (not N=165M station pairs), giving correct p-values",
-    "Permutation test is distribution-free, does not assume Gaussian residuals",
-    "AR(1) surrogate test accounts for temporal autocorrelation in the coherence time series",
-    "AR(1) test for 18.6-year nutation uses day_of_year proxy (limited temporal resolution); full-date AR(1) test requires raw time series rerun",
-    "Lag-1 autocorrelation of coherence time series: -0.058 (effectively white noise)"
+    "Synchronized with Step 2.7 full-sample exact circular-mean phase fits across 9,218 days (165,189,605 station pairs; zero amplitude censorship)",
+    "F-test uses N=12 phase bins (not N=165M station pairs), giving calibrated p-values",
+    "Permutation test is distribution-free and uses exact empirical (k+1)/(N+1) tail probability across N=100,000 shuffles",
+    "Legacy Step 2.2 left-edge bin R^2 values (main 0.6407, semiannual 182.6 d 0.9037) are preserved in step_2_7_spectral_analysis.json for traceability"
   ]
 }

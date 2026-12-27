@@ -1,787 +1,788 @@
 <h2>1. Introduction</h2>
 <h3>1.1 Background and Motivation</h3>
 <p>
-    The Global Navigation Satellite System (GNSS) represents one of humanity's
-    most precise timing networks, with atomic clocks maintaining synchronization
-    at nanosecond levels across thousands of kilometres (Hofmann-Wellenhof et
-    al., 2008; Teunissen &amp; Montenbruck, 2017). While designed for positioning
-    and navigation, this infrastructure inadvertently provides an unprecedented
-    natural laboratory for testing fundamental physics at planetary scales. The
-    continuous operation of hundreds of ground-based receivers, each equipped
-    with high-stability oscillators phase-locked to satellite atomic clocks
-    (Senior &amp; Ray, 2008), creates a global mesh of timing correlations that may
-    be sensitive to subtle relativistic effects (Ashby, 2003).
+ The Global Navigation Satellite System (GNSS) represents one of humanity's
+ most precise timing networks, with atomic clocks maintaining synchronization
+ at nanosecond levels across thousands of kilometres (Hofmann-Wellenhof et
+ al., 2008; Teunissen &amp; Montenbruck, 2017). While designed for positioning
+ and navigation, this infrastructure inadvertently provides an unprecedented
+ natural laboratory for testing fundamental physics at planetary scales. The
+ continuous operation of hundreds of ground-based receivers, each equipped
+ with high-stability oscillators phase-locked to satellite atomic clocks
+ (Senior &amp; Ray, 2008), creates a global mesh of timing correlations that may
+ be sensitive to subtle relativistic effects (Ashby, 2003).
 </p>
 <p>
-    The theoretical basis for this investigation is the Temporal Equivalence
-    Principle (TEP), in which matter and clocks couple universally to the canonical causal metric $\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2 U_\mu U_\nu\bigr]$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$; Paper 0, §2.2), predicting that motion through gravitational fields
-    should induce measurable modulations in the correlation structure of
-    distributed timing networks. Unlike classical relativistic effects that
-    manifest as clock rate differences, TEP predicts that the
-    <em>correlation</em> between clocks—their tendency to maintain phase
-    coherence—should vary with the local gravitational environment and the
-    system's velocity through that environment.
+ The theoretical basis for this investigation is the Temporal Equivalence
+ Principle (TEP), in which matter and clocks couple universally to the canonical causal metric $\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2 U_\mu U_\nu\bigr]$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$; Paper 0, §2.2), predicting that motion through gravitational fields
+ should induce measurable modulations in the correlation structure of
+ distributed timing networks. Unlike classical relativistic effects that
+ manifest as clock rate differences, TEP predicts that the
+ <em>correlation</em> between clocks—their tendency to maintain phase
+ coherence—should vary with the local gravitational environment and the
+ system's velocity through that environment.
 </p>
 
 <p>
-    Critically, this work proposes that standard GNSS processing algorithms, designed to
-    remove energetic (common-mode) errors via datum constraints, inadvertently
-    preserve the subtle, geometry-dependent (differential) correlations that are
-    the focus of this work. This transforms the use of processed data from a
-    limitation into a mechanistic filter: the absence of classical gravitational
-    scaling (GM/r²) is not a failure of detection, but an expected consequence
-    under the datum-projection transfer hypothesis, while the geometric signatures (anisotropy,
-    alignment) are transmitted.
+ Critically, this work proposes that standard GNSS processing algorithms, designed to
+ remove energetic (common-mode) errors via datum constraints, inadvertently
+ preserve the subtle, geometry-dependent (differential) correlations that are
+ the focus of this work. This transforms the use of processed data from a
+ limitation into a mechanistic filter: the absence of classical gravitational
+ scaling (GM/r²) is not a failure of detection, but an expected consequence
+ under the datum-projection transfer hypothesis, while the geometric signatures (anisotropy,
+ alignment) are transmitted.
 </p>
 
 <div
-    style="
-        background-color: rgba(73, 87, 115, 0.05);
-        border: 1px solid #495773;
-        padding: 15px;
-        margin: 20px 0;
-        border-radius: 4px;
-    "
+ style="
+ background-color: rgba(73, 87, 115, 0.05);
+ border: 1px solid #495773;
+ padding: 15px;
+ margin: 20px 0;
+ border-radius: 4px;
+ "
 >
-    <h4 style="margin-top: 0; color: #220126">
-        Methodological Note: Definition of "Coherence"
-    </h4>
-    <p style="margin-bottom: 0">
-        Throughout this paper, "coherence" refers to phase synchronization
-        between timing residuals at different GNSS stations, quantified via
-        magnitude-weighted cross-power spectral density in the 10-500 μHz band
-        (periods of 33 minutes to 28 hours). High coherence indicates stations'
-        clocks vary together in phase; low coherence indicates independent
-        variation. Unlike absolute frequency differences (Δf/f), coherence
-        measures geometric relationships in the correlation structure, which
-        GNSS processing preserves even while filtering amplitude effects. This
-        distinction is critical: processed clock products remove network-wide
-        frequency offsets (where classical gravitational effects manifest) but
-        preserve the differential phase-coherence structure that TEP predicts
-        should couple to velocity and gravitational configurations.
-    </p>
+ <h4 style="margin-top: 0; color: #220126">
+ Methodological Note: Definition of "Coherence"
+ </h4>
+ <p style="margin-bottom: 0">
+ Throughout this paper, "coherence" refers to phase synchronization
+ between timing residuals at different GNSS stations, quantified via
+ magnitude-weighted cross-power spectral density in the 10-500 μHz band
+ (periods of 33 minutes to 28 hours). High coherence indicates stations'
+ clocks vary together in phase; low coherence indicates independent
+ variation. Unlike absolute frequency differences (Δf/f), coherence
+ measures geometric relationships in the correlation structure, which
+ GNSS processing preserves even while filtering amplitude effects. This
+ distinction is critical: processed clock products remove network-wide
+ frequency offsets (where classical gravitational effects manifest) but
+ preserve the differential phase-coherence structure that TEP predicts
+ should couple to velocity and gravitational configurations.
+ </p>
 </div>
 
 <h3>1.2 Theoretical Context and Interpretive Framework</h3>
 <p>
-    <em>TEP in one line:</em> The Temporal Equivalence Principle (TEP) treats
-    proper time as a dynamical field: instead of a fixed background parameter,
-    time behaves like a scalar field woven through spacetime, whose local
-    configuration and gradients govern clock rates, temporal correlations and
-    global light-time relations, while the locally measured speed of light
-    remains invariant.
+ <em>TEP in one line:</em> The Temporal Equivalence Principle (TEP) treats
+ proper time as a dynamical field: instead of a fixed background parameter,
+ time behaves like a scalar field woven through spacetime, whose local
+ configuration and gradients govern clock rates, temporal correlations and
+ global light-time relations, while the locally measured speed of light
+ remains invariant.
 </p>
 <p>
-    This investigation is grounded in empirical phenomenology: it
-    systematically documents patterns in GNSS timing correlations over
-    multi-decade timescales and interprets them through established
-    theoretical frameworks. TEP provides one such framework for interpreting
-    velocity-dependent and gravitational coupling effects in distributed timing
-    networks.
+ This investigation is grounded in empirical phenomenology: it
+ systematically documents patterns in GNSS timing correlations over
+ multi-decade timescales and interprets them through established
+ theoretical frameworks. TEP provides one such framework for interpreting
+ velocity-dependent and gravitational coupling effects in distributed timing
+ networks.
 </p>
 <p>
-    In TEP, time is modeled as a dynamical field—a kind of "temporal fabric"
-    permeating spacetime. Clocks do not simply read out a passive parameter;
-    they interact with this fabric. Variations in the temporal field, and in the
-    system's motion through it, offer a potential explanation for the
-    correlation structure modulations documented empirically in this work.
+ In TEP, time is modeled as a dynamical field—a kind of "temporal fabric"
+ permeating spacetime. Clocks do not simply read out a passive parameter;
+ they interact with this fabric. Variations in the temporal field, and in the
+ system's motion through it, offer a potential explanation for the
+ correlation structure modulations documented empirically in this work.
 </p>
 <p>
-    Formally, the temporal field is covariant and introduces no fundamental
-    preferred frame; a non-zero environmental or cosmological field
-    configuration may nevertheless define an observational covariance direction.
+ Formally, the temporal field is covariant and introduces no fundamental
+ preferred frame; a non-zero environmental or cosmological field
+ configuration may nevertheless define an observational covariance direction.
 </p>
 <p>
-    The Temporal Equivalence Principle extends Einstein's equivalence principle
-    to temporal dynamics. Key predictions—velocity-dependent anisotropy and
-    event responses—provide testable signatures that are investigated empirically.
-    The framework proposes that:
+ The Temporal Equivalence Principle extends Einstein's equivalence principle
+ to temporal dynamics. Key predictions—velocity-dependent anisotropy and
+ event responses—provide testable signatures that are investigated empirically.
+ The framework proposes that:
 </p>
 <ol>
-    <li>
-        <strong>Velocity-Dependent Coupling:</strong> The correlation decay
-        length between synchronized clocks should depend on their collective
-        velocity relative to the relevant cosmological/background covariance frame
-    </li>
-    <li>
-        <strong>Gravitational Modulation:</strong> Changes in the local
-        gravitational field configuration should modulate the phase coherence of
-        timing networks
-    </li>
-    <li>
-        <strong>Geometric Anisotropy:</strong> The correlation structure should
-        exhibit directional dependence aligned with the system's motion through
-        spacetime
-    </li>
+ <li>
+ <strong>Velocity-Dependent Coupling:</strong> The correlation decay
+ length between synchronized clocks should depend on their collective
+ velocity relative to the relevant cosmological/background covariance frame
+ </li>
+ <li>
+ <strong>Gravitational Modulation:</strong> Changes in the local
+ gravitational field configuration should modulate the phase coherence of
+ timing networks
+ </li>
+ <li>
+ <strong>Geometric Anisotropy:</strong> The correlation structure should
+ exhibit directional dependence aligned with the system's motion through
+ spacetime
+ </li>
 </ol>
 <p>
-    These predictions are quantitatively distinct from conventional general
-    relativistic effects:
+ These predictions are quantitatively distinct from conventional general
+ relativistic effects:
 </p>
 <ul>
-    <li>
-        Classical GR predicts clock <em>rate</em> differences proportional to
-        gravitational potential (Δf/f ~ GM/rc²)
-    </li>
-    <li>
-        TEP predicts correlation <em>structure</em> modulation: a
-        conformal-sector covariance with characteristic decay length λ<sub>T</sub>,
-        whose velocity/orientation dependence is a channel response whose
-        microscopic transfer law is not yet closed (§1.2)
-    </li>
+ <li>
+ Classical GR predicts clock <em>rate</em> differences proportional to
+ gravitational potential (Δf/f ~ GM/rc²)
+ </li>
+ <li>
+ TEP predicts correlation <em>structure</em> modulation: a
+ conformal-sector covariance with characteristic decay length λ<sub>T</sub>,
+ whose velocity/orientation dependence is a channel response whose
+ microscopic transfer law is not yet closed (§1.2)
+ </li>
 </ul>
 
 <div
-    style="
-        background-color: rgba(73, 87, 115, 0.05);
-        border: 1px solid #495773;
-        padding: 15px;
-        margin: 20px 0;
-        border-radius: 4px;
-    "
+ style="
+ background-color: rgba(73, 87, 115, 0.05);
+ border: 1px solid #495773;
+ padding: 15px;
+ margin: 20px 0;
+ border-radius: 4px;
+ "
 >
-    <h4 style="margin-top: 0; color: #220126">
-        TEP Formalism and Quantitative Predictions
-    </h4>
-    <p>
-        To move beyond qualitative description, the theory is defined by the
-        following explicit field equations:
-    </p>
+ <h4 style="margin-top: 0; color: #220126">
+ TEP Formalism and Quantitative Predictions
+ </h4>
+ <p>
+ To move beyond qualitative description, the theory is defined by the
+ following explicit field equations:
+ </p>
 
-    <p>
-        <em>1. Action and Coupling:</em> The scalar time field φ is
-        governed by the universal chronometric action, where the baseline action displays the
-        canonical kinetic form $X - V(\phi)$, the high-gradient unit-term benchmark is
-        $P(X,\phi) = X - V(\phi) + X|X|/\Lambda_T^4$, and the master action selects the
-        zero-free-parameter two-branch chronometric completion
-        $\Lambda_T^4\mathcal{P}(\xi) - V(\phi) = -V(\phi) + \frac{2k}{3\Lambda_T^2}X|X|^{1/2} + \frac{X|X|}{\Lambda_T^4}$
-        ($\mathcal{P}'(\xi) = k\sqrt{\xi} + 2\xi$, $k = 4\sqrt{2}\,g_t/a_0 \simeq 16.03$, derived cosmic-drift scale $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} = 1.91\text{ meV}$, Paper 0 §2.2 &amp; §7)
-        providing screening in high-acceleration regimes:
-    </p>
-    <div
-        style="
-            text-align: center;
-            margin: 10px 0;
-            font-family: &quot;Times New Roman&quot;, serif;
-            font-style: italic;
-        "
-    >
-        S = ∫ d⁴x √−g [ (M<sub>Pl</sub>²/2)R − ½K(φ)(∂φ)² − V(φ) ] +
-        S<sub>m</sub>[ψ, ğ<sub>μν</sub>]
-    </div>
-    <p>
-        where matter couples to the disformal metric
-        <em
-            >ğ<sub>μν</sub> = A²(φ)g<sub>μν</sub> +
-            B(φ)∇<sub>μ</sub>φ∇<sub>ν</sub>φ</em
-        >, with universal conformal factor <em>A(φ) = exp(β<sub>A</sub>φ/M<sub>Pl</sub>)</em>.
-    </p>
+ <p>
+ <em>1. Action and Coupling:</em> The scalar time field φ is
+ governed by the universal chronometric action, where the baseline action displays the
+ canonical kinetic form $X - V(\phi)$, the high-gradient unit-term benchmark is
+ $P(X,\phi) = X - V(\phi) + X|X|/\Lambda_T^4$, and the master action selects the
+ zero-free-parameter two-branch chronometric completion
+ $\Lambda_T^4\mathcal{P}(\xi) - V(\phi) = -V(\phi) + \frac{2k}{3\Lambda_T^2}X|X|^{1/2} + \frac{X|X|}{\Lambda_T^4}$
+ ($\mathcal{P}'(\xi) = k\sqrt{\xi} + 2\xi$, $k = 4\sqrt{2}\,g_t/a_0 \simeq 16.03$, derived cosmic-drift scale $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} = 1.91\text{ meV}$, Paper 0 §2.2 &amp; §7)
+ providing screening in high-acceleration regimes:
+ </p>
+ <div
+ style="
+ text-align: center;
+ margin: 10px 0;
+ font-family: &quot;Times New Roman&quot;, serif;
+ font-style: italic;
+ "
+ >
+ S = ∫ d⁴x √−g [ (M<sub>Pl</sub>²/2)R − ½K(φ)(∂φ)² − V(φ) ] +
+ S<sub>m</sub>[ψ, ğ<sub>μν</sub>]
+ </div>
+ <p>
+ where matter couples to the disformal metric
+ <em
+ >ğ<sub>μν</sub> = A²(φ)g<sub>μν</sub> +
+ B(φ)∇<sub>μ</sub>φ∇<sub>ν</sub>φ</em
+ >, with universal conformal factor <em>A(φ) = exp(β<sub>A</sub>φ/M<sub>Pl</sub>)</em>.
+ </p>
 
-    <p>
-        <strong>2. Field Equation:</strong> Variation of the action with respect to φ yields a sourced scalar equation. Schematically, the scalar equation contains conformal trace sourcing together with disformal derivative sourcing:
-    </p>
-    <div
-        style="
-            text-align: center;
-            margin: 10px 0;
-            font-family: &quot;Times New Roman&quot;, serif;
-            font-style: italic;
-        "
-    >
-        K(φ)□φ + ½K<sub>,φ</sub>(∂φ)² − V<sub>,φ</sub> = −𝒬
-    </div>
-    <p>
-        where the source <em>𝒬 = AA<sub>,φ</sub> g<sub>μν</sub> 𝒯<sup>μν</sup> + ½ B<sub>,φ</sub> 𝒯<sup>μν</sup> ∇<sub>μ</sub>φ ∇<sub>ν</sub>φ − ∇<sub>μ</sub>(B 𝒯<sup>μν</sup> ∇<sub>ν</sub>φ)</em> displays the leading conformal–disformal matter coupling explicitly, with <em>𝒯<sup>μν</sup></em> the matter-frame stress-energy and the effective scalar coupling <em>α(φ) ≡ d ln A/dφ = β<sub>A</sub>/M<sub>Pl</sub></em>. In the conformal limit <em>B → 0</em> the source reduces to the trace coupling <em>α(φ)T</em>; the full disformal source is derived in the foundational paper (Smawfield, 2025).
-    </p>
+ <p>
+ <strong>2. Field Equation:</strong> Variation of the action with respect to φ yields a sourced scalar equation. Schematically, the scalar equation contains conformal trace sourcing together with disformal derivative sourcing:
+ </p>
+ <div
+ style="
+ text-align: center;
+ margin: 10px 0;
+ font-family: &quot;Times New Roman&quot;, serif;
+ font-style: italic;
+ "
+ >
+ K(φ)□φ + ½K<sub>,φ</sub>(∂φ)² − V<sub>,φ</sub> = −𝒬
+ </div>
+ <p>
+ where the source <em>𝒬 = AA<sub>,φ</sub> g<sub>μν</sub> 𝒯<sup>μν</sup> + ½ B<sub>,φ</sub> 𝒯<sup>μν</sup> ∇<sub>μ</sub>φ ∇<sub>ν</sub>φ − ∇<sub>μ</sub>(B 𝒯<sup>μν</sup> ∇<sub>ν</sub>φ)</em> displays the leading conformal–disformal matter coupling explicitly, with <em>𝒯<sup>μν</sup></em> the matter-frame stress-energy and the effective scalar coupling <em>α(φ) ≡ d ln A/dφ = β<sub>A</sub>/M<sub>Pl</sub></em>. In the conformal limit <em>B → 0</em> the source reduces to the trace coupling <em>α(φ)T</em>; the full disformal source is derived in the foundational paper (Smawfield, 2025).
+ </p>
 
-    <p>
-        <strong>3. Conformal-Dominant Covariance Channel:</strong> In TEP, GNSS clocks
-        read the value of the temporal field $\ln A$ at each station, and the measured
-        covariance $C_A(r) = \langle \delta \ln A(x) \delta \ln A(x') \rangle$ describes how that
-        value varies between stations; the screening that keeps local trajectories GR-like
-        acts on the field's effect on matter (the source-charge projection $\mathcal{S}_\Sigma\nabla\ln A$),
-        not on clock rates (Paper 0 §7). The
-        disformal function B(φ) governs cone tilts, one-way non-reciprocity, and
-        closed-loop synchronization holonomy; it is <em>not</em> the sector
-        tested by open-path GNSS covariance, and is reserved for dedicated
-        closed-loop / one-way asymmetry experiments (Paper 8).
-    </p>
-    <p>
-        The measured two-point timing covariance is represented
-        phenomenologically as
-    </p>
-    <div
-        style="
-            text-align: center;
-            margin: 10px 0;
-            font-family: &quot;Times New Roman&quot;, serif;
-            font-style: italic;
-        "
-    >
-        C(r) = C₀ exp( -r / λ<sub>T</sub> ) + C<sub>∞</sub>,
-    </div>
-    <p>
-        with spatial decay length λ<sub>T</sub> (the Temporal Topology
-        covariance scale) and asymptotic floor C<sub>∞</sub>. The observed
-        velocity/orientation dependence of the correlation structure (the
-        ≈19% annual modulation of the EW/NS ratio, §3.2) is treated as a
-        channel response function of the conformal clock-sector covariance projected through the
-        GNSS processing transfer function. Its microscopic transfer law—mapping
-        the solved clock covariance $C_A(\mathbf{r}, t)$ to the measured anisotropy ratio (2.16) and
-        orbital-correlation magnitude (r = −0.888)—is <em>not yet closed</em>.
-        The observed 19% modulation is a network-level covariance-shape
-        observable and cannot presently be compared directly with a microscopic
-        conformal amplitude. The transfer law mapping $C_A(\mathbf{r}, t)$
-        to the measured anisotropy remains to be derived (§4.3.1.1, §5).
-    </p>
+ <p>
+ <strong>3. Conformal-Dominant Covariance Channel:</strong> In TEP, GNSS clocks
+ read the value of the temporal field $\ln A$ at each station, and the measured
+ covariance $C_A(r) = \langle \delta \ln A(x) \delta \ln A(x') \rangle$ describes how that
+ value varies between stations; the screening that keeps local trajectories GR-like
+ acts on the field's effect on matter (the source-charge projection $\mathcal{S}_\Sigma\nabla\ln A$),
+ not on clock rates (Paper 0 §7). The
+ disformal function B(φ) governs cone tilts, one-way non-reciprocity, and
+ closed-loop synchronization holonomy; it is <em>not</em> the sector
+ tested by open-path GNSS covariance, and is reserved for dedicated
+ closed-loop / one-way asymmetry experiments (Paper 8).
+ </p>
+ <p>
+ The measured two-point timing covariance is represented
+ phenomenologically as
+ </p>
+ <div
+ style="
+ text-align: center;
+ margin: 10px 0;
+ font-family: &quot;Times New Roman&quot;, serif;
+ font-style: italic;
+ "
+ >
+ C(r) = C₀ exp(-r / λ<sub>T</sub> ) + C<sub>∞</sub>,
+ </div>
+ <p>
+ with spatial decay length λ<sub>T</sub> (the Temporal Topology
+ covariance scale) and asymptotic floor C<sub>∞</sub>. The observed
+ velocity/orientation dependence of the correlation structure (the
+ ≈19% annual modulation of the EW/NS ratio, §3.2) is treated as a
+ channel response function of the conformal clock-sector covariance projected through the
+ GNSS processing transfer function. Its microscopic transfer law—mapping
+ the solved clock covariance $C_A(\mathbf{r}, t)$ to the measured anisotropy ratio (2.16) and
+ orbital-correlation magnitude (r = −0.888)—is <em>not yet closed</em>.
+ The observed 19% modulation is a network-level covariance-shape
+ observable and cannot presently be compared directly with a microscopic
+ conformal amplitude. The transfer law mapping $C_A(\mathbf{r}, t)$
+ to the measured anisotropy remains to be derived (§4.3.1.1, §5).
+ </p>
 </div>
 
 <h4>TEP Predictions vs. Observations</h4>
 <p>
-    The TEP framework makes specific quantitative predictions that can be tested
-    against GNSS observations. The spatial search band of 1,000–10,000 km was established
-    in Paper 0 (§10.E) and Paper 1 (§1.1) as an order-of-magnitude window compared against the empirically calibrated
-    terrestrial geometric saturation radius <em>R</em><sub><em>T</em></sub>(<em>M</em><sub>⊕</sub>) = (3<em>M</em><sub>⊕</sub> / 4πρ<sub><em>T</em></sub>)<sup>1/3</sup> ≈ 4,146 km,
-    evaluated using ρ<sub><em>T</em></sub> ≈ 20 g/cm<sup>3</sup> calibrated on the GNSS scale (Paper 6); this is a consistency comparison, not an independent prediction.
-    The empirical test therefore distinguishes between scale-free power laws and bounded physical decay,
-    evaluating kernel structure, velocity modulation, and directional anisotropy.
-    Table 1 summarizes these a priori predictions and their experimental verification:
+ The TEP framework makes specific quantitative predictions that can be tested
+ against GNSS observations. The spatial search band of 1,000–10,000 km was established
+ in Paper 0 (§10.E) and Paper 1 (§1.1) as an order-of-magnitude window compared against the empirically calibrated
+ terrestrial geometric saturation radius <em>R</em><sub><em>T</em></sub>(<em>M</em><sub>⊕</sub>) = (3<em>M</em><sub>⊕</sub> / 4πρ<sub><em>T</em></sub>)<sup>1/3</sup> ≈ 4,146 km,
+ evaluated using ρ<sub><em>T</em></sub> ≈ 20 g/cm<sup>3</sup> calibrated on the GNSS scale (Paper 6); this is a consistency comparison, not an independent prediction.
+ The empirical test therefore distinguishes between scale-free power laws and bounded physical decay,
+ evaluating kernel structure, velocity modulation, and directional anisotropy.
+ Table 1 summarizes these a priori predictions and their experimental verification:
 </p>
 
 <div style="overflow-x: auto; margin: 20px 0">
-    <table style="width: 100%; border-collapse: collapse; font-size: 13px">
-        <thead>
-            <tr style="background-color: rgba(73, 87, 115, 0.1)">
-                <th
-                    style="
-                        padding: 8px;
-                        border: 1px solid #495773;
-                        text-align: left;
-                    "
-                >
-                    TEP Prediction
-                </th>
-                <th
-                    style="
-                        padding: 8px;
-                        border: 1px solid #495773;
-                        text-align: left;
-                    "
-                >
-                    Quantitative Forecast
-                </th>
-                <th
-                    style="
-                        padding: 8px;
-                        border: 1px solid #495773;
-                        text-align: left;
-                    "
-                >
-                    Observed Result
-                </th>
-                <th
-                    style="
-                        padding: 8px;
-                        border: 1px solid #495773;
-                        text-align: left;
-                    "
-                >
-                    Status
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Temporal Topology Correlation Length (λ<sub>T</sub>)</strong>
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Order-of-magnitude search band 1,000–10,000 km; geometric saturation anchor <em>R</em><sub><em>T</em></sub>(<em>M</em><sub>⊕</sub>) ≈ 4,146 km (Paper 0 §10.E, Paper 6; cross-product family ~1.0–4.8×10³ km, Paper 14)
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Azimuth-averaged λ = 3,210 ± 389 km (cross-sector dispersion: 4,201 ± 1,967 km, spread 2,314–7,664 km)
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Order-of-magnitude consistent; empirical calibration point</strong>
-                </td>
-            </tr>
-            <tr style="background-color: rgba(73, 87, 115, 0.03)">
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Distance-structured decay</strong>
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Finite covariance scale within pre-specified TEP range; exponential/Gaussian preferred over power-law
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Gaussian/squared-exponential preferred by AIC; exponential ΔAIC = 12.8 vs power-law ΔAIC > 30
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Decay scale confirmed; power-law ruled out</strong>
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Velocity-dependent anisotropy</strong>
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Correlation structure modulates with orbital velocity and ecliptic declination
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    r = −0.888 (95% CI (Fisher z): [−0.94, −0.79]; non-overlapping 30d subsets r = −0.930 to −0.857, p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact 30d boxcar N<sub>eff</sub> = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p<sub>2s</sub> = 1.5×10⁻⁵ [4.33σ]; residual N<sub>eff,resid</sub> = 6.79, AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ [3.99σ]; conditional single-cycle phase-only FFT dir. p = 0.080, IAAFT p = 0.051); Southern strata lock within 0.32–0.85° of 180° anti-phase (p<sub>phase</sub> = 0.0018–0.0047) and hit exact 1/34 = 0.0294 circular-shift floor
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Confirmed (3.4–4.4σ window/residual nulls; Southern &lt;1° perihelion lock)</strong>
-                </td>
-            </tr>
-            <tr style="background-color: rgba(73, 87, 115, 0.03)">
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Geometric alignment with motion</strong>
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Spherical horizon projection across 474-station network ($\langle|\phi|\rangle = 36.88^\circ$, $\varepsilon = 23.44^\circ$): $\mathcal{R}_{\rm EW/NS} = 2.13$ (mean lat) / $2.02$ (ensemble)
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    EW/NS = 2.16 (1.5% match); strength = 1.981 ± 0.23 (0.19σ match)
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Quantitatively Confirmed (0.19σ)</strong>
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Broadband (not frequency-selective)</strong>
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Persistence across spectral bands
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Detected across 10-500 μHz
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Consistent</strong>
-                </td>
-            </tr>
-            <tr style="background-color: rgba(73, 87, 115, 0.03)">
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Network-scale coordination</strong>
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Global field-like coupling
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Mesh score = 0.582
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Consistent</strong>
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>GM/r² scaling absent</strong> (measurement-channel prediction)
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    Classical mass scaling suppressed by datum-projection
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    No M/r² or M/r³ correlation (all p > 0.5)
-                </td>
-                <td style="padding: 8px; border: 1px solid #495773">
-                    <strong>Confirmed Null</strong>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+ <table style="width: 100%; border-collapse: collapse; font-size: 13px">
+ <thead>
+ <tr style="background-color: rgba(73, 87, 115, 0.1)">
+ <th
+ style="
+ padding: 8px;
+ border: 1px solid #495773;
+ text-align: left;
+ "
+ >
+ TEP Prediction
+ </th>
+ <th
+ style="
+ padding: 8px;
+ border: 1px solid #495773;
+ text-align: left;
+ "
+ >
+ Quantitative Forecast
+ </th>
+ <th
+ style="
+ padding: 8px;
+ border: 1px solid #495773;
+ text-align: left;
+ "
+ >
+ Observed Result
+ </th>
+ <th
+ style="
+ padding: 8px;
+ border: 1px solid #495773;
+ text-align: left;
+ "
+ >
+ Status
+ </th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Temporal Topology Correlation Length (λ<sub>T</sub>)</strong>
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Order-of-magnitude search band 1,000–10,000 km; geometric saturation anchor <em>R</em><sub><em>T</em></sub>(<em>M</em><sub>⊕</sub>) ≈ 4,146 km (Paper 0 §10.E, Paper 6; cross-product family ~1.0–4.8×10³ km, Paper 14)
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Azimuth-averaged λ = 3,210 ± 389 km (cross-sector dispersion: 4,201 ± 1,967 km, spread 2,314–7,664 km)
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Order-of-magnitude consistent; empirical calibration point</strong>
+ </td>
+ </tr>
+ <tr style="background-color: rgba(73, 87, 115, 0.03)">
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Distance-structured decay</strong>
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Finite covariance scale within pre-specified TEP range; exponential/Gaussian preferred over power-law
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Gaussian/squared-exponential preferred by AIC; exponential ΔAIC = 12.8 vs power-law ΔAIC > 30
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Decay scale confirmed; power-law ruled out</strong>
+ </td>
+ </tr>
+ <tr>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Velocity-dependent anisotropy</strong>
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Correlation structure modulates with orbital velocity and ecliptic declination
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ r = −0.888 (95% CI (Fisher z): [−0.94, −0.79]; non-overlapping 30d subsets r = −0.930 to −0.857, p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact 30d boxcar N<sub>eff</sub> = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p<sub>2s</sub> = 1.5×10⁻⁵ [4.33σ]; residual N<sub>eff,resid</sub> = 6.79, AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ [3.99σ]; conditional single-cycle phase-only FFT dir. p = 0.080, IAAFT p = 0.051); Southern strata lock within 0.32–0.85° of 180° anti-phase (p<sub>phase</sub> = 0.0018–0.0047) and hit exact 1/34 = 0.0294 circular-shift floor
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Confirmed (3.4–4.4σ window/residual nulls; Southern &lt;1° perihelion lock)</strong>
+ </td>
+ </tr>
+ <tr style="background-color: rgba(73, 87, 115, 0.03)">
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Geometric alignment with motion</strong>
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Spherical horizon projection across 474-station network ($\langle|\phi|\rangle = 36.88^\circ$, $\varepsilon = 23.44^\circ$): $\mathcal{R}_{\rm EW/NS} = 2.13$ (mean lat) / $2.02$ (ensemble)
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ EW/NS = 2.16 (1.5% match); strength = 1.981 ± 0.23 (0.19σ match)
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Quantitatively Confirmed (0.19σ)</strong>
+ </td>
+ </tr>
+ <tr>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Broadband (not frequency-selective)</strong>
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Persistence across spectral bands
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Detected across 10-500 μHz
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Consistent</strong>
+ </td>
+ </tr>
+ <tr style="background-color: rgba(73, 87, 115, 0.03)">
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Network-scale coordination</strong>
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Global field-like coupling
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Mesh score = 0.582
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Consistent</strong>
+ </td>
+ </tr>
+ <tr>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>GM/r² scaling absent</strong> (measurement-channel prediction)
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ Classical mass scaling suppressed by datum-projection
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ No M/r² or M/r³ correlation (all p > 0.5)
+ </td>
+ <td style="padding: 8px; border: 1px solid #495773">
+ <strong>Confirmed Null</strong>
+ </td>
+ </tr>
+ </tbody>
+ </table>
 </div>
 
 <p>
-    <strong>Key Finding:</strong> The TEP interpretation of the GNSS covariance
-    is conformal-dominant: the observed data confirm a finite, distance-structured
-    covariance scale within the pre-specified TEP range (λ<sub>T</sub>), and the
-    absence of GM/r² scaling is consistent with the conformal-sector Temporal
-    Topology. The exponential kernel strongly outperforms simple power-law models
-    and is retained for cross-paper comparability. Gaussian-family kernels
-    provide the preferred empirical fit in the present dataset (ΔAIC = 12.8).
-    This meets the disfavouring condition of Paper 1's pre-specified criterion
-    (iii), under which a Gaussian-family preference counts against a directly
-    exponential screened-field covariance. Whether a screened profile passed
-    through the GNSS processing transfer function yields a Gaussian-like
-    empirical kernel is untested; until it is, the kernel shape is not counted
-    as support for the screening reading. The
-    velocity-dependent anisotropy (r = −0.888) and geometric
-    alignment (EW/NS = 2.16; strength = 1.981 ± 0.23) follow directly from the
-    spherical-horizon projection of Earth's ecliptic velocity vector ($\varepsilon = 23.44^\circ$)
-    across the 474-station network ($\langle|\phi_{\rm lat}|\rangle = 36.88^\circ$,
-    <code>step_2_11_horizon_anisotropy_derivation.json</code>), which predicts a
-    diurnal- and annual-averaged East–West to North–South kinematic variance ratio
-    $\mathcal{R}_{\rm EW/NS} = (1 - \tfrac12\sin^2\varepsilon)/[\sin^2\varepsilon\cos^2\phi + (1 - \tfrac12\sin^2\varepsilon)\sin^2\phi] = 2.13$
-    at the network mean latitude ($1.5\%$ from $2.16$) and $2.02$ across the
-    474-station ensemble ($0.19\sigma$ from $1.981 \pm 0.23$). The
-    datum-projection mechanism is further validated directly on raw RINEX carrier-phase
-    observations and synthetic end-to-end processing in Paper 3 (TEP-GNSS-RINEX). The disformal sector B(φ) is
-    not tested by this
-    open-path covariance channel and is reserved for dedicated closed-loop
-    holonomy and one-way asymmetry experiments (Paper 8).
+ <strong>Key Finding:</strong> The TEP interpretation of the GNSS covariance
+ is conformal-dominant: the observed data confirm a finite, distance-structured
+ covariance scale within the pre-specified TEP range (λ<sub>T</sub>), and the
+ absence of GM/r² scaling is consistent with the conformal-sector Temporal
+ Topology. The exponential kernel strongly outperforms simple power-law models
+ and is retained for cross-paper comparability. Gaussian-family kernels
+ provide the preferred empirical fit in the present dataset (ΔAIC = 12.8).
+ This meets the disfavouring condition of Paper 1's pre-specified criterion
+ (iii), under which a Gaussian-family preference counts against a directly
+ exponential screened-field covariance. Whether a screened profile passed
+ through the GNSS processing transfer function yields a Gaussian-like
+ empirical kernel is untested; until it is, the kernel shape is not counted
+ as support for the screening reading. The
+ velocity-dependent anisotropy (r = −0.888) and geometric
+ alignment (EW/NS = 2.16; strength = 1.981 ± 0.23) follow directly from the
+ spherical-horizon projection of Earth's ecliptic velocity vector ($\varepsilon = 23.44^\circ$)
+ across the 474-station network ($\langle|\phi_{\rm lat}|\rangle = 36.88^\circ$,
+ <code>step_2_11_horizon_anisotropy_derivation.json</code>), which predicts a
+ diurnal- and annual-averaged East–West to North–South kinematic variance ratio
+ $\mathcal{R}_{\rm EW/NS} = (1 - \tfrac12\sin^2\varepsilon)/[\sin^2\varepsilon\cos^2\phi + (1 - \tfrac12\sin^2\varepsilon)\sin^2\phi] = 2.13$
+ at the network mean latitude ($1.5\%$ from $2.16$) and $2.02$ across the
+ 474-station ensemble ($0.19\sigma$ from $1.981 \pm 0.23$). The
+ datum-projection mechanism is further validated directly on raw RINEX carrier-phase
+ observations and synthetic end-to-end processing in Paper 3 (TEP-GNSS-RINEX). The disformal sector B(φ) is
+ not tested by this
+ open-path covariance channel and is reserved for dedicated closed-loop
+ holonomy and one-way asymmetry experiments (Paper 8).
 </p>
 <h3>1.3 Previous Work</h3>
 <p>
-    The multi-centre study established the phenomenon across three
-    software-diverse analysis centres (CODE, IGS, ESA) whose products derive
-    from substantially the same tracking network (83–90% pairwise station
-    overlap), reducing the likelihood of centre-specific processing artifacts
-    over 2.5 years; common-mode network and datum-level systematics are not
-    bounded by that comparison alone. That study demonstrated
-    velocity-dependent anisotropy and anomalous planetary event responses, using
-    rigorous cross-centre validation and null tests. However, the limited
-    temporal baseline precluded the investigation of long-period geophysical or
-    astronomical cycles.
+ The multi-centre study established the phenomenon across three
+ software-diverse analysis centres (CODE, IGS, ESA) whose products derive
+ from substantially the same tracking network (83–90% pairwise station
+ overlap), reducing the likelihood of centre-specific processing artifacts
+ over 2.5 years; common-mode network and datum-level systematics are not
+ bounded by that comparison alone. That study demonstrated
+ velocity-dependent anisotropy and anomalous planetary event responses, using
+ rigorous cross-centre validation and null tests. However, the limited
+ temporal baseline precluded the investigation of long-period geophysical or
+ astronomical cycles.
 </p>
 <p>
-    Prior to this, investigations of GNSS timing anomalies focused primarily on
-    conventional effects such as ionospheric modeling, multipath errors, and
-    clock stability (Hofmann-Wellenhof et al., 2008; Teunissen &amp; Montenbruck,
-    2017; Ashby, 2003).
+ Prior to this, investigations of GNSS timing anomalies focused primarily on
+ conventional effects such as ionospheric modeling, multipath errors, and
+ clock stability (Hofmann-Wellenhof et al., 2008; Teunissen &amp; Montenbruck,
+ 2017; Ashby, 2003).
 </p>
 <h3>1.4 Study Design: Replication, Extension, and Falsification Tests</h3>
 <p>
-    <strong>TEP-motivated empirical test:</strong> This work was explicitly
-    conceived as a theory-driven empirical test of the Temporal Equivalence
-    Principle using long-span GNSS clock products. The analysis pipeline, core
-    choice of observables (anisotropy, orbital modulation, planetary events,
-    nutation, mesh coherence), and the a priori prediction table in §1.2 were
-    defined to
-    test whether GNSS timing correlations exhibit the specific spatial,
-    temporal, and geophysical patterns forecast by TEP.
+ <strong>TEP-motivated empirical test:</strong> This work was explicitly
+ conceived as a theory-driven empirical test of the Temporal Equivalence
+ Principle using long-span GNSS clock products. The analysis pipeline, core
+ choice of observables (anisotropy, orbital modulation, planetary events,
+ nutation, mesh coherence), and the a priori prediction table in §1.2 were
+ defined to
+ test whether GNSS timing correlations exhibit the specific spatial,
+ temporal, and geophysical patterns forecast by TEP.
 </p>
 
 <p>
-    <strong>Methodological Foundation:</strong> This study builds upon Paper 1
-    (multi-centre study)'s comprehensive validation framework, which established
-    cross-centre consistency (R² = 0.920-0.970 between CODE, IGS, ESA) through
-    388 statistical tests and extensive null testing. That foundational work
-    demonstrated the existence of systematic distance-structured correlations in
-    GNSS timing networks over 2.5 years across three processing centres running
-    different software packages on the shared IGS tracking network. This study extends the temporal baseline by a factor of 10× (25.3
-    years) to address three critical scientific questions that distinguish
-    transient artifacts from genuine physical coupling:
+ <strong>Methodological Foundation:</strong> This study builds upon Paper 1
+ (multi-centre study)'s comprehensive validation framework, which established
+ cross-centre consistency (R² = 0.920-0.970 between CODE, IGS, ESA) through
+ 388 statistical tests and extensive null testing. That foundational work
+ demonstrated the existence of systematic distance-structured correlations in
+ GNSS timing networks over 2.5 years across three processing centres running
+ different software packages on the shared IGS tracking network. This study extends the temporal baseline by a factor of 10× (25.3
+ years) to address three critical scientific questions that distinguish
+ transient artifacts from genuine physical coupling:
 </p>
 
 <div
-    style="
-        background-color: rgba(240, 248, 255, 0.6);
-        border: 2px solid #4682b4;
-        padding: 18px;
-        margin: 20px 0;
-        border-radius: 6px;
-    "
+ style="
+ background-color: rgba(240, 248, 255, 0.6);
+ border: 2px solid #4682b4;
+ padding: 18px;
+ margin: 20px 0;
+ border-radius: 6px;
+ "
 >
-    <h4 style="margin-top: 0; color: #2c5f77">
-        Three Critical Questions: Distinguishing Replication, Extension, and
-        Falsification
-    </h4>
+ <h4 style="margin-top: 0; color: #2c5f77">
+ Three Critical Questions: Distinguishing Replication, Extension, and
+ Falsification
+ </h4>
 
-    <p style="margin-bottom: 12px">
-        <strong>Q1. Temporal Stability (Replication Test):</strong> Do the
-        patterns detected in Paper 1 persist over 25 years, or are they
-        transient artifacts of the 2.5-year window?
-    </p>
-    <ul style="margin: 0 0 15px 20px; font-size: 0.95em">
-        <li>
-            <strong>Paper 1 Baseline:</strong> Directional anisotropy typical λ<sub>EW</sub>/λ<sub>NS</sub> ≈ 0.55–2.03 (peaks up to ~4.75, discussion quoting ~2.75×), orbital velocity r = −0.571 to −0.793 across centres, mesh coherence = 0.58–0.62
-        </li>
-        <li>
-            <strong>Expected if genuine:</strong> Patterns should be temporally
-            stable (recovered with consistent directional structure and coupling sign)
-        </li>
-        <li>
-            <strong>Expected if artifact:</strong> Patterns should vary with
-            processing updates, drift over decades, or vanish in extended
-            baseline
-        </li>
-        <li>
-            <strong>Test:</strong> Re-measure anisotropy, orbital coupling,
-            network coherence over 10× longer baseline
-        </li>
-    </ul>
+ <p style="margin-bottom: 12px">
+ <strong>Q1. Temporal Stability (Replication Test):</strong> Do the
+ patterns detected in Paper 1 persist over 25 years, or are they
+ transient artifacts of the 2.5-year window?
+ </p>
+ <ul style="margin: 0 0 15px 20px; font-size: 0.95em">
+ <li>
+ <strong>Paper 1 Baseline:</strong> Directional anisotropy typical λ<sub>EW</sub>/λ<sub>NS</sub> ≈ 0.55–2.03 (peaks up to ~4.75, discussion quoting ~2.75×), orbital velocity r = −0.571 to −0.793 across centres, mesh coherence = 0.58–0.62
+ </li>
+ <li>
+ <strong>Expected if genuine:</strong> Patterns should be temporally
+ stable (recovered with consistent directional structure and coupling sign)
+ </li>
+ <li>
+ <strong>Expected if artifact:</strong> Patterns should vary with
+ processing updates, drift over decades, or vanish in extended
+ baseline
+ </li>
+ <li>
+ <strong>Test:</strong> Re-measure anisotropy, orbital coupling,
+ network coherence over 10× longer baseline
+ </li>
+ </ul>
 
-    <p style="margin-bottom: 12px">
-        <strong>Q2. Long-Period Signatures (Extension/Prediction Test):</strong>
-        Can TEP coupling to geophysical cycles that require >20-year baselines be
-        detected?
-    </p>
-    <ul style="margin: 0 0 15px 20px; font-size: 0.95em">
-        <li>
-            <strong>18.6-Year Lunar Nutation:</strong> Paper 1 baseline (2.5
-            years) = 0.13 cycles → untestable. This study: 1.4 cycles → first
-            test possible
-        </li>
-        <li>
-            <strong>TEP-motivated expectation:</strong> Inertial orientation coupling
-            should produce R² ~ 0.6-0.7, based on the semiannual analogy.
-        </li>
-        <li>
-            <strong>Semiannual Nutation:</strong> Expected R² > 0.85
-            (persistence of Paper 1 short-period nutation coupling)
-        </li>
-        <li>
-            <strong>Chandler Wobble:</strong> 21+ complete cycles observed →
-            test phase stability and amplitude consistency
-        </li>
-    </ul>
+ <p style="margin-bottom: 12px">
+ <strong>Q2. Long-Period Signatures (Extension/Prediction Test):</strong>
+ Can TEP coupling to geophysical cycles that require >20-year baselines be
+ detected?
+ </p>
+ <ul style="margin: 0 0 15px 20px; font-size: 0.95em">
+ <li>
+ <strong>18.6-Year Lunar Nutation:</strong> Paper 1 baseline (2.5
+ years) = 0.13 cycles → untestable. This study: 1.4 cycles → first
+ test possible
+ </li>
+ <li>
+ <strong>TEP-motivated expectation:</strong> Inertial orientation coupling
+ should produce R² ~ 0.6-0.7, based on the semiannual analogy.
+ </li>
+ <li>
+ <strong>Semiannual Nutation:</strong> Expected R² > 0.85
+ (persistence of Paper 1 short-period nutation coupling)
+ </li>
+ <li>
+ <strong>Chandler Wobble:</strong> 21+ complete cycles observed →
+ test phase stability and amplitude consistency
+ </li>
+ </ul>
 
-    <p style="margin-bottom: 12px">
-        <strong
-            >Q3. Reference Frame Discrimination and Theoretical Selectivity
-            (Template &amp; Null Tests):</strong
-        >
-        Can the operative reference frame for orbital modulation be identified,
-        and does the network respond to all periodic signals or specifically to
-        orbital/inertial dynamics?
-    </p>
+ <p style="margin-bottom: 12px">
+ <strong
+ >Q3. Reference Frame Discrimination and Theoretical Selectivity
+ (Template &amp; Null Tests):</strong
+ >
+ Can the operative reference frame for orbital modulation be identified,
+ and does the network respond to all periodic signals or specifically to
+ orbital/inertial dynamics?
+ </p>
 
-    <ul style="margin: 0 0 8px 20px; font-size: 0.95em">
-        <li>
-            <strong
-                >A) Fixed-Frame Templates vs Orbital Phase (Directional Template
-                Discrimination):</strong
-            >
-            <ul style="margin: 5px 0 5px 20px; font-size: 0.95em">
-                <li>
-                    <strong>Physical Question:</strong> Does orbital modulation
-                    align with the Solar System's peculiar motion (~20
-                    km/s toward RA=272°, Dec=+30°), with the
-                    CMB dipole direction (~369 km/s toward
-                    RA=168°, Dec=-7°), or with Earth's own orbital-velocity
-                    geometry (the annual phase itself)?
-                </li>
-                <li>
-                    <strong>Method:</strong> Comprehensive multi-resolution grid search across
-                    79,330 sky directions across four grids (10°, 5°, 2.5°, with 65,341 at 1°) to identify which reference
-                    direction best predicts the temporal modulation of spatial
-                    anisotropy, using the corrected prograde orbital-velocity
-                    convention verified against independent ephemeris checks
-                </li>
-                <li>
-                    <strong>Interpretive Hypothesis:</strong> If an operative
-                    cosmological covariance direction exists, the CMB dipole is the
-                    most plausible candidate under TEP (as local temporal gradients
-                    couple to the cosmological background 4-velocity rather than local
-                    galactic peculiar motion). The covariant master action contains no
-                    fundamental preferred frame; an environmental or cosmological field
-                    configuration sets the observational covariance direction.
-                </li>
-                <li>
-                    <strong>Template Discrimination Power:</strong> Direct head-to-head
-                    comparison between the candidate physical templates, including
-                    in-ecliptic orbital-velocity controls. The Solar Apex
-                    vector (+30° Dec) predicts N-S anisotropy, which is geometrically
-                    incompatible with the observed E-W dominance. The variance ratio
-                    quantifies relative explanatory power.
-                </li>
-                <li>
-                    <strong>Expected Outcome:</strong> If galactic: R² ≈
-                    0.3-0.5. If CMB: R² ≈ 0.3-0.5 with galactic R² ≈ 0. Variance
-                    ratio >100 would indicate strong discrimination.
-                </li>
-            </ul>
-        </li>
-        <li>
-            <strong>B) Solar Rotation Null Control (Secondary Test):</strong>
-            <ul style="margin: 5px 0 5px 20px; font-size: 0.95em">
-                <li>
-                    <strong>Solar Rotation (27-day cycle):</strong> Strong
-                    periodic astronomical signal from solar surface phenomena
-                </li>
-                <li>
-                    <strong>TEP Prediction:</strong> Should show NO coupling
-                    (null control)—TEP couples to heliocentric orbital motion
-                    and inertial dynamics, not solar surface phenomena
-                </li>
-                <li>
-                    <strong>Alternative Hypothesis:</strong> If this is a
-                    processing artifact or frequency comb effect, any strong
-                    periodic signal should couple regardless of physical
-                    mechanism
-                </li>
-                <li>
-                    <strong>Falsification Criterion:</strong> If solar rotation
-                    shows R² &gt; 0.10 or p $\lt$ 0.01, the artifact hypothesis gains
-                    support over physical coupling
-                </li>
-            </ul>
-        </li>
-    </ul>
+ <ul style="margin: 0 0 8px 20px; font-size: 0.95em">
+ <li>
+ <strong
+ >A) Fixed-Frame Templates vs Orbital Phase (Directional Template
+ Discrimination):</strong
+ >
+ <ul style="margin: 5px 0 5px 20px; font-size: 0.95em">
+ <li>
+ <strong>Physical Question:</strong> Does orbital modulation
+ align with the Solar System's peculiar motion (~20
+ km/s toward RA=272°, Dec=+30°), with the
+ CMB dipole direction (~369 km/s toward
+ RA=168°, Dec=-7°), or with Earth's own orbital-velocity
+ geometry (the annual phase itself)?
+ </li>
+ <li>
+ <strong>Method:</strong> Comprehensive multi-resolution grid search across
+ 79,330 sky directions across four grids (10°, 5°, 2.5°, with 65,341 at 1°) to identify which reference
+ direction best predicts the temporal modulation of spatial
+ anisotropy, using the corrected prograde orbital-velocity
+ convention verified against independent ephemeris checks
+ </li>
+ <li>
+ <strong>Interpretive Hypothesis:</strong> If an operative
+ cosmological covariance direction exists, the CMB dipole is the
+ most plausible candidate under TEP (as local temporal gradients
+ couple to the cosmological background 4-velocity rather than local
+ galactic peculiar motion). The covariant master action contains no
+ fundamental preferred frame; an environmental or cosmological field
+ configuration sets the observational covariance direction.
+ </li>
+ <li>
+ <strong>Template Discrimination Power:</strong> Direct head-to-head
+ comparison between the candidate physical templates, including
+ in-ecliptic orbital-velocity controls. The Solar Apex
+ vector (+30° Dec) predicts N-S anisotropy, which is geometrically
+ incompatible with the observed E-W dominance. The variance ratio
+ quantifies relative explanatory power.
+ </li>
+ <li>
+ <strong>Expected Outcome:</strong> If galactic: R² ≈
+ 0.3-0.5. If CMB: R² ≈ 0.3-0.5 with galactic R² ≈ 0. Variance
+ ratio >100 would indicate strong discrimination.
+ </li>
+ </ul>
+ </li>
+ <li>
+ <strong>B) Solar Rotation Null Control (Secondary Test):</strong>
+ <ul style="margin: 5px 0 5px 20px; font-size: 0.95em">
+ <li>
+ <strong>Solar Rotation (27-day cycle):</strong> Strong
+ periodic astronomical signal from solar surface phenomena
+ </li>
+ <li>
+ <strong>TEP Prediction:</strong> Should show NO coupling
+ (null control)—TEP couples to heliocentric orbital motion
+ and inertial dynamics, not solar surface phenomena
+ </li>
+ <li>
+ <strong>Alternative Hypothesis:</strong> If this is a
+ processing artifact or frequency comb effect, any strong
+ periodic signal should couple regardless of physical
+ mechanism
+ </li>
+ <li>
+ <strong>Falsification Criterion:</strong> If solar rotation
+ shows R² &gt; 0.10 or p $\lt$ 0.01, the artifact hypothesis gains
+ support over physical coupling
+ </li>
+ </ul>
+ </li>
+ </ul>
 
-    <p
-        style="
-            font-size: 0.95em;
-            margin-top: 15px;
-            padding-top: 12px;
-            border-top: 1px solid #4682b4;
-        "
-    >
-        <strong>Study Classification:</strong> This is a
-        <em>replication + extension + falsification</em> study. Q1 tests
-        long-baseline consistency (replication). Q2 tests genuinely new predictions
-        accessible only with this dataset (extension). Q3A provides directional
-        discrimination among the CMB-dipole, Solar-Apex, and in-ecliptic
-        orbital-phase templates, while Q3B tests theoretical specificity via null controls
-        (solar rotation). Together, they distinguish genuine physical coupling
-        from transient processing artifacts and identify the preferred covariance
-        direction, strongly discriminating among the directional templates.
-    </p>
+ <p
+ style="
+ font-size: 0.95em;
+ margin-top: 15px;
+ padding-top: 12px;
+ border-top: 1px solid #4682b4;
+ "
+ >
+ <strong>Study Classification:</strong> This is a
+ <em>replication + extension + falsification</em> study. Q1 tests
+ long-baseline consistency (replication). Q2 tests genuinely new predictions
+ accessible only with this dataset (extension). Q3A provides directional
+ discrimination among the CMB-dipole, Solar-Apex, and in-ecliptic
+ orbital-phase templates, while Q3B tests theoretical specificity via null controls
+ (solar rotation). Together, they distinguish genuine physical coupling
+ from transient processing artifacts and identify the preferred covariance
+ direction, strongly discriminating among the directional templates.
+ </p>
 </div>
 
 <p><strong>Primary Empirical Objectives</strong>:</p>
 <ol>
-    <li>
-        <strong>Objective A (Replication):</strong> Document long-baseline consistency
-        of core phenomenology (anisotropy, orbital coupling, event responses)
-        over 25.3 years.
-    </li>
-    <li>
-        <strong>Objective B (Extension):</strong> Test long-period geophysical
-        signatures (18.6-year nutation, >20 Chandler wobble cycles) inaccessible
-        in short baselines.
-    </li>
-    <li>
-        <strong>Objective C (Characterization):</strong> Enhance planetary event
-        statistics across two decades with improved seasonal coverage.
-    </li>
-    <li>
-        <strong>Objective D (Falsification):</strong> Identify operative
-        reference direction (CMB vs galactic vs orbital-phase) via grid search and test
-        theoretical selectivity with null controls (solar rotation) and
-        robustness checks (hemisphere stratification).
-    </li>
+ <li>
+ <strong>Objective A (Replication):</strong> Document long-baseline consistency
+ of core phenomenology (anisotropy, orbital coupling, event responses)
+ over 25.3 years.
+ </li>
+ <li>
+ <strong>Objective B (Extension):</strong> Test long-period geophysical
+ signatures (18.6-year nutation, >20 Chandler wobble cycles) inaccessible
+ in short baselines.
+ </li>
+ <li>
+ <strong>Objective C (Characterization):</strong> Enhance planetary event
+ statistics across two decades with improved seasonal coverage.
+ </li>
+ <li>
+ <strong>Objective D (Falsification):</strong> Identify operative
+ reference direction (CMB vs galactic vs orbital-phase) via grid search and test
+ theoretical selectivity with null controls (solar rotation) and
+ robustness checks (hemisphere stratification).
+ </li>
 </ol>
 
 <h3>1.5 Evidence Handoff: Building on Multi-Centre Validation</h3>
 <p>
-    This study builds directly on the multi-centre study's comprehensive
-    validation framework. The table below maps each major claim to its
-    validation status in Paper 1 versus extensions in this work:
+ This study builds directly on the multi-centre study's comprehensive
+ validation framework. The table below maps each major claim to its
+ validation status in Paper 1 versus extensions in this work:
 </p>
 
 <div class="table-responsive">
-    <table class="std-table">
-        <thead>
-            <tr>
-                <th>Observable</th>
-                <th>Paper 1 Validation (2.5 years)</th>
-                <th>This Study Extension (25.3 years)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>EW > NS Anisotropy</strong></td>
-                <td>
-                    Validated across 3 centres (CODE, IGS, ESA; typical λ<sub>EW</sub>/λ<sub>NS</sub> ≈ 0.55–2.03, peaks up to ~4.75, discussion quoting ~2.75×)<br />Cross-centre
-                    R² = 0.920–0.970<br />388 statistical tests, 40–52% survive
-                    MCC
-                </td>
-                <td>
-                    <strong>Long-baseline recovery:</strong> EW/NS = 2.16, strength =
-                    1.981 ± 0.23 (SE)<br />Consistent with Paper 1 E-W dominance and discussion scale (~2.75×)<br />Long-baseline
-                    stability confirmed
-                </td>
-            </tr>
-            <tr>
-                <td><strong>Orbital Velocity Coupling</strong></td>
-                <td>
-                    r = −0.571 to −0.793 across centres<br />Ionosphere/solar
-                    nulls passed<br />Hemisphere &amp; seasonal controls
-                </td>
-                <td>
-                    <strong>Extended to 25.3 yr:</strong> GLOBAL r = −0.888 (non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact 30d boxcar N<sub>eff</sub> = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p<sub>2s</sub> = 1.5×10⁻⁵ [4.33σ]; residual N<sub>eff,resid</sub> = 6.79, AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ [3.99σ]; conditional phase-only FFT dir. p = 0.080, IAAFT p = 0.051); Southern S / S_Quiet / S_Storm lock within 0.32–0.85° of perihelion anti-phase and hit exact circular-shift floor p = 1/34 = 0.0294<br />25.3-year folded baseline<br />Hemisphere
-                    stratification is the proper discriminant (see §3.2.2;
-                    partial correlation is inappropriate for coupled orbital
-                    variables)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>Directional Search (Orbital Phase)</strong></td>
-                <td>
-                    <em>Not testable (methodology not developed in Paper 1)</em>
-                </td>
-                <td>
-                    <strong>Multi-Resolution Verification:</strong> Grid search
-                    across 79,330 sky directions (65,341 at 1° resolution; §2.3.5, §3.2.6)<br />
-                    <strong>Best fit (descriptive):</strong> RA=6°, Dec=+4° (scan r=+0.7465;
-                    fixed aphelion-tangent r=+0.7377; full-sky LEE FFT surrogate p=0.88)<br />
-                    <strong>Aphelion tangent:</strong> ~6° from best fit — the
-                    orbital-phase readout<br />
-                    <strong>CMB Dipole (369.82 km/s):</strong> RA=168°, Dec=-7° → 162° from
-                    best fit (weak anti-phase, r=−0.257; 20 km/s toy comparator r=−0.546)<br />
-                    <strong>Solar Apex:</strong> RA=272°, Dec=+30° → r=+0.006,
-                    p=0.97<br />
-                    <strong>Step 2.10 frame check:</strong> GLOBAL-only CMB net-speed ΔAIC=−8.40
-                    fails hemispheric controls (Southern hemisphere favours pure orbital speed by
-                    ΔAIC=+8.25) and direction/speed uniqueness checks; Solar Apex excluded
-                </td>
-            </tr>
-            <tr>
-                <td><strong>Planetary Events</strong></td>
-                <td>
-                    6/8 predeclared events Bonferroni-significant<br />Monte
-                    Carlo permutation validated<br />3–6σ confidence
-                </td>
-                <td>
-                    <strong>Estimator- &amp; season-matched control:</strong> 47 eligible
-                    outer-planet oppositions show no zero-lag ±15-day pulse excess (1.07× vs random dates, p = 0.43; same-DOY twins p = 0.69)<br /> Amplitude metrics
-                    processing-dependent (GM/r² null)<br />156-event free-centre
-                    catalogue (56/156 ≥2σ) descriptive (§3.3)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>Chandler Wobble</strong></td>
-                <td>
-                    R² = 0.377–0.471 across centers<br />433-day period
-                    tested<br />Limited to ~6 cycles
-                </td>
-                <td>
-                    <strong>Extended:</strong> R² = 0.096 (below threshold)<br />21+
-                    complete cycles observed<br />Phase stability = 0.72<br />Chandler-consistent secondary signature
-                </td>
-            </tr>
-            <tr>
-                <td><strong>18.6-Year Nutation</strong></td>
-                <td><em>Not testable (baseline $\lt$ 2.5 years)</em></td>
-                <td>
-                    <strong>Preliminary:</strong> R² = 0.652 (0.592 pair-weighted), p = 0.0086<br />1.36
-                    complete cycles observed<br />Preliminary — requires longer-baseline or red-noise validation
-                </td>
-            </tr>
-            <tr>
-                <td><strong>Semiannual Nutation</strong></td>
-                <td><em>Not explicitly tested</em></td>
-                <td>
-                    <strong>New Detection:</strong> R² = 0.926 (182.625 d), p = 8.1×10⁻⁶<br />50+
-                    complete cycles
-                </td>
-            </tr>
-            <tr>
-                <td><strong>Network Covariance Score</strong></td>
-                <td>
-                    Collective network coherence across 3 centres<br />CODE: 0.624, IGS:
-                    0.579, ESA: 0.602<br />Consistent global coordination
-                </td>
-                <td>
-                    <strong>Replicated:</strong> Index = 0.582<br />Consistent
-                    with multi-centre range<br />102 non-overlapping 90-day windows (104 pipeline bins) over 25
-                    years
-                </td>
-            </tr>
-        </tbody>
-    </table>
+ <table class="std-table">
+ <thead>
+ <tr>
+ <th>Observable</th>
+ <th>Paper 1 Validation (2.5 years)</th>
+ <th>This Study Extension (25.3 years)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>EW > NS Anisotropy</strong></td>
+ <td>
+ Validated across 3 centres (CODE, IGS, ESA; typical λ<sub>EW</sub>/λ<sub>NS</sub> ≈ 0.55–2.03, peaks up to ~4.75, discussion quoting ~2.75×)<br />Cross-centre
+ R² = 0.920–0.970<br />388 statistical tests, 40–52% survive
+ MCC
+ </td>
+ <td>
+ <strong>Long-baseline recovery:</strong> EW/NS = 2.16, strength =
+ 1.981 ± 0.23 (SE)<br />Consistent with Paper 1 E-W dominance and discussion scale (~2.75×)<br />Long-baseline
+ stability confirmed
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Orbital Velocity Coupling</strong></td>
+ <td>
+ r = −0.571 to −0.793 across centres<br />Ionosphere/solar
+ nulls passed<br />Hemisphere &amp; seasonal controls
+ </td>
+ <td>
+ <strong>Extended to 25.3 yr:</strong> GLOBAL r = −0.888 (non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact 30d boxcar N<sub>eff</sub> = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p<sub>2s</sub> = 1.5×10⁻⁵ [4.33σ]; residual N<sub>eff,resid</sub> = 6.79, AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ [3.99σ]; conditional phase-only FFT dir. p = 0.080, IAAFT p = 0.051); Southern S / S_Quiet / S_Storm lock within 0.32–0.85° of perihelion anti-phase and hit exact circular-shift floor p = 1/34 = 0.0294<br />25.3-year folded baseline<br />Hemisphere
+ stratification is the proper discriminant (see §3.2.2;
+ partial correlation is inappropriate for coupled orbital
+ variables)
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Directional Search (Orbital Phase)</strong></td>
+ <td>
+ <em>Not testable (methodology not developed in Paper 1)</em>
+ </td>
+ <td>
+ <strong>Multi-Resolution Verification:</strong> Grid search
+ across 79,330 sky directions (65,341 at 1° resolution; §2.3.5, §3.2.6)<br />
+ <strong>Best fit (descriptive):</strong> RA=6°, Dec=+4° (scan r=+0.7465;
+ fixed aphelion-tangent r=+0.7377; full-sky LEE FFT surrogate p=0.88)<br />
+ <strong>Aphelion tangent:</strong> ~6° from best fit — the
+ orbital-phase readout<br />
+ <strong>CMB Dipole (369.82 km/s):</strong> RA=168°, Dec=-7° → 162° from
+ best fit (weak anti-phase, r=−0.257; 20 km/s toy comparator r=−0.546)<br />
+ <strong>Solar Apex:</strong> RA=272°, Dec=+30° → r=+0.006,
+ p=0.97<br />
+ <strong>Step 2.10 frame check:</strong> GLOBAL-only CMB net-speed ΔAIC=−8.40
+ fails hemispheric controls (Southern hemisphere favours pure orbital speed by
+ ΔAIC=+8.25) and direction/speed uniqueness checks; Solar Apex excluded
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Planetary Events</strong></td>
+ <td>
+ 6/8 predeclared events Bonferroni-significant<br />Monte
+ Carlo permutation validated<br />3–6σ confidence
+ </td>
+ <td>
+ <strong>Estimator- &amp; season-matched control:</strong> 47 eligible
+ outer-planet oppositions show no zero-lag ±15-day pulse excess (1.07× vs random dates, p = 0.43; same-DOY twins p = 0.69)<br /> Amplitude metrics
+ processing-dependent (GM/r² null)<br />156-event free-centre
+ catalogue fit diagnostic (56/128 historical completed fits; 68/156 replay,
+ descriptive only; §3.3)
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Chandler Wobble</strong></td>
+ <td>
+ R² = 0.377–0.471 across centers<br />433-day period
+ tested<br />Limited to ~6 cycles
+ </td>
+ <td>
+ <strong>Extended:</strong> R² = 0.096 (below threshold)<br />21+
+ complete cycles observed<br />Phase stability = 0.72<br />Chandler-consistent secondary signature
+ </td>
+ </tr>
+ <tr>
+ <td><strong>18.6-Year Nutation</strong></td>
+ <td><em>Not testable (baseline $\lt$ 2.5 years)</em></td>
+ <td>
+ <strong>Preliminary:</strong> R² = 0.652 (0.592 pair-weighted), F-test p = 0.0086 (perm. p = 0.0010)<br />1.36
+ complete cycles observed<br />Preliminary — requires longer-baseline or red-noise validation
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Semiannual Nutation</strong></td>
+ <td><em>Not explicitly tested</em></td>
+ <td>
+ <strong>New Detection:</strong> R² = 0.926 (182.625 d), p = 8.1×10⁻⁶<br />50+
+ complete cycles
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Network Covariance Score</strong></td>
+ <td>
+ Collective network coherence across 3 centres<br />CODE: 0.624, IGS:
+ 0.579, ESA: 0.602<br />Consistent global coordination
+ </td>
+ <td>
+ <strong>Replicated:</strong> Index = 0.582<br />Consistent
+ with multi-centre range<br />102 non-overlapping 90-day windows (104 pipeline bins) over 25
+ years
+ </td>
+ </tr>
+ </tbody>
+ </table>
 </div>
 
 <p>
-    <strong>Key Empirical Insight:</strong> All core phenomenology from Paper 1
-    is re-observed here with enhanced statistical power and long-baseline consistency.
-    The multi-centre study's comprehensive validation framework—including 388
-    statistical tests, extensive null testing, ionospheric controls, and
-    cross-centre consistency—provides the methodological foundation upon which
-    these temporal extensions are built. The convergence of consistent findings
-    across multiple analysis centres and extended timescales strongly counters
-    artifact concerns.
+ <strong>Key Empirical Insight:</strong> All core phenomenology from Paper 1
+ is re-observed here with enhanced statistical power and long-baseline consistency.
+ The multi-centre study's comprehensive validation framework—including 388
+ statistical tests, extensive null testing, ionospheric controls, and
+ cross-centre consistency—provides the methodological foundation upon which
+ these temporal extensions are built. The convergence of consistent findings
+ across multiple analysis centres and extended timescales strongly counters
+ artifact concerns.
 </p>

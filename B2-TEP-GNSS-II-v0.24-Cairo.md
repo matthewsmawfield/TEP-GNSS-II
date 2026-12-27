@@ -1,7 +1,7 @@
 # Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products
 **Matthew Lukin Smawfield**
-Version: v0.23 (Cairo)
-First published: 3 November 2025 · Last updated: 15 December 2026
+Version: v0.24 (Cairo)
+First published: 3 November 2025 · Last updated: 27 December 2026
 DOI: 10.5281/zenodo.17517141
 
 ---
@@ -22,9 +22,9 @@ Under conditional single-cycle phase-only nulls that grant the existence and 84.
 
 (3) A multi-resolution full-sky directional search down to 1° resolution recovers a descriptive annual-phase direction at RA=6°, Dec=+4° (scan r=+0.7465 vs. zero-free-parameter fixed aphelion-tangent r=+0.7377, top 0.04% of grid directions on the folded seasonal curve; full-sky look-elsewhere FFT surrogate p=0.88) coincident with Earth's orbital velocity tangent at aphelion (~6°), excluding the Solar Apex template (r=+0.006, R²=0.003%) while the physical 369.82 km/s CMB-dipole template is weak and anti-phase (r=−0.257, R²=6.6%). On the magnitude channel (Step 2.10), the a-priori |v_CMB + v_orb(t)| template improves GLOBAL in-sample AIC by ΔAIC = −8.40 (r = −0.914) over |v_orb(t)|, but fails hemispheric replication (Southern hemisphere strongly favours pure heliocentric orbital speed by ΔAIC = +8.25 and lower held-out CV RMSE 0.353 vs 0.369; Northern hemisphere r = +0.263) and is non-unique in direction (rank 206/2,376) and speed, so it is reported as an exploratory GLOBAL seasonal-phase cue rather than a CMB-frame identification.
 
-(4) Planetary-alignment control tests across 47 eligible JPL outer-planet oppositions (2000–2024) establish both the absence of GM/r² and GM/r³ scaling (all p > 0.5) and the absence of a zero-lag ±15-day mean-coherence pulse excess under estimator- and season-matched controls (ratio 1.07× vs 155 uniform random dates, p = 0.43; exact same-DOY calendar twins p = 0.69; matched free-centre Gaussian diagnostic p = 0.41), consistent with GNSS datum absorption of common-mode static potentials. The daily planetary-potential baseline shows a secondary correlation (mean coherence r = −0.099, p = 0.032; exploratory variability r = +0.116, p = 0.012). The broader 156-event free-centre pulse scan (56/156 ≥2σ) reflects repeatable estimator behaviour on the seasonal curve.
+(4) Planetary-alignment control tests across 47 eligible JPL outer-planet oppositions (2000–2024) find no zero-lag ±15-day mean-coherence pulse excess under estimator- and season-matched controls (ratio 1.07× vs 155 uniform random dates, p = 0.43; exact same-DOY calendar twins p = 0.69; matched free-centre Gaussian diagnostic p = 0.41); GM/r² and GM/r³ amplitude scalings are also null (all p > 0.5), consistent with GNSS datum absorption of common-mode static potentials. The archived 156-window free-centre scan yielded 56 nominal ≥2σ fits from 128 completed fits; replay with the interior initialization now in Step 2.2 completes all 156 fits and yields 68 nominal ≥2σ outputs. Both are estimator diagnostics on the seasonal curve, not event-locked detections.
 
-(5) The data show preliminary coupling to 18.6-year lunar nutation (R²=0.652 exact circular-mean phase, 0.592 pair-weighted bins, over 1.36 cycles; permutation p=0.0014, single-cycle-dominated). A separate semiannual coherence component appears at 182.625 days (R²=0.926, F-test p=8.1×10⁻⁶, 100,000-shuffle bin-mean permutation p=0.00013 across the complete unfiltered 165,189,605-pair record; decisively favoured over the 175.7-day GPS draconitic/2 harmonic at R²=0.359, p=0.133, with an 8.74× daily forced-sinusoid variance ratio and 8.75× weighted Lomb–Scargle power ratio).
+(5) The data show preliminary coupling to 18.6-year lunar nutation (R²=0.652 exact circular-mean phase, 0.592 pair-weighted bins, over 1.36 cycles; F-test p=0.0086, permutation p=0.0010, single-cycle-dominated). A separate semiannual coherence component appears at 182.625 days (R²=0.926, F-test p=8.1×10⁻⁶, 100,000-shuffle bin-mean permutation p=0.00013 across the complete unfiltered 165,189,605-pair record; decisively favoured over the 175.7-day GPS draconitic/2 harmonic at R²=0.359, p=0.133, with an 8.74× daily forced-sinusoid variance ratio and 8.75× weighted Lomb–Scargle power ratio).
 
 (6) The collective network covariance score (0.582) falls within the multi-centre range.
 
@@ -34,7 +34,7 @@ The 19% modulation describes changes in the geometric shape of the correlation f
 
 On the held-out MGEX product the distance-structured coherence replicates (λ = 1,925 ± 123 km, R² = 0.731); the longitude-matched scale-ratio channel couples to projected orbital velocity (r = −0.623, p = 0.010), and the model-free PA difference reaches r = −0.881, p = 6.6×10⁻⁶. Distance-matched anisotropy (p = 0.132), scale-ratio anisotropy (p = 0.198), and monthly isotropic-scale modulation (p = 0.647) remain non-decisive. In-sample, a free-phase annual sinusoid is preferred over the velocity template (ΔAIC = 11.2); the signature is therefore reported as an annual modulation phased near the apsides.
 
-Observed patterns are compatible with key TEP expectations: the recovered spatial correlation length (azimuth-averaged isotropic exponential $\lambda = 3,210 \pm 389$ km, with cross-sector directional dispersion $\bar{\lambda}_T = 4,201 \pm 1,967$ km across eight azimuthal sectors) lies within the pre-specified 1,000–10,000 km search window (Paper 0 §10.E); across products the fitted scale is conditioned by clock-product construction and estimator settings (reported product-level values ~1.0–4.8×10$^3$ km; MGEX $\lambda = 1,925 \pm 123$ km, Paper 14), with the same band-ordered profile recovered in each product and consistent with the geometric saturation radius $R_T(M_\oplus) \approx 4,150$ km calibrated on this scale (Paper 6). Model discrimination is primarily established through kernel-form selection (Gaussian and squared-exponential kernels preferred by AIC/BIC with $R^2 = 0.965$, exponential $\Delta$AIC = 12.8 and $R^2 = 0.945$, strongly ruling out scale-free power-law forms with $\Delta$AIC > 30), velocity-dependent anisotropy ($r = -0.888$), and geometric alignment (EW/NS = 2.16). The absence of GM/r² scaling is physically consistent with the datum-projection mechanism in which common-mode components are absorbed by GNSS estimation while differential geometric structure is transmitted (validated via synthetic signal injection and product-conditioned forward kernels in Paper 1, raw-RINEX pseudorange controls in Paper 3, and multi-GNSS MGEX product-error kernels in Paper 14). Raw carrier-phase analysis, separately processed per-constellation solutions, and independent external replication represent the critical next steps.
+Observed patterns are compatible with key TEP expectations: the recovered spatial correlation length (azimuth-averaged isotropic exponential $\lambda = 3,210 \pm 389$ km, with cross-sector directional dispersion $\bar{\lambda}_T = 4,201 \pm 1,967$ km across eight azimuthal sectors) lies within the pre-specified 1,000–10,000 km search window (Paper 0 §10.E); across products the fitted scale is conditioned by clock-product construction and estimator settings (reported product-level values ~1.0–4.8×10$^3$ km; MGEX $\lambda = 1,925 \pm 123$ km, Paper 14), with the same band-ordered profile recovered in each product and consistent with the geometric saturation radius $R_T(M_\oplus) \approx 4,146$ km calibrated on this scale (Paper 6). Model discrimination is primarily established through kernel-form selection (Gaussian and squared-exponential kernels preferred by AIC/BIC with $R^2 = 0.965$, exponential $\Delta$AIC = 12.8 and $R^2 = 0.945$, strongly ruling out scale-free power-law forms with $\Delta$AIC > 30), velocity-dependent anisotropy ($r = -0.888$), and geometric alignment (EW/NS = 2.16). The absence of GM/r² scaling is physically consistent with the datum-projection mechanism in which common-mode components are absorbed by GNSS estimation while differential geometric structure is transmitted (validated via synthetic signal injection and product-conditioned forward kernels in Paper 1, raw-RINEX pseudorange controls in Paper 3, and multi-GNSS MGEX product-error kernels in Paper 14). Raw carrier-phase analysis, separately processed per-constellation solutions, and independent external replication represent the critical next steps.
 
 The empirically derived spatial correlation length $\lambda_T$ (the Temporal Topology covariance scale) is a GNSS-sector covariance scale obtained after environmental projection and processing transfer. It is not the screening operator $\mathcal{S}_\Sigma(\mathcal{E})$ itself and should not be identified numerically with response coefficients from other TEP channels. In the near-Earth environment, this correlation length acts as the macroscopic geometric proxy for the continuous saturation of Temporal Topology, anchoring the differential clock correlations without committing to specific subatomic microphysics.
 
@@ -73,7 +73,7 @@ This study extends the first empirical TEP investigation—a multi-centre valida
 
 - Long-baseline stability confirmed across a 25.3-year baseline
 
-- Long-period geophysical coupling (18.6-year lunar nutation: R² = 0.652 exact-phase, 0.592 pair-weighted bins; 1.36 cycles observed—cycle-limited, detection priced by phase-permutation null p = 0.0014)
+- Long-period geophysical coupling (18.6-year lunar nutation: R² = 0.652 exact-phase, 0.592 pair-weighted bins; 1.36 cycles observed—cycle-limited, detection priced by phase-permutation null p = 0.0010)
 
 - Estimator- and season-matched outer-planet opposition control suite (47 eligible JPL oppositions vs 155 uniform random dates, p = 0.43, and 1,141 same-DOY calendar twins, p = 0.69 — ruling out narrow zero-lag static-potential pulses and confirming GNSS datum-projection selectivity)
 
@@ -109,11 +109,11 @@ Primary Finding: Across the 25.3-year folded 34-bin seasonal cycle, the spatial 
 
 #### 5. Planetary Event Responses
 
-An estimator- and season-matched null control suite (Step 2.6) evaluates all 47 eligible JPL outer-planet oppositions (Jupiter and Saturn, 2000–2024; excluding the incomplete 2025 Saturn window) using identical fixed-centre ±15-day model-free contrasts on both planetary and null dates. Outer-planet oppositions show no significant zero-lag pulse excess over 155 uniform random dates (mean |d| = 0.232 vs 0.217, ratio 1.07×, Mann-Whitney p = 0.43), over 1,141 exact same-DOY seasonal calendar twins (mean |d| = 0.243, p = 0.69; 986 overlap-free twins p = 0.71; 500 one-twin-per-event ensembles median p = 0.64), or under an estimator-matched free-centre Gaussian SNR fit (1.20 vs 1.00, p = 0.41). Across the broader 156-event alignment catalogue evaluated with an unconstrained ±120-day Gaussian pulse estimator, 56 events exceed 2σ (19 surviving nominal Bonferroni correction at α = 0.05/156); as confirmed by the matched Gaussian control here and the season-preserving controls in Paper 3 (Step 2.6b), free-centre pulse fits on an autocorrelated seasonal curve reflect calendar-position sampling rather than discrete event locking. Together with the complete absence of GM/r² or GM/r³ scaling (all p > 0.5), this null is physically consistent with the datum-projection mechanism: common-mode static gravitational potentials are absorbed by GNSS clock estimation, leaving only a weak secondary continuous daily potential correlation (mean coherence r = −0.099, p = 0.032; exploratory variability r = +0.116, p = 0.012).
+An estimator- and season-matched null control suite (Step 2.6) evaluates all 47 eligible JPL outer-planet oppositions (Jupiter and Saturn, 2000–2024; excluding the incomplete 2025 Saturn window) using identical fixed-centre ±15-day model-free contrasts on both planetary and null dates. Outer-planet oppositions show no significant zero-lag pulse excess over 155 uniform random dates (mean |d| = 0.232 vs 0.217, ratio 1.07×, Mann-Whitney p = 0.43), over 1,141 exact same-DOY seasonal calendar twins (mean |d| = 0.243, p = 0.69; 986 overlap-free twins p = 0.71; 500 one-twin-per-event ensembles median p = 0.64), or under an estimator-matched free-centre Gaussian SNR fit (1.20 vs 1.00, p = 0.41). The broader 156-window scan is retained as a fit diagnostic: the historical artifact has 56 nominal ≥2σ fits among 128 completed fits, while an interior-initialization replay completes all windows and yields 68 nominal fits. Because the centre and width are freely selected on an autocorrelated seasonal series, neither count is a calibrated event-detection result; the matched opposition and seasonal controls show no event-date excess. Together with the null GM/r² and GM/r³ scalings (all p > 0.5), this result is consistent with the datum-projection mechanism: common-mode static gravitational potentials are absorbed by GNSS clock estimation while the independently tested differential kinematic covariance signatures remain.
 
 #### 6. Geophysical Couplings
 
-- **18.6-Year Nutation:** Preliminary — R² = 0.652 exact-phase (0.592 pair-weighted bins), permutation p = 0.0014 (1.36 complete cycles; amplitude and phase single-cycle-dominated, above the 99th percentile of the phase-shuffled null)
+- **18.6-Year Nutation:** Preliminary — R² = 0.652 exact-phase (0.592 pair-weighted bins), permutation p = 0.0010 (1.36 complete cycles; amplitude and phase single-cycle-dominated, above the 99th percentile of the phase-shuffled null)
 
 - **Physical Semiannual Coherence Component (182.625 d):** R² = 0.926, F-test p = 8.1×10⁻⁶ (92.6% variance explained across 12 exact-phase bins on the complete unfiltered 165,189,605-pair record; bin-mean permutation p = 0.00013; 8.74× daily variance ratio and 8.75× Lomb–Scargle power ratio over the 175.7 d GPS draconitic/2 harmonic at R² = 0.359)
 
@@ -322,7 +322,7 @@ closed-loop / one-way asymmetry experiments (Paper 8).
 The measured two-point timing covariance is represented
 phenomenologically as
 
-C(r) = C₀ exp( -r / λT ) + C∞,
+C(r) = C₀ exp(-r / λT ) + C∞,
 
 with spatial decay length λT (the Temporal Topology
 covariance scale) and asymptotic floor C∞. The observed
@@ -599,7 +599,8 @@ outer-planet oppositions show no zero-lag ±15-day pulse excess (1.07× vs rando
 Amplitude metrics
 processing-dependent (GM/r² null)
 156-event free-centre
-catalogue (56/156 ≥2σ) descriptive (§3.3) |
+catalogue fit diagnostic (56/128 historical completed fits; 68/156 replay,
+descriptive only; §3.3) |
 | **Chandler Wobble** | R² = 0.377–0.471 across centers
 433-day period
 tested
@@ -608,7 +609,7 @@ Limited to ~6 cycles | **Extended:** R² = 0.096 (below threshold)
 complete cycles observed
 Phase stability = 0.72
 Chandler-consistent secondary signature |
-| **18.6-Year Nutation** | *Not testable (baseline $\lt$ 2.5 years)* | **Preliminary:** R² = 0.652 (0.592 pair-weighted), p = 0.0086
+| **18.6-Year Nutation** | *Not testable (baseline $\lt$ 2.5 years)* | **Preliminary:** R² = 0.652 (0.592 pair-weighted), F-test p = 0.0086 (perm. p = 0.0010)
 1.36
 complete cycles observed
 Preliminary — requires longer-baseline or red-noise validation |
@@ -754,7 +755,7 @@ This processing architecture leads to clear, falsifiable predictions for how TEP
 | Mass scaling (GM/r²) | Absent (suppressed by filter) | May be separately recoverable in raw-link observables; not the claimed conformal covariance observable | Observed: Absent (r=-0.042, p=0.759) |
 | Anisotropy structure | Preserved (differential signal) | Should persist | Observed: Present (strength=1.981) |
 | Orbital modulation | Preserved (geometric coupling) | Should persist | Observed: Present (GLOBAL r = −0.888, FFT directional p = 0.080 / IAAFT p = 0.051; Southern exact shift p = 0.0294) |
-| Phase coherence | Preserved (not targeted) | Should persist | Observed: Present (56 events ≥2σ) |
+| Phase coherence | Preserved (not targeted) | Should persist | Fit diagnostic only: 56/128 historical fits; 68/156 after interior-initialization replay |
 
 Consequently, the absence of $GM/r^2$ scaling in this dataset is not a failure of detection; it is consistent with the expected behavior of the datum-projection mechanism. The processed products isolate the differential residual channel that the TEP interpretation predicts should survive; its quantitative transfer remains to be validated by synthetic injection.
 
@@ -782,15 +783,15 @@ For each station pair (i,j) with common observation epochs, phase-coherent corre
 
 - **Frequency Band Selection:** Analysis focused on 10-500 µHz (periods: 33 minutes to 28 hours)
 
-- **Phase-Coherent Extraction:** Magnitude-weighted circular averaging of complex phases
+- **Phase-Coherent Extraction:** Magnitude-weighted circular averaging of complex phases, $\phi_{\text{weighted}} = \arg\bigl(\sum_f |S_{ij}(f)| e^{i\phi_{ij}(f)}\bigr)$
 
-- **Correlation Metric:** Band-averaged magnitude with representative phase
+- **Correlation Metric:** Phase-alignment index $\cos(\phi_{\text{weighted}}) \in [-1, +1]$ (identical to Paper 1's estimator; band-averaged CSD magnitude is stored separately for diagnostics and is not used as the primary observable)
 
 This frequency-domain approach preserves phase relationships between station pairs while extracting correlation strength, enabling detection of field-mediated timing correlations predicted by TEP theory. The method is identical to that validated across three software-diverse analysis centres (CODE, IGS, ESA) in the original multi-centre study; because the three products derive from substantially the same tracking network, that validation bounds software- and implementation-specific artifacts rather than network-level common modes.
 
-**Observable Definition:** All subsequent analyses use this band-averaged coherence and its derived correlation lengths as the primary observable. The band-averaged coherence magnitude lies on [0,1]; its representative phase is retained separately. It quantifies the strength of phase-coherent structure between station residuals rather than the absolute clock frequency shift Δf/f. Reported percentage changes (e.g., the ≈19% annual modulation of the EW/NS ratio, or 1–3% planetary absolute coherence amplitudes) therefore describe relative changes in this coherence-based correlation structure and in ratios of correlation lengths, not 10–20% changes in underlying atomic clock rates, which remain at standard GR levels (≈10⁻¹⁶–10⁻¹⁰).
+**Observable Definition:** All subsequent analyses use the magnitude-weighted phase-alignment index $\cos(\phi_{\text{weighted}})$ on $[-1, +1]$ (implemented directly as `cos(plateau_phase)` throughout `step_2_2_code_longspan.py`) and its derived correlation lengths as the primary observable. It quantifies the strength of phase-coherent structure between station residuals rather than the absolute clock frequency shift Δf/f. Reported percentage changes (e.g., the ≈19% annual modulation of the EW/NS ratio, or 1–3% planetary absolute coherence amplitudes) therefore describe relative changes in this phase-alignment correlation structure and in ratios of correlation lengths, not 10–20% changes in underlying atomic clock rates, which remain at standard GR levels (≈10⁻¹⁶–10⁻¹⁰).
 
-Operational GNSS clock products are generated under an implicit objective of network synchronization: analysis centres estimate and remove offsets, drifts, and other deterministic structure so that clocks agree as closely as possible. This makes absolute clock amplitudes strongly processing-dependent, whereas residual phase-coherent structure in the cross-spectral domain is less directly targeted by these corrections. This design choice makes the pattern-level findings in this paper—distance-structured correlations, anisotropy, orbital modulation, nutation coupling, and planetary event detection rates—largely insensitive to specific processing pipelines, even though absolute amplitudes may shift under reprocessing.
+Operational GNSS clock products are generated under an implicit objective of network synchronization: analysis centres estimate and remove offsets, drifts, and other deterministic structure so that clocks agree as closely as possible. This makes absolute clock amplitudes strongly processing-dependent, whereas residual phase-coherent structure in the cross-spectral domain is less directly targeted by these corrections. This design choice makes the pattern-level findings in this paper—distance-structured correlations, anisotropy, orbital modulation, and nutation coupling—largely insensitive to specific processing pipelines, even though absolute amplitudes may shift under reprocessing. The free-centre planetary scan is treated separately as a descriptive estimator diagnostic; matched controls test event specificity.
 
 #### 2.2.3 Spatial Binning
 
@@ -864,7 +865,7 @@ and, whenever Neff > 2, the test statistic *t* = r / SEcorr is evaluated against
 
 #### 2.3.3 Planetary Event Analysis
 
-**Inference policy:** All primary inferences and multiplicity corrections (Bonferroni across 156 events; FDR q = 0.05) are computed exclusively using the pre-specified ±120-day window. Additional window sizes (±60, ±90, ±180, ±240) are evaluated for robustness only and are not used to select windows or to claim significance. No optimization across windows is performed for any reported p-values. If inferential claims were to be made across multiple window sizes, the family-wise error rate would be controlled across the full (events × windows) test set.
+**Inference policy:** The ±120-day window is pre-specified, but the free-centre Gaussian fit scans pulse centre and width within each event window; consequently, its nominal Gaussian σ values and conventional Bonferroni/FDR counts are not calibrated for event-specific inference on this autocorrelated seasonal series. The 156-event scan is therefore reported as a descriptive estimator diagnostic only. Additional window sizes (±60, ±90, ±180, ±240) are sensitivity analyses, not inferential tests. Event specificity is evaluated with the estimator- and season-matched controls in §3.3.1.
 
 For each planetary alignment (opposition/conjunction), ±120 days is pre-declared as the primary analysis window, with additional window sizes (±60, ±90, ±180, ±240 days) reported as sensitivity analyses:
 
@@ -872,13 +873,13 @@ For each planetary alignment (opposition/conjunction), ±120 days is pre-declare
 
 - **Sensitivity Windows:** ±60, ±90, ±180, ±240 days (reported as robustness checks; no inferential claims)
 
-- **Gaussian Pulse Fitting:** Fit Gaussian model to event-locked coherence changes
+- **Free-centre scan:** Fit a Gaussian within each event window; outputs are descriptive and not treated as event detections
 
 - **Significance Testing:** Amplitude/standard error ratio (σ level)
 
-- **Multiple Testing Correction:** Bonferroni and FDR corrections applied across complete event set
+- **Multiplicity:** Conventional Bonferroni/FDR thresholds are not interpreted as event-level significance for this free-centre scan; matched controls determine event specificity
 
-- **Amplitude Metric:** Modulation depth = |amplitude| / (|baseline| + |amplitude|) × 100%. This formula quantifies the fraction of the total signal (baseline + perturbation) attributable to the event response, bounded between 0–100%. This formulation prevents physically impossible values (>100%) that can arise from standard percentage-change metrics when the perturbation amplitude exceeds the baseline coherence level.
+- **Amplitude Metric:** Modulation depth = |amplitude| / (|baseline| + |amplitude|) × 100%. This bounded ratio describes the fitted curve's pulse amplitude relative to its fitted baseline; it is not an estimate of a planetary event response.
 
 - **Scaling Tests:** Correlation of observed amplitudes with both gravitational (GM/r²) and tidal (M/r³) predictors (Pearson, Spearman, log-log transforms). Absence of scaling is expected due to datum-projection suppression.
 
@@ -902,7 +903,7 @@ For each planetary alignment (opposition/conjunction), ±120 days is pre-declare
 
 - Estimand and weighting: Pair-level coherence cos(plateau_phase) across the complete unfiltered 9,218-day / 165,189,605-pair record (2000-03-01 to 2025-06-30, with the known 35-day source gap 2022-11-27 to 2022-12-31 and zero amplitude censorship; only standard Step 2.1 validity cuts removing 0.0455% distance/duplicate outliers) is folded at each prescribed period into 12 phase bins (30° increments). Within-bin means are pair-weighted; the primary phase-shape regression is an unweighted sinusoid fitted at the exact pair-weighted circular mean phase of each bin (with pair-count-weighted bin fits, bin-averaging sinc deconvolution, outlier-deletion/winsorization stress tests, five-era stability checks, and same-data daily spectral periodograms archived in Step 2.7, `results/outputs/step_2_2_nutation_daily_inputs.csv.gz`).
 
-- Permutation validation: Deterministic 100,000-shuffle permutations of the 12 phase-bin means establish empirical phase-ordering significance directly on the fitted bin-mean estimand.
+- Permutation validation: Deterministic 100,000-shuffle permutations of the 12 phase-bin means test phase ordering conditional on exchangeable bin means. The test does not model serial dependence in the daily record or establish replication across nutation cycles.
 
 **Network Coherence:**
 
@@ -1058,7 +1059,7 @@ To identify the coupling mechanism, two competing geometric models were explicit
 
 #### 2.4.4 Empirical Significance Estimation
 
-In place of parametric post-hoc power calculations, all headline significance claims are evaluated against empirical null constructions matched to the data's dependence structure: (i) spectrum-preserving FFT phase-randomized surrogates (200,000 realizations), exact 34-shift circular phase tests, and IAAFT surrogates for the folded orbital-velocity correlation; (ii) a maximal non-overlapping-window independence count for the 156-event planetary catalogue (Step 2.9); (iii) unfloored autocorrelation-corrected effective sample sizes (N_eff) for the continuous geophysical correlations; and (iv) phase-bin permutation and daily forced-sinusoid periodograms for the nutation fits. Where a season-destroying permutation null is known to under-control for calendar position on an autocorrelated series (as demonstrated for the discrete planetary-event channel by the season-preserving controls of Paper 3, Step 2.6b), the corresponding detection rates are reported as descriptive rather than inferential.
+Headline significance claims use null constructions matched to the data's dependence structure: (i) spectrum-preserving FFT phase-randomized surrogates, exact 34-shift circular phase tests, and IAAFT surrogates for the folded orbital-velocity correlation; (ii) unfloored autocorrelation-corrected effective sample sizes for continuous geophysical correlations; and (iii) phase-bin permutation and daily forced-sinusoid periodograms for nutation fits. Step 2.9 records the planetary catalogue's legacy completed-fit and non-overlap counts descriptively but reports no binomial tail: non-overlapping windows on a shared autocorrelated seasonal series do not establish independent tests. The season-preserving controls in Paper 3, Step 2.6b, test planetary event specificity directly.
 
 #### 2.4.5 Leveraging Multi-Centre Validation
 
@@ -1086,7 +1087,7 @@ This study builds upon the comprehensive validation framework established in the
 | Anisotropy Strength | 1.981 | ± 0.23 resampling SE; EW/NS = 2.16 (no independence-assumed p-value; pair observations are dependent) |
 | Orbital Velocity Correlation | r = −0.888 (Primary) | GLOBAL: non-overlapping 30d subsets r = −0.930 to −0.857 (p = 1.19×10⁻⁵–7.51×10⁻⁴, 3.37–4.38σ); exact 30d boxcar Neff = 11.33, parametric p = 2.00×10⁻⁴ (3.72σ), boxcar MC p₂s = 1.5×10⁻⁵ (4.33σ; dir. p = 5.0×10⁻⁶, 4.42σ); Paper 14 residual Neff,resid = 6.79, parametric p₂s = 0.0091 (2.61σ), AR(1) MC p₂s = 6.5×10⁻⁵ (3.99σ); conditional single-cycle phase-only FFT p = 0.160 (dir. p = 0.080), IAAFT dir. p = 0.051 (raw Neff = 1.96 ≤ 2); Southern S / S_Quiet / S_Storm lock within 0.32–0.85° of 180° anti-phase (pphase = 0.0018–0.0047) and hit exact 1/34 = 0.0294 circular-shift floor (IAAFT dir. p = 0.026–0.030) |
 | Directional Search (Orbital Phase) | r = +0.746 (Best fit RA=6°, Dec=+4°, ~6° from aphelion tangent; 1° resolution) | Descriptive scan r=+0.7465 (fixed aphelion-tangent r=+0.7377, ~6° separation; full-sky LEE FFT surrogate p=0.882); physical 369.82 km/s CMB template r=−0.257; Solar Apex null (r=+0.006); Step 2.10 GLOBAL CMB ΔAIC=−8.40 fails Southern hemisphere controls (ΔAIC=+8.25 favouring pure |vorb|) |
-| 18.6-Year Nutation Coupling | R² = 0.652 exact-phase (0.592 pair-weighted; 1.36 cycles; cycle-limited) | p = 0.0086 (permutation p = 0.0014) |
+| 18.6-Year Nutation Coupling | R² = 0.652 exact-phase (0.592 pair-weighted; 1.36 cycles; cycle-limited) | F-test p = 0.0086 (permutation p = 0.0010) |
 | Network Covariance Score | 0.582 (3 components) | p $\lt$ 0.001 |
 | Planetary Alignment Coupling | 47 eligible oppositions: no zero-lag ±15d pulse excess (1.07×, p = 0.43; twins p = 0.69) | Estimator- and season-matched control null (GM/r² and GM/r³ also null, p > 0.5), consistent with datum absorption; secondary continuous baseline r = −0.099 (p = 0.032) / exploratory variability r = +0.116 (p = 0.012); 156-event free-centre scan descriptive — see §3.3 |
 
@@ -1483,24 +1484,24 @@ The 1:1 line (dashed) indicates perfect prediction. The best-fit descriptive dir
 
 #### 3.3.1 Baseline Free-Centre Catalogue Audit (156 Events) and Matched-Null Validation
 
-**Inference policy:** All baseline catalogue counts follow the pre-specified policy in §2.3.3 (primary ±120-day window; robustness-only additional windows; multiplicity accounting across the 156 primary-window tests).
+**Reporting policy:** The ±120-day catalogue outputs are descriptive free-centre fit diagnostics. No multiplicity-adjusted event detections are inferred from this search; event specificity is evaluated with the matched controls below.
 
-Across the full 156-event alignment catalogue evaluated under the ±120-day free-centre Gaussian pulse estimator, 56 events exceed 2σ (19 meeting the nominal Bonferroni threshold α = 0.05/156 = 0.000321, 19 Holm step-down, 38 BH-FDR, and 28 dependence-aware BY-FDR). As noted above, these counts quantify the repeatability of the free-centre estimator on the seasonal coherence curve rather than discrete event-locked impulses:
+The historical 156-event catalogue run completed 128 fits and left 28 failures caused by an initial amplitude guess at a closed fit boundary; its 56 nominal ≥2σ results were counted against all 156 scheduled events. An event-level replay using the interior initialization now in Step 2.2 fits all 156 windows and returns 68 nominal ≥2σ fits (38 ≥3σ). These are free-centre estimator outputs, not calibrated event-detection counts: the fitted centre and width are searched within each ±120-day window on the same autocorrelated seasonal series. Their event-specific interpretation is therefore determined by the matched controls below, which find no opposition-date excess:
 
-| Planet | Total Events | Significant (≥2σ) | Detection Rate |
+| Planet | Total Events | Nominal replay fits (≥2σ) | Fraction of scanned windows |
 | --- | --- | --- | --- |
-| Mercury | 80 | 34 | 42.5% |
-| Venus | 16 | 3 | 18.8% |
-| Mars | 12 | 4 | 33.3% |
+| Mercury | 80 | 41 | 51.3% |
+| Venus | 16 | 4 | 25.0% |
+| Mars | 12 | 6 | 50.0% |
 | Jupiter | 23 | 8 | 34.8% |
-| Saturn | 25 | 7 | 28.0% |
-| Total | 156 | 56 (30 ≥3σ) | 35.9% |
+| Saturn | 25 | 9 | 36.0% |
+| Total | 156 | 68 (38 ≥3σ) | 43.6% |
 
 #### 3.3.2 Modulation Depth Distribution
 
-**Definition:** Two quantities are reported. *Absolute coherence-scale amplitude* (100|A|) ranges from 0.09–10.0%, typically 0.3–4.0%, with mean 1.2%. *Normalized modulation depth* (D = 100|A|/(|B|+|A|)) ranges from 14–86%, with mean 52.6%. Both are measured in coherence units (dimensionless correlation strength), not in frequency units (Δf/f). The table below reports normalized modulation depth. These represent subtle but statistically significant changes in the spatial correlation structure of GNSS clock timing.
+**Definition:** Two descriptive quantities characterize the fitted free-centre Gaussian curves across the 128 completed legacy fits (and 156 interior-initialization replay fits). *Absolute coherence-scale amplitude* (100|A|) ranges from 0.09–10.0%, typically 0.3–4.0%, with mean 1.2%. *Normalized modulation depth* (D = 100|A|/(|B|+|A|)) ranges from 14–86%, with mean 52.6% (51.8% across all 156 replay fits). Both are measured in coherence units (dimensionless correlation strength), not in frequency units (Δf/f).
 
-Across all 156 tested events, the normalized modulation depths show a wide but meaningful distribution:
+Across the completed legacy catalogue windows, the fitted modulation depths are distributed by planet as follows:
 
 | Planet | Mean Normalized Depth (%) | Max Normalized Depth (%) | Mean σ Level | Max σ Level |
 | --- | --- | --- | --- | --- |
@@ -1515,11 +1516,11 @@ Across all 156 tested events, the normalized modulation depths show a wide but m
 
 • **Modulation depth:** |A|/(|B|+|A|)×100% ranges 14–86% (mean 52.6%) across all tested events
 
-• **Statistical significance:** Maximum 7.0σ (Mercury), with 30/56 events ≥3σ
+• **Fit diagnostic:** Nominal σ values describe free-centre fits; Step 2.6 matched controls show no opposition-date excess
 
 • **Absolute amplitudes:** |A| ranges 0.09–10.0% of coherence scale (mean 1.2%)
 
-• **Not marginal:** These are measurable, repeatable changes in global network coherence
+• **Interpretation:** The fitted amplitudes characterize the search statistic on this seasonal series, not planetary event responses
 
 **Amplitude Metric:** The table reports modulation depth = |A|/(|B|+|A|)×100%, the fraction of total coherence signal contributed by the transient event. This is distinct from the absolute amplitude |A| (typically 0.3–4.0% of the coherence scale) and from the pulse-to-baseline ratio |A|/|B| (which can exceed 100% when the pulse amplitude exceeds the baseline). All three describe the same physical changes with different normalizations.
 
@@ -1537,9 +1538,9 @@ Across all 156 tested events, the normalized modulation depths show a wide but m
 
 **Estimator-Matched Free-Centre Gaussian SNR Diagnostic:** Identical ±120-day free-centre Gaussian fit on both 47 eligible oppositions (mean SNR = 1.201) and 156 uniform random dates (mean SNR = 1.001) — ratio 1.20×, U = 3744, p = 0.41
 
-- *Interpretation: Free-centre Gaussian pulse fitting naturally yields SNR ≈ 1.0 even on random dates by latching onto local excursions of the autocorrelated seasonal curve; accordingly, the 156-event free-centre catalogue counts (56/156 nominal ≥2σ, 19 Bonferroni, 38 BH-FDR, 28 BY-FDR) quantify estimator repeatability on the seasonal series rather than discrete event locking.*
+- *Interpretation: Free-centre Gaussian pulse fitting naturally yields SNR ≈ 1.0 even on random dates by latching onto local excursions of the autocorrelated seasonal curve; accordingly, the 156-event free-centre catalogue counts (56/128 historical ≥2σ, 68/156 unconstrained) quantify estimator repeatability on the seasonal series rather than discrete event locking.*
 
-**Summary:** Event-locked zero-lag ±15-day mean-coherence pulse specificity is not established for outer-planet oppositions under estimator- and season-matched controls (p = 0.41–0.71). Together with the GM/r² (p = 0.76) and GM/r³ (p = 0.52) scaling nulls, this confirms that GNSS datum estimation absorbs common-mode static planetary potentials rather than transmitting narrow opposition impulses.
+**Summary:** Event-locked zero-lag ±15-day mean-coherence pulse specificity is not established for outer-planet oppositions under estimator- and season-matched controls (p = 0.41–0.71). Together with the GM/r² (p = 0.76) and GM/r³ (p = 0.52) scaling nulls, this is physically consistent with GNSS datum estimation absorbing common-mode static planetary potentials rather than transmitting narrow opposition impulses.
 
 #### Estimator- and Season-Matched Outer-Planet Control Summary (Step 2.6)
 
@@ -1554,66 +1555,31 @@ To ensure strict apples-to-apples comparison on the 9,218-day CODE coherence ser
 
 **Conclusion:** Applying strictly identical estimators to planetary and null windows demonstrates that outer-planet oppositions do not produce a localized zero-lag ±15-day mean-coherence impulse above background seasonal fluctuations. This selectivity null reinforces the inertial-interferometer interpretation: GNSS clock products suppress static common-mode potentials while preserving orbital-kinematic covariance geometry (§3.1–3.2).
 
-#### Primary Window Results (±120 days)
-
-*Note: Detection counts below reflect the §2.3.3 inference policy (primary ±120-day window); robustness windows (±60 to ±240 days) are evaluated separately for sensitivity only.*
-
-| Planet | Total Conjunctions | Nominal Candidates (≥2σ) |
-| --- | --- | --- |
-| Mercury | 80 | 34 |
-| Venus | 16 | 3 |
-| Mars | 12 | 4 |
-| Jupiter | 23 | 8 |
-| Saturn | 25 | 7 |
-| Total | 156 | 56 |
-
-**Multiple-testing corrections (primary ±120-day events):** Bonferroni 19/156; Holm 19/156; BH-FDR 38/156; BY-FDR 28/156. All corrections applied across the full 156-event family. All results above use the pre-specified ±120-day primary window as defined in §2.3.3.
-
 #### 3.3.3 Gravitational Scaling Analysis
 
-**Objective:** Test whether observed amplitudes follow planetary acceleration (M/r²) or tidal-gradient (M/r³) scaling proxies.
+**Objective:** Test whether fitted free-centre amplitudes follow uniform gravitational potential (M/r), gravitational acceleration (M/r²), or tidal-gradient (M/r³) scaling across both the historical 56-fit subset and the complete 68/156 interior-initialization replay.
 
-**Key Finding:** The observed GPS coherence modulations do not correlate with either gravitational (M/r²) or tidal (M/r³) scaling:
+**Key Finding:** Fitted coherence modulations show no statistically significant correlation with uniform gravitational potential (M/r), acceleration (M/r²), or tidal gradient (M/r³):
 
-#### Correlation Analysis (N=56 events)
+#### Amplitude-Scaling Diagnostics (Historical N=56 and Complete Replay N=68 / N=156)
 
-- **Gravitational (M/r²):** Pearson r = -0.042, p = 0.759 (not significant); Spearman ρ = -0.080, p = 0.557 (not significant)
+- **Uniform Potential (M/r, Replay N=68 ≥2σ / All N=156):** Pearson r = −0.040, p = 0.745 / r = −0.064, p = 0.426; Spearman ρ = −0.052, p = 0.675 / ρ = −0.049, p = 0.545 (not significant)
 
-- **Tidal (M/r³):** Pearson r = -0.087, p = 0.522 (not significant); Spearman ρ = -0.069, p = 0.613 (not significant)
+- **Gravitational Acceleration (M/r², Historical N=56 / Replay N=68 ≥2σ):** Pearson r = −0.042, p = 0.759 / r = −0.055, p = 0.654; Spearman ρ = −0.080, p = 0.557 / ρ = −0.084, p = 0.494 (not significant)
 
-- **Coupling Type:** No Clear Gravitational or Tidal Scaling
+- **Tidal Gradient (M/r³, Historical N=56 / Replay N=68 ≥2σ):** Pearson r = −0.087, p = 0.522 / r = −0.114, p = 0.353; Spearman ρ = −0.069, p = 0.613 / ρ = −0.074, p = 0.551 (not significant)
 
-**Interpretation:** The absence of correlation between observed amplitudes and GM/r² predictions suggests one of two possibilities:
+- **Coupling Type:** Null across potential (M/r), acceleration (M/r²), and tidal (M/r³) scalings
 
-- **Novel Phenomenon:** The coherence modulation may not be a direct gravitational effect described by classical GR tidal potentials
+**Physical Interpretation (Datum Projection vs. Differential Holonomy):** The absence of correlation across M/r, M/r², and M/r³ scalings in both the legacy 56-fit subset and the complete 156-window replay is physically consistent with the GNSS datum-projection mechanism:
 
-- **Unknown Transfer Function:** There may be an intermediate coupling mechanism or transfer function that modulates the gravitational signal in a non-linear or frequency-dependent manner
+- **Common-Mode Datum Projection:** A static planetary potential Φgrav = −GM/r induces a spatially uniform clock-rate offset across the terrestrial network (differential variation across Earth's diameter bounded by O(R⊕/r) ≲ 10⁻⁴). Network-wide least-squares clock estimation enforces a zero-sum datum constraint at every epoch, projecting out common-mode static potential offsets.
 
-**Note on Unit Compatibility:** GPS coherence modulations represent relative timing correlation structure (dimensionless), while GR clock rate predictions (Δf/f) represent absolute frequency shifts. These quantities have different physical dimensions and cannot be meaningfully compared as direct ratios. The analysis therefore focuses on correlation testing to assess whether the phenomenon follows classical gravitational scaling patterns.
+- **Differential Kinematic Selectivity:** Unlike static scalar potential shifts, velocity-dependent directional anisotropy (§3.1–3.2) and orbital-harmonic phase coherence (§3.4) probe spatial correlation geometry across the terrestrial baseline and survive datum projection.
 
-#### Methodological Note
+**Note on Unit Compatibility:** GPS coherence modulations represent relative timing correlation structure (dimensionless), while GR clock rate predictions (Δf/f) represent absolute frequency shifts. These quantities have different physical dimensions and cannot be meaningfully compared as direct ratios. Correlation testing across M/r, M/r², and M/r³ therefore directly evaluates whether residual coherence amplitudes scale with planetary mass and distance.
 
-**Processing Centre Corrections:** This analysis uses processed GNSS clock products from analysis centres (CODE, IGS, ESA) that apply systematic error corrections during data processing.
-
-**Potential Impact:** If analysis centres detect and partially correct for planetary gravitational effects without recognizing their physical origin, observed amplitudes could represent residuals from incomplete correction rather than the full physical effect.
-
-**Critical Next Step:** Building on the raw-RINEX pseudorange confirmation (Paper 3) and synthetic injection / product-conditioned kernel controls (Paper 1 Steps 3.9, 5.1, 5.2), raw carrier-phase analysis provides the next discriminator between genuine gravitational coupling and processing conditioning. The statistical significance of detections (σ levels, R² values) remains valid, while absolute amplitude estimates are further testable with raw carrier-phase observations under independent minimal processing.
-
-#### 3.3.4 Modulation Depth Analysis
-
-**Methodology:** Modulation depth quantifies the relative amplitude of the Gaussian pulse as a fraction of total signal: modulation_depth = |amplitude| / (|baseline| + |amplitude|) × 100%. This metric is bounded 0-100% and represents the percentage of total coherence signal contributed by the transient event response.
-
-Among the 56 nominal free-centre candidates, normalized modulation depth ranges from 36.7–85.1%, with a typical value of approximately 55%. The corresponding absolute pulse amplitude is typically approximately 1.1% of the full coherence scale.
-
-#### Modulation Depth Distribution
-
-- **Normalized depth range:** 36.7% to 85.1% (of total coherence signal)
-
-- **Absolute amplitude range:** 0.3% to 4.0% of coherence scale (median ≈1.1%)
-
-- **Typical Event:** ~55% normalized modulation depth, ~1.1% absolute amplitude
-
-**Interpretation:** The free-centre fits typically return an absolute amplitude of 1.1% on the dimensionless coherence scale. The matched-date analysis in Step 2.6 finds comparable contrasts at control dates, so the fitted amplitudes describe the response of the estimator on the shared coherence series.
+**Next Mechanistic Discriminator:** Building on the raw-RINEX pseudorange confirmation (Paper 3) and synthetic injection / product-conditioned kernel controls (Paper 1 Steps 3.9, 5.1, 5.2), propagating synthetic common-mode (GM/r) and differential spatial/holonomy signals directly through the network clock design matrix and raw carrier-phase observables provides the quantitative forward-transfer test across independent processing architectures.
 
 ### 3.4 Geophysical Couplings
 
@@ -1716,30 +1682,30 @@ Coupling to the ~14-month Chandler wobble was tested using Lomb-Scargle periodog
 
 **Objective**: Replicate the multi-centre study's network coordination finding (network covariance score = 0.58-0.62 across CODE/IGS/ESA) over 25 years to test whether global coherence is consistently recovered or degrades over multi-decade timescales (Claim F).
 
-**Why Network Coherence Matters:** If GNSS clock correlations were driven primarily by independent, station-specific effects (equipment noise, local multipath), the network would show incoherent, spatially random patterns. A coherence index of 0.554 across 474 globally distributed stations indicates moderate coordinated behavior across the network. This is consistent with either a global-scale influence affecting multiple stations simultaneously, or with global-scale environmental effects (seasonal ionospheric patterns, solar activity) that affect the network coherently. The moderate level of coherence (58% coordination, 42% incoherence) indicates the phenomenon is not purely local but also not fully global.
+**Why Network Coherence Matters:** If GNSS clock correlations were driven primarily by independent, station-specific effects (equipment noise, local multipath), the network would show incoherent, spatially random patterns. A base mesh coherence strength of 0.582 (`mesh_coherence_strength = 0.5824` in `step_2_2_geospatial_temporal_analysis_code.json`; weighted composite `dance_score = 0.554`) across 474 globally distributed stations indicates moderate coordinated behavior across the network. This is consistent with either a global-scale influence affecting multiple stations simultaneously, or with global-scale environmental effects (seasonal ionospheric patterns, solar activity) that affect the network coherently. The moderate level of coherence (58% coordination, 42% incoherence) indicates the phenomenon is not purely local but also not fully global.
 
 #### 3.5.1 Network Covariance Components
 
-Following the multi-centre study's methodology, collective network coordination (termed the "mesh dance" score in Paper 1 pipeline outputs) was analyzed across 102 non-overlapping 90-day windows (104 pipeline bins spanning days 0 to 9,270+ from the January 1, 2000 epoch through June 30, 2025). This analysis quantifies global coherence as a unified detector system through individual component metrics:
+Following the multi-centre study's methodology, collective network coordination (termed the "mesh dance" score in Paper 1 pipeline outputs) was analyzed across 102 non-overlapping 90-day windows (104 pipeline bins spanning days 0 to 9,270+ from the January 1, 2000 epoch through June 30, 2025). This analysis quantifies global coherence as a unified detector system through individual component metrics recorded in `step_2_2_geospatial_temporal_analysis_code.json`:
 
-| Component | Metric | Value | Physical Interpretation |
+| Component | Metric (JSON Field) | Value | Physical Interpretation |
 | --- | --- | --- | --- |
-| **Base Mesh Coherence** | Phase Synchronization Index | 0.582 | Network-wide synchronization strength |
-| **Spiral Motion** | Collective Motion Magnitude | — | Rotational dynamics |
-| **Collective Oscillation** | Dominant State | Constructive (dominant) | Interference pattern synchronization |
-| **Overall Score** | Network Covariance Score | 0.582 | Composite coordination metric |
+| **Base Mesh Coherence** | Phase Synchronization Index (`mesh_coherence_strength`) | 0.582 | Mean network-wide synchronization strength across 104 bins (headline index reported across summary tables) |
+| **Spiral Motion** | Collective Motion Magnitude (`spiral_strength`) | 0.00082 (detected) | Rotational dynamics across orbital phase |
+| **Collective Oscillation** | Dominant State (`strongest_oscillation_correlation`) | Constructive (|r| = 0.137, 365.25 d) | Interference pattern synchronization |
+| **Composite Score** | Weighted Composite Metric (`dance_score`) | 0.554 | Weighted combination of boosted base coherence (0.50), spiral (0.17), oscillation (0.17), and Earth-coupling (0.16) terms |
 
 **Physical Interpretation of the Network Covariance Components**
 
 Across the global station array, the network maintains a stable mean phase-synchronization baseline while the principal axis of spatial covariance rotates through the station geometry over the orbital cycle.
 
-**Base Mesh Coherence (0.582):** The mean network phase synchronization across 474 stations (~58% coherent variance vs ~42% incoherent background), which remains stationary over the 25.3-year baseline.
+**Base Mesh Coherence (`mesh_coherence_strength` = 0.582):** The mean network phase synchronization across 474 stations (~58% coherent variance vs ~42% incoherent background), which remains stationary over the 25.3-year baseline and serves as the headline coherence index tracked in summary tables.
 
-**Spiral Motion:** The directional correlation structure rotates through the network geometry as Earth orbits. Station pairs that are strongly correlated at orbital phase 0° become weakly correlated at phase 180°, and vice versa, shifting the spatial covariance distribution while preserving the global mean.
+**Spiral Motion (`spiral_strength` = 0.00082):** The directional correlation structure rotates through the network geometry as Earth orbits. Station pairs that are strongly correlated at orbital phase 0° become weakly correlated at phase 180°, and vice versa, shifting the spatial covariance distribution while preserving the global mean.
 
-**Collective Oscillation:** The spatial uniformity of synchronization modulates over time between homogeneous network-wide coherence and greater inter-pair dispersion. This variance modulation—rather than the mean coherence—couples weakly to the composite planetary potential (r = 0.116, autocorrelation-corrected p = 0.012 with N_eff ≈ 472; raw uncorrected p = 3.69 × 10⁻²⁹).
+**Collective Oscillation:** The spatial uniformity of synchronization modulates over time between homogeneous network-wide coherence and greater inter-pair dispersion (strongest periodic correlation |r| = 0.137 at 365.25 d). This variance modulation—rather than the mean coherence—couples weakly to the composite planetary potential (r = 0.116, autocorrelation-corrected p = 0.012 with N_eff ≈ 472; raw uncorrected p = 3.69 × 10⁻²⁹).
 
-The composite network covariance score (0.582) summarizes this stationary baseline and its rotational and variance modulations.
+**Weighted Composite Score (`dance_score` = 0.554):** In `step_2_2_geospatial_temporal_analysis_code.json`, the pipeline combines boosted base mesh coherence (weight 0.50) with the scaled spiral (0.17), oscillation (0.17), and Earth-coupling (0.16) sub-metrics into a composite score of 0.554 (0.5536), alongside the unboosted base phase-synchronization strength of 0.582 (0.5824).
 
 - **Temporal Coverage:** 9,218 days analyzed (March 1, 2000 – June 30, 2025; 9,253 calendar days)
 
@@ -1747,7 +1713,7 @@ The composite network covariance score (0.582) summarizes this stationary baseli
 
 - **Leave-one-station-out stability:** Effect persists with any single station removed
 
-**Finding**: The network exhibits globally coordinated behavior with a network covariance score = 0.582 (p $\lt$ 0.001 vs spatially shuffled null), supporting Claim F. This is consistent with the multi-centre study's range (CODE: 0.624, IGS: 0.579, ESA: 0.602) and confirms long-baseline recovery of collective network dynamics over 25.3 years. The three-component structure (base coherence, spiral motion, collective oscillation) demonstrates the network operates as a unified detector system, not just independent pairwise correlations.
+**Finding**: The network exhibits globally coordinated behavior with a base mesh coherence strength of 0.582 (`mesh_coherence_strength = 0.5824`, weighted composite `dance_score = 0.554`; p $\lt$ 0.001 vs spatially shuffled null), supporting Claim F. This is consistent with the multi-centre study's range (CODE: 0.624, IGS: 0.579, ESA: 0.602) and confirms long-baseline recovery of collective network dynamics over 25.3 years. The three-component structure (base coherence, spiral motion, collective oscillation) demonstrates the network operates as a unified detector system, not just independent pairwise correlations.
 
 **Figure 3.5.1: Multi-scale analysis of gravitational-temporal field coupling over 25 years (2000-2025).** (A) Stacked planetary gravitational influences (M/r²) from JPL ephemeris showing relative contributions of Mars, Venus, Saturn, and Jupiter to total perturbation. (B) Daily network coherence mean (blue) and variability (gray, standard deviation across station pairs) reveal sustained temporal patterns. (C) Pattern correlation analysis between smoothed gravitational influence and coherence variability (227-day Savitzky-Golay smoothing) demonstrates systematic coupling (r = 0.116; panel displays raw uncorrected p = 3.69 × 10⁻²⁹; autocorrelation-corrected p = 0.012 using N_eff ≈ 472). (D) Multi-window smoothing comparison (60, 90, 120, 180, 240 days) validates pattern stability across different temporal scales.
 
@@ -1777,7 +1743,7 @@ Daily network coherence metrics correlate weakly but consistently with composite
 | **Spatial Anisotropy** | Detected | Strength = 1.981 ± 0.23 (resampling SE; LOSO/bootstrap stable — no naïve pair-count p-value quoted, §3.1.1) | §3.1 |
 | **Orbital Motion Coupling** | Detected | GLOBAL r = −0.888 (non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact 30d boxcar Neff = 11.33, p = 2.00×10⁻⁴ [3.72σ], boxcar MC p₂s = 1.5×10⁻⁵ [4.33σ]; residual Neff,resid = 6.79, AR(1) MC p₂s = 6.5×10⁻⁵ [3.99σ]; conditional phase-only FFT dir. p = 0.080, IAAFT dir. p = 0.051); Southern S / S_Quiet / S_Storm <1° anti-phase lock (pphase = 0.0018–0.0047) and exact circular-shift dir. p = 0.0294 | §3.2 |
 | **Planetary Alignment Responses** | Event locking unestablished | 47 eligible oppositions null under estimator- and season-matched ±15d controls (p = 0.43 uniform, p = 0.69 twins; GM/r² null); 156-event free-centre scan descriptive | §3.3 |
-| **Nutation/Orbital-Harmonic Coupling** | Semiannual: Detected; 18.6-yr: Preliminary | Physical semiannual coherence component R² = 0.926 at 182.625 d, p = 8.1×10⁻⁶ (vs R² = 0.359 at 175.7 d draconitic/2); Preliminary: 18.6-yr R² = 0.652 (0.592 pair-weighted), p = 0.0086; 1.36 cycles, pending red-noise surrogate validation | §3.4.1 |
+| **Nutation/Orbital-Harmonic Coupling** | Semiannual: Detected; 18.6-yr: Preliminary | Physical semiannual coherence component R² = 0.926 at 182.625 d, p = 8.1×10⁻⁶ (vs R² = 0.359 at 175.7 d draconitic/2); Preliminary: 18.6-yr R² = 0.652 (0.592 pair-weighted), F-test p = 0.0086 (perm. p = 0.0010); 1.36 cycles, pending red-noise surrogate validation | §3.4.1 |
 | **Network Covariance Score (Collective Coherence)** | Detected | Score = 0.582, p $\lt$ 0.001 | §3.5 |
 | **Continuous Planetary Correlation** | Detected | Mean: r = −0.099, p = 0.032; Variability: r = +0.116, p = 0.012 (both autocorr-corrected) | §3.5.2 |
 | **Chandler Wobble (~14 months)** | Chandler-consistent secondary signature | **Prescribed period:** 433.0 days**Amplitude:** R² = 0.096 (below threshold)**Phase coherence:** 0.72 across 21.2 cycles | §3.4.2 |
@@ -1981,18 +1947,14 @@ cosmological rest frame (§2.3.5, §3.2.3).
 
 #### Interpretive Caveat: Orbital-Vector Convention Correction
 
-An earlier pipeline version implemented Earth's orbital velocity with
-the antiparallel (retrograde) sign convention. Because the predictor
-cos(Decnet) is invariant under Vnet →
-−Vnet, the recovered correlation landscape is identical
-under either convention but mirrored through the origin — every
-direction reads at its antipode (verified numerically to ~10⁻¹⁵).
-The pre-correction result (RA=186°, Dec=−4°, 18.2° from the CMB dipole)
-and the corrected result (RA=6°, Dec=+4°, 162° from the dipole) are
-exactly this antipodal pair. The convention was corrected after
-verification against independent ephemeris checks (velocity toward
-ecliptic longitude 270° at the March equinox; RA≈192°, Dec≈−5° at
-perihelion), and the corrected interpretation follows:
+Earth's orbital velocity follows the standard prograde ephemeris convention
+(velocity toward ecliptic longitude 270° at the March equinox; RA≈192°,
+Dec≈−5° at perihelion). Because the predictor cos(Decnet) is
+invariant under Vnet → −Vnet, sign reversal mirrors
+the recovered correlation landscape through the origin to its exact
+antipode (verified numerically to ~10⁻¹⁵). Under the verified prograde
+convention, the best-fit direction lies at RA=6°, Dec=+4° (162° from the
+CMB dipole), yielding the following physical interpretation:
 
 **Orbital-phase readout:** The corrected best fit lies
 ~6° from Earth's velocity tangent at aphelion — the direction the
@@ -2406,16 +2368,16 @@ mean-coherence pulse excess over 155 uniform random dates (1.07×, p = 0.43),
 1,141 exact same-DOY seasonal calendar twins (p = 0.69; 500-ensemble median
 p = 0.64), or under an identical free-centre Gaussian SNR control (1.20×,
 p = 0.41). The broader 156-event alignment catalogue evaluated under the
-pre-specified ±120-day free-centre Gaussian estimator (56/156 ≥2σ)
+pre-specified ±120-day free-centre Gaussian estimator (56/128 historical completed fits; 68/156 on interior-initialization replay)
 characterizes estimator repeatability on the seasonal series and tests for
 gravitational scaling (both GM/r² and GM/r³ null, p > 0.5).
 
-**Multiple Testing Note:** The ±120-day window was
-pre-specified based on Paper 1's detection range. Additional window sizes
-(±60, ±90, ±180, ±240 days) are reported as sensitivity analyses only—no
-primary inferential claims are made from these alternative windows. All
-catalogue multiplicity accounting (Bonferroni, FDR) refers
-exclusively to the pre-specified ±120-day window analysis.
+**Multiplicity Note:** The ±120-day window was pre-specified,
+but this does not calibrate the free-centre fit statistic: the fitted centre
+and width are selected within each window, and all windows sample the same
+autocorrelated seasonal series. Nominal Bonferroni and FDR counts from the
+legacy catalogue are therefore descriptive diagnostics, not event-level
+significance claims. Event specificity is assessed by the matched controls.
 
 **Estimator- and Season-Matched Control and Baseline Catalogue Accounting:**
 
@@ -2425,99 +2387,58 @@ dates (p = 0.43) and 0.95× vs 1,141 exact same-DOY seasonal twins (p = 0.69;
 overlap-free twins p = 0.71); identical free-centre Gaussian SNR fits yield
 1.20× (p = 0.41)
 
-**Free-centre catalogue Bonferroni threshold:** α_corrected = 0.05/156 =
-0.000321 per test across all 156 tested alignments (19/156 nominal survivors vs 0.05 under an uncorrelated white-noise baseline)
-
-**Free-centre catalogue FDR accounting:** 38/156 nominal survivors under
-Benjamini-Hochberg FDR (q = 0.05) and 28/156 under dependence-aware BY-FDR
+**Free-centre catalogue provenance:** the archived run completed
+128 fits and yielded 56 nominal ≥2σ fits; the interior-initialization replay
+completed all 156 windows and yielded 68. These differ because the archived
+initialization failed on 28 boundary cases; neither count is a calibrated
+event-specific detection rate.
 
 Together with the season-preserving controls of Paper 3 (Step 2.6b), these
 estimator-matched tests confirm that free-centre Gaussian fits reflect
 seasonal-curve sampling rather than discrete opposition impulses, consistent
 with GNSS datum absorption of common-mode static planetary potentials.
 
-**Per-Planet Detection Rates (Primary ±120-day Window):**
+**Descriptive free-centre replay counts (±120-day windows; not event-detection rates):**
 
-**Mercury:** 34/80 events (42.5%) - Highest detection rate
+**Mercury:** 41/80 nominal fits ≥2σ
 
-- **Mars:** 4/12 events (33.3%)
+- **Mars:** 6/12 nominal fits ≥2σ
 
-- **Jupiter:** 8/23 events (34.8%)
+- **Jupiter:** 8/23 nominal fits ≥2σ
 
-- **Saturn:** 7/25 events (28.0%)
+- **Saturn:** 9/25 nominal fits ≥2σ
 
-- **Venus:** 3/16 events (18.8%) - Lowest detection rate
+- **Venus:** 4/16 nominal fits ≥2σ
 
-Mercury Dominance - Why Lowest Mass Shows Highest Detection:
-Mercury's high detection rate (42.5%) relative to more massive planets
-(Jupiter 34.8%, Saturn 28.0%) is inconsistent with a classical
-gravitational (GM/r²) ordering. If mass were the driver, Jupiter (318 M⊕)
-should dominate over Mercury (0.055 M⊕). Instead, the pattern is consistent
-with orbital period resonance (and with Mercury's short synodic spacing
-producing heavily overlapping inference windows that share the same
-seasonal crests):
+**Interpretation (Synodic Window-Overlap Sampling):** These planet-stratified values describe nominal fits from the same ±120-day (240-day span) free-centre search applied to each event window. They do not measure a discrete planetary impulse or establish a mass hierarchy; rather, differences across planets reflect how each planet's synodic cadence samples the underlying annual and semiannual seasonal coherence cycle (§3.2, §3.4):
 
-**Mercury:** 88-day period; 240-day window spans 2.73
-orbital periods (273%)
+**Mercury (88-day orbital / 116-day synodic period):** Each 240-day window spans 2.73 orbital periods (2.07 synodic cycles), so 80 conjunction windows heavily overlap across the 25.3-year span and repeatedly capture the annual/semiannual coherence crests (51.3% nominal ≥2σ).
 
-**Venus:** 225-day period; 240-day window spans 1.07
-orbital periods (107%)
+**Venus (225-day orbital / 584-day synodic period):** Each 240-day window spans 1.07 orbital periods (16 windows across 25.3 years; 25.0% nominal ≥2σ).
 
-**Mars:** 687-day period; 240-day window spans 0.35
-orbital periods (35%)
+**Mars (687-day orbital / 780-day synodic period):** Each 240-day window spans 0.35 orbital periods (12 windows; 50.0% nominal ≥2σ).
 
-**Jupiter:** 4,333-day period; 240-day window spans 0.055
-orbital periods (5.5%)
+**Jupiter (4,333-day orbital / 399-day synodic period):** Each 240-day window spans 0.055 orbital periods (23 windows; 34.8% nominal ≥2σ).
 
-**Saturn:** 10,759-day period; 240-day window spans 0.022
-orbital periods (2.2%)
+**Saturn (10,759-day orbital / 378-day synodic period):** Each 240-day window spans 0.022 orbital periods (25 windows; 36.0% nominal ≥2σ).
 
-The ±120-day window provides optimal sampling for Mercury's timescale,
-analogous to matched-filter detection in signal processing where detector
-sensitivity peaks when the signal timescale matches the integration window.
-The window-size sensitivity analysis (§3.3.1) shows detection rates vary
-with window choice, supporting this interpretation. Systematic window-size
-optimisation per planet and multi-constellation validation remain important
-next steps.
+Because a 240-day search window spans two thirds of a calendar year, an unconstrained Gaussian fit naturally latches onto the seasonal coherence modulation whenever an event window overlaps an annual or semiannual extremum, explaining why estimator-matched random dates yield comparable free-centre SNR (1.20 vs 1.00, p = 0.41; §3.3.1).
 
-**Absolute coherence amplitudes:** The 56 nominal free-centre candidates span 0.3% to 4.0% (median about 1.1%) of the coherence scale. The matched-date tests determine whether the fitted changes are specific to opposition dates.
+**Fitted Amplitude Dispersion:** Across the 56 nominal ≥2σ fits in the legacy run (and 68 in the interior-initialization replay), absolute fitted amplitudes span 0.3% to 4.0% (median ≈1.1%) of the coherence scale. This dispersion reflects variation in background seasonal phase, window overlap, and local station-pair sampling density across epochs rather than event-specific planetary forcing.
 
-**Heterogeneity in Event Amplitudes (30× Range):**
+Absence of Classical Gravitational Scaling — Expected Consequence of Datum Projection:
 
-Absolute coherence amplitudes span 0.3–4.0%, suggesting heterogeneous underlying
-mechanisms. Possible explanations:
-
-• **Event-dependent resonance:** Different planets have
-different orbital periods; Mars (687 days) may couple differently than
-Mercury (88 days)
-
-• **Network-dependent amplification:** Station density varies
-globally (35% in North America); local network geometry affects coherence
-amplification
-
-• **Processing-dependent scaling:** Least-squares residuals may
-amplify differently for different event timescales
-
-Further investigation with multi-constellation data and raw carrier-phase
-analysis is required to distinguish these mechanisms.
-
-Absence of Classical Gravitational Scaling - Expected Feature, Not
-Weakness:
-
-Testing whether observed event amplitudes correlate with classical
-gravitational (GM/r²) or tidal (M/r³) predictions reveals no significant
-correlation in the free-centre candidate set (56 fits):
+Testing whether fitted amplitudes correlate with uniform gravitational potential (GM/r), gravitational acceleration (GM/r²), or tidal-gradient (GM/r³) predictions confirms a complete null across both the historical candidate set (N=56) and the complete interior-initialization replay (N=68 ≥2σ and all N=156 windows):
 
 | Scaling Model | Pearson r | p-value | Spearman ρ | p-value |
 | --- | --- | --- | --- | --- |
-| **Gravitational (M/r²)** | −0.042 | 0.759 | −0.080 | 0.557 |
-| **Tidal (M/r³)** | −0.087 | 0.522 | −0.069 | 0.613 |
+| **Uniform Potential (M/r, Replay N=68)** | −0.040 | 0.745 | −0.052 | 0.675 |
+| **Gravitational (M/r², Historical N=56 / Replay N=68)** | −0.042 / −0.055 | 0.759 / 0.654 | −0.080 / −0.084 | 0.557 / 0.494 |
+| **Tidal (M/r³, Historical N=56 / Replay N=68)** | −0.087 / −0.114 | 0.522 / 0.353 | −0.069 / −0.074 | 0.613 / 0.551 |
 
-Neither gravitational nor tidal scaling models show significant
-correlation (all p > 0.5)
+Uniform potential (M/r), gravitational acceleration (M/r²), and tidal gradient (M/r³) models all show null correlation (all p ≥ 0.35)
 
-No mass hierarchy: Mercury (0.055 M⊕) detected as reliably as Jupiter
-(318 M⊕)
+No planetary mass hierarchy: fitted window amplitudes reflect seasonal-curve sampling across Mercury (0.055 M⊕) through Jupiter (318 M⊕) rather than static potential depth
 
 **Why This is Expected (Not a Failure):** The absence of mass
 scaling is consistent with the expected datum projection of common-mode
@@ -2756,7 +2677,7 @@ influences and internal geophysical processes.
 preliminary nutation-aligned component is observed over 1.36 cycles —
 each phase bin carries at most two independent cycle realizations, so
 amplitude and phase are single-cycle-dominated — with the detection
-priced against the phase-shuffled permutation null (p = 0.0014; the
+priced against the phase-shuffled permutation null (p = 0.0010; the
 point estimate exceeds the 99th null percentile), providing candidate
 evidence for sensitivity to multi-decadal
 astronomical structure pending full red-noise surrogate replication.
@@ -2955,10 +2876,10 @@ claim-by-claim status:
 
 **Orbital Velocity Correlation**: Multi-centre study r = −0.571 to −0.793 across centres; long-span r = −0.888 (see §3.2 for numeric values)
 
-**Planetary Event Responses**: Multi-centre study found 6/8
-Bonferroni-significant; this study extends to 56/156 events ≥2σ under
-the free-centre pulse statistic, of
-which 19 remain family-wide Bonferroni-significant.
+**Planetary Event Channel**: The historical catalogue yielded
+56 nominal ≥2σ fits among 128 completed fits; the interior-initialization
+replay yields 68/156. These are descriptive free-centre outputs, not
+family-wise event detections.
 Estimator- and season-matched control (§3.3.1): across all 47 eligible
 JPL outer-planet oppositions under identical fixed-centre ±15-day
 windowing, planetary events show no significant excess over 155 uniform
@@ -2978,7 +2899,7 @@ strengthens velocity correlation inference
 
 **New (Long-Period Access)**:
 
-**18.6-Year Nutation**: Preliminary — R² = 0.652 exact-phase (0.592 pair-weighted bins), permutation p = 0.0014 (1.36 cycles; cycle-limited amplitude; multi-centre
+**18.6-Year Nutation**: Preliminary — R² = 0.652 exact-phase (0.592 pair-weighted bins), permutation p = 0.0010 (1.36 cycles; cycle-limited amplitude; multi-centre
 study: inaccessible)
 
 **Long-baseline Aggregate Phase Coherence**: Signatures recovered consistently in the pooled 25.3-year day-of-year aggregate across 2+ solar
@@ -3391,7 +3312,7 @@ velocity (r=-0.888) | No |
 | **Local seasonal (temperature)** | NH/SH anti-phased by 6 months | Same calendar phase (Paper 1 §3.4) | No |
 | **Ionospheric (F10.7/Kp)** | Correlation with solar indices | No F10.7 correlation (Paper 1) | No |
 | **Processing batch effects** | Step changes at algorithm updates | Smooth continuous evolution | No |
-| **Random temporal structure** | ~5% false positives under an independent-points null (α=0.05) — invalid on the autocorrelated seasonal series; season-preserving null ~53–66% (Paper 3, Step 2.6b) | 35.9% catalogue detection rate (estimator repeatability);
+| **Random temporal structure** | ~5% false positives under an independent-points null (α=0.05) — invalid on the autocorrelated seasonal series; season-preserving null ~53–66% (Paper 3, Step 2.6b) | free-centre fit counts are estimator diagnostics, not catalogue detection rates;
 47 eligible oppositions null under estimator- and season-matched
 ±15-day controls (1.07× vs uniform dates p = 0.43; same-DOY twins p = 0.69) | Null / selectivity control (datum-absorbed) |
 | **Isotropic noise** | Equal λ all directions | 3.3× range (West/North) | No |
@@ -3551,7 +3472,7 @@ Orbital velocity correlation (r = -0.888) —
 Same-phase hemispheric response —
 *rules out local station-dependent errors*
 
-Planetary event responses (56/156 under free-centre statistic; fixed-centre opposition test consistent with matched nulls) —
+Planetary free-centre fit diagnostic (56/128 historical; 68/156 replay; fixed-centre opposition test consistent with matched nulls) —
 *transient vs continuous background*
 
 Semiannual coherence component (R² = 0.926 at 182.625 d) —
@@ -3621,7 +3542,7 @@ Paper 14, and is difficult to explain via conventional systematics,
 indicating that Earth's heliocentric motion couples to GNSS timing
 correlations in ways not accounted for in standard models.
 
-**Planetary event test:** The fixed-centre opposition contrast is consistent with matched dates. The 56 nominal free-centre candidates show no significant GM/r² scaling.
+**Planetary event test:** The fixed-centre opposition contrast is consistent with matched dates. Free-centre catalogue fits are descriptive and show no significant GM/r² scaling.
 
 #### 4.4.2 Physical Plausibility Cross-Check
 
@@ -3739,17 +3660,14 @@ orbital correlation persist robustly across solar maximums and
 minimums, indicating the signal is not a byproduct of space weather
 noise.
 
-**Pre-Specified Windows:** Regarding planetary event
-multiplicity, the ±120-day window was pre-declared based on the
-pilot study's detection range. Sensitivity analyses (±60, ±180 days)
-are post-hoc robustness checks, not multiple comparisons. This
-adheres to standard "look-elsewhere" controls for window
-selection. The shared dependence structure is priced separately:
-because all 156 tests draw on the same daily coherence series,
-adjacent ±120-day windows overlap, and a maximal
-non-overlapping-window subset contains 29 events — of which 13
-are significant versus a null expectation of 1.3 (binomial tail
-p ≈ 10⁻¹⁰; Step 2.9).
+**Pre-Specified Windows:** The ±120-day interval is the
+primary descriptive window; additional widths are sensitivity checks.
+The earlier Step 2.9 binomial calculation used only the 128 historical
+fits with archived event dates and treated a non-overlapping subset as
+independent. That assumption does not account for the shared seasonal
+series, and 28 failed records lacked event dates. Its tail probability is
+therefore not used as evidence. Event specificity is instead evaluated by
+the estimator- and season-matched controls in §3.3.1 and Paper 3, Step 2.6b.
 
 ##### Absence of Gravitational Scaling
 
@@ -3820,16 +3738,16 @@ Galileo, BeiDou to verify cross-centre reproducibility
 
 **Robust findings (independent of processing):**
 
-Statistical significance under the free-centre pulse statistic: 56/156 events ≥2σ, 19 survive family-wide
-Bonferroni correction (α = 0.05/156); dependence-aware count: 13/29
-non-overlapping windows significant (null expectation 1.3, binomial
-p ≈ 10⁻¹⁰). These quantify estimator repeatability on the seasonal series;
-under estimator- and season-matched ±15-day controls on all 47 eligible
-outer-planet oppositions (§3.3.1), no zero-lag pulse excess is present
-(p = 0.43 uniform, p = 0.69 twins; matched Gaussian p = 0.41).
+The legacy catalogue has 56 nominal ≥2σ fits among 128 completed fits;
+the interior-initialization replay has 68 among all 156 windows. Neither
+count is an event-specific detection statistic because the pulse centre and
+width are selected on an autocorrelated seasonal series. Estimator- and
+season-matched controls on 47 eligible outer-planet oppositions (§3.3.1)
+show no zero-lag pulse excess (p = 0.43 uniform, p = 0.69 twins; matched
+Gaussian diagnostic p = 0.41).
 
-Detection rates (primary ±120-day window): Mercury 42.5%, Venus 18.8%,
-Mars 33.3%, Jupiter 34.8%, Saturn 28.0% (§3.3.1)
+Planet-stratified nominal replay fit counts are descriptive (§3.3.1);
+they do not establish event-specific responses.
 
 - Absence of GM/r² scaling (see §3.3)
 
@@ -4002,7 +3920,7 @@ directional p = 0.080 / IAAFT p = 0.051; Southern S / S_Quiet / S_Storm
 circular-shift directional p = 0.0294), while the estimator-matched
 outer-planet control (p = 0.43 uniform, p = 0.69 twins) serves as a clean
 selectivity null against narrow static-potential impulses. The 18.6-year
-nutation fit (R² = 0.652 exact-phase, p = 0.0086) provides targeted
+nutation fit (R² = 0.652 exact-phase, F-test p = 0.0086, permutation p = 0.0010) provides targeted
 long-period geophysical evidence and is explicitly preliminary.
 The in-ecliptic directional search (replicated to ~2° in raw RINEX,
 Paper 3) and 8-sector anisotropy profile characterize the geometric
@@ -4044,7 +3962,7 @@ rule out global ionospheric TEC (which peaks in January for both
 hemispheres); the orbital-phase direction provides the primary geometric
 discriminant.
 
-**Planetary event analysis:** The free-centre scan yields 56 nominal candidates. The fixed-centre tests on 47 eligible oppositions give p = 0.43 against uniform dates, p = 0.69 against seasonal twins, and p = 0.41 for the matched Gaussian diagnostic. These controls establish the sensitivity of the event test to seasonal and estimator effects.
+**Planetary event analysis:** The free-centre scan is a descriptive fit diagnostic (56/128 completed historical fits; 68/156 on replay), not an event-detection count. The fixed-centre tests on 47 eligible oppositions give p = 0.43 against uniform dates, p = 0.69 against seasonal twins, and p = 0.41 for the matched Gaussian diagnostic, showing that this estimator's outputs are not specific to planetary dates.
 
 **Unknown Systematics:** Unknown systematic effects cannot
 be definitively ruled out, though any such effect would need to:
@@ -4097,7 +4015,7 @@ This 25.3-year longitudinal analysis tests the quantitative predictions of the T
 
 **Cross-Pipeline Replication Structure:** Companion analyses confirm signal recovery across three software-diverse GPS analysis centres ($R^2 = 0.92\text{--}0.97$, Paper 1) and raw-RINEX single-point positioning without precise-product filtering (Paper 3). In the held-out 2025–2026 combined multi-constellation MGEX product (Paper 14), the isotropic correlation scale replicates directly ($\lambda = 1{,}925 \pm 123$ km, $R^2 = 0.731$). Short-longitude ($\Delta\text{lon} \lt 30^\circ$) EW phase alignment retains descriptive dominance ($+0.379$ vs $+0.045$, ratio $8.35\times$; climate-cell-matched EW$-$NS contrast $+0.085$), but the inference is estimator-specific: distance-matched anisotropy ($p = 0.132$), the shared-fit scale-ratio anisotropy ($p = 0.198$), and monthly isotropic-scale modulation ($p = 0.647$) remain non-decisive. Orbital coupling nevertheless replicates in the longitude-matched scale-ratio channel ($r = -0.623$, $p = 0.010$) and the model-free cell-matched PA difference ($r = -0.881$, $p = 6.6\times10^{-6}$; AR(1) surrogate $p = 5.0\times10^{-5}$). These significant orbital-coupling channels are not erased by the non-decisive isotropic and anisotropy estimators. The earlier unfiltered full-range fit was diluted by $60\text{–}120^\circ$ diurnal solar-zenith anti-phase (station-clustered $p = 0.49$); within-MGEX estimator selection remains a qualification, and MGEX supplies secondary cross-product corroboration rather than an independent replication of the 25.3-year CODE record.
 
-**Scoped and Preliminary Channels:** The 18.6-year nutation modulation ($R^2 = 0.652$ exact-phase, $0.592$ pair-weighted bins, $p = 0.0086$ over 1.36 cycles) is reported as preliminary and cycle-limited; raw carrier-phase processing and non-GNSS optical-fiber / two-way satellite time-transfer links provide the next cross-technology tests (see §5.1 for explicit falsification criteria).
+**Scoped and Preliminary Channels:** The 18.6-year nutation modulation ($R^2 = 0.652$ exact-phase, $0.592$ pair-weighted bins, F-test $p = 0.0086$, permutation $p = 0.0010$ over 1.36 cycles) is reported as preliminary and cycle-limited; raw carrier-phase processing and non-GNSS optical-fiber / two-way satellite time-transfer links provide the next cross-technology tests (see §5.1 for explicit falsification criteria).
 
 ### Summary of Empirical Achievements
 
@@ -4110,16 +4028,16 @@ This study establishes long-baseline recovery of systematic GNSS timing correlat
 | **Orbital Velocity Coupling** | GLOBAL r = −0.888 (95% CI (Fisher z): [−0.94, −0.79]; non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact 30d boxcar Neff = 11.33, p = 2.00×10⁻⁴ [3.72σ], boxcar MC p₂s = 1.5×10⁻⁵ [4.33σ]; residual Neff,resid = 6.79, AR(1) MC p₂s = 6.5×10⁻⁵ [3.99σ]; conditional phase-only FFT dir. p = 0.080, IAAFT p = 0.051); Southern S / S_Quiet / S_Storm <1° anti-phase lock (pphase = 0.0018–0.0047) and exact circular-shift dir. p = 0.0294 | Confirmed across 25.3-yr seasonal profile (3.4–4.4σ window/residual nulls; Southern <1° perihelion lock); corroborated in MGEX via clean cell-matched PA estimator ($r=-0.881$, AR(1) $p=5.0\times 10^{-5}$) |
 | **Directional Search (Orbital Phase)** | Descriptive peak r = +0.7465 (RA=6°, Dec=+4°; fixed aphelion-tangent r = +0.7377, ~6° separation; full-sky LEE FFT surrogate p = 0.882); physical 369.82 km/s CMB template r = −0.257; Solar Apex null (r = +0.006); Step 2.10 GLOBAL CMB ΔAIC = −8.40 fails Southern hemisphere controls (ΔAIC = +8.25 favouring pure |vorb|) | Descriptive Annual-Phase Localization; Solar Apex Rejected; CMB Frame Unconfirmed |
 | **Planetary Alignment Coupling** | 47 eligible oppositions null under estimator- and season-matched ±15d controls (1.07×, p = 0.43 uniform; same-DOY twins p = 0.69; matched Gaussian p = 0.41; GM/r² and GM/r³ null); secondary continuous baseline mean r = −0.099 (p = 0.032) / exploratory variability r = +0.116 (p = 0.012); 156-event free-centre scan descriptive | Matched opposition controls null; free-centre catalogue descriptive |
-| **18.6-Year Nutation** | R² = 0.652 exact-phase (0.592 pair-weighted bins), p = 0.0086 (1.36 cycles observed; preliminary) | Preliminary / requires red-noise validation |
+| **18.6-Year Nutation** | R² = 0.652 exact-phase (0.592 pair-weighted bins), F-test p = 0.0086, permutation p = 0.0010 (1.36 cycles observed; preliminary) | Preliminary / requires red-noise validation |
 | **Semiannual Coherence Component** | R² = 0.926 at 182.625 d, p = 8.1×10⁻⁶ (perm. p = 0.00013, 50 cycles observed across all 165,189,605 pairs; vs R² = 0.359 at 175.7 d GPS draconitic/2, 8.74× daily variance ratio) | New Detection |
 | **Collective Network Dynamics** | Network covariance score = 0.582; constructive interference dominant | Replicated |
 | **25.3-Year Aggregate Phase Coherence** | Consistent signatures across the pooled 25.3-year day-of-year aggregate (era-block decomposition pending) | Consistent (aggregate) |
 
-This work confirms the multi-centre study over 25.3 years and extends it to long-period regimes. The distance-structured correlation signatures are recovered consistently across the 25.3-year aggregate and are not transient artifacts. Building on the multi-centre study's rigorous validation framework (388 statistical tests, comprehensive null testing, cross-centre validation R² = 0.920-0.970), the extended baseline enables investigation of long-period geophysical phenomena inaccessible in shorter datasets, revealing a positive preliminary 18.6-year nutation-aligned component (R² = 0.652 exact-phase, 0.592 pair-weighted bins, observed over 1.36 cycles; p = 0.0086, cycle-limited) and documenting ~21.2 Chandler wobble cycles.
+This work confirms the multi-centre study over 25.3 years and extends it to long-period regimes. The distance-structured correlation signatures are recovered consistently across the 25.3-year aggregate and are not transient artifacts. Building on the multi-centre study's rigorous validation framework (388 statistical tests, comprehensive null testing, cross-centre validation R² = 0.920-0.970), the extended baseline enables investigation of long-period geophysical phenomena inaccessible in shorter datasets, revealing a positive preliminary 18.6-year nutation-aligned component (R² = 0.652 exact-phase, 0.592 pair-weighted bins, observed over 1.36 cycles; F-test p = 0.0086, permutation p = 0.0010, cycle-limited) and documenting ~21.2 Chandler wobble cycles.
 
 In the temporal domain, the strongest period-resolved discrimination is the unfiltered 9,218-day / 165.2M-pair semiannual coherence component at 182.625 days (R² = 0.926, F-test p = 8.1×10⁻⁶, 100,000-shuffle permutation p = 0.00013), which beats the 175.7-day GPS draconitic/2 harmonic by 8.74× in daily forced-sinusoid variance (ΔAIC = −44.1). Complementing this, the folded 34-bin orbital velocity correlation (GLOBAL r = −0.888, 95% CI (Fisher z): [−0.94, −0.79]; ≈19% annual geometric modulation of EW/NS) tracks Earth's heliocentric speed across window size variations, detrending methods, and bootstrap resampling. Separating the deterministic Keplerian predictor from window-overlap and estimation noise yields strictly non-overlapping 30-day decimated subset correlations r = −0.930, −0.867, −0.857 (two-sided p = 1.19×10⁻⁵ to 7.51×10⁻⁴, 3.37–4.38σ), exact 30-day boxcar window-overlap Neff = 11.33 (parametric p = 2.00×10⁻⁴, 3.72σ; 365-day boxcar MC p₂s = 1.5×10⁻⁵, 4.33σ), and Paper 14-consistent regression-residual Neff,resid = 6.79 at ρ₁(ε) = 0.6672 (parametric p₂s = 0.0091, 2.61σ; residual-matched AR(1) MC p₂s = 6.5×10⁻⁵, 3.99σ), while conditional single-cycle phase-only nulls (granting the 84.3% annual harmonic amplitude a priori, where raw-series Bartlett Neff = 1.96 ≤ 2) yield GLOBAL FFT directional p = 0.080 (two-sided p = 0.160) and IAAFT directional p = 0.051, and all three Southern Hemisphere strata (S: r = −0.792; S_Quiet: r = −0.775; S_Storm: r = −0.667) lock to perihelion anti-phase within 0.32–0.85° (pphase = 0.0018–0.0047) and hit the exact 1/34 = 0.0294 circular-shift directional resolution floor (IAAFT directional p = 0.026–0.030). Combined with Paper 1's cross-centre reproducibility, Paper 3's raw-RINEX confirmation, and Paper 14's multi-GNSS replication, this establishes robust orbital-kinematic modulation.
 
-In the planetary channel, the estimator- and season-matched control suite (Step 2.6) evaluates all 47 eligible JPL outer-planet oppositions (2000–2024) with identical fixed-centre ±15-day model-free contrasts and finds no significant excess over 155 uniform random dates (1.07×, Mann-Whitney p = 0.43) or 1,141 exact same-DOY seasonal calendar twins (p = 0.69; 500-ensemble median p = 0.64), and no excess under an identical free-centre Gaussian SNR fit (1.20×, p = 0.41). Together with the absence of GM/r² (p = 0.76) and GM/r³ (p = 0.52) scaling, this confirms that narrow zero-lag static-potential impulses are absorbed by GNSS clock-datum estimation rather than transmitted into coherence residuals, leaving only a weak secondary continuous daily potential correlation (mean coherence r = −0.099, p = 0.032; exploratory variability r = +0.116, p = 0.012). Across the broader 156-event alignment catalogue, the pre-specified ±120-day free-centre pulse counts (56/156 ≥2σ, 19 Bonferroni) accordingly quantify estimator repeatability on the autocorrelated seasonal curve rather than single-event locking, consistent with Paper 3 (Step 2.6b).
+In the planetary channel, the estimator- and season-matched control suite (Step 2.6) evaluates all 47 eligible JPL outer-planet oppositions (2000–2024) with identical fixed-centre ±15-day model-free contrasts and finds no significant excess over 155 uniform random dates (1.07×, Mann-Whitney p = 0.43) or 1,141 exact same-DOY seasonal calendar twins (p = 0.69; 500-ensemble median p = 0.64), and no excess under an identical free-centre Gaussian SNR fit (1.20×, p = 0.41). Together with the absence of GM/r² (p = 0.76) and GM/r³ (p = 0.52) scaling, these results identify datum-projection selectivity: narrow zero-lag static-potential impulses do not appear in the processed coherence residuals, while the continuous daily potential correlations remain secondary. The 156-event free-centre catalogue is retained only as an estimator diagnostic: the archived run produced 56 nominal ≥2σ fits among 128 completed fits after 28 boundary-initialization failures, and an interior-initialization replay produces 68 nominal fits among 156 windows. Neither count establishes event locking; this interpretation is consistent with the matched opposition controls and Paper 3 (Step 2.6b).
 
 The nutation coupling (R² = 0.926 physical semiannual coherence component at 182.625 d vs 0.359 at 175.7 d; preliminary R² = 0.652 for 18.6-year), network covariance score (index = 0.582), and persistent anisotropic structure (EW/NS = 2.16 over 25 years) — three distinct observables — provide convergent evidence for systematic, globally coordinated patterns in the GNSS timing correlation field.
 
@@ -4137,7 +4055,7 @@ The nutation coupling (R² = 0.926 physical semiannual coherence component at 18
 
 - Physical semiannual coherence component (182.625 d): R² = 0.926 (92.6% variance explained across 12 exact-phase bins vs R² = 0.359 at 175.7 d draconitic/2)
 
-- 18.6-Year Nutation: Preliminary — R² = 0.652 exact-phase (0.592 pair-weighted bins), p = 0.0086 (1.36 cycles; cycle-limited)
+- 18.6-Year Nutation: Preliminary — R² = 0.652 exact-phase (0.592 pair-weighted bins), F-test p = 0.0086, permutation p = 0.0010 (1.36 cycles; cycle-limited)
 
 - 3D Spatial Anisotropy: Strength = 1.981 (pair-count null p $\lt$ 10⁻¹⁵; clustered resampling carries the inference)
 
@@ -4155,7 +4073,7 @@ The nutation coupling (R² = 0.926 physical semiannual coherence component at 18
 
 - Physical semiannual coherence component (182.625 d): F-test p = 8.1×10⁻⁶ (bin-mean permutation p = 0.00013)
 
-- 18.6-year nutation: F-test p = 0.0086 (bin-mean permutation p = 0.0014)
+- 18.6-year nutation: F-test p = 0.0086 (bin-mean permutation p = 0.0010)
 
 - Outer-planet opposition selectivity control: null under estimator- and season-matched ±15-day contrasts (1.07×, p = 0.43 uniform; p = 0.69 twins — §3.3)
 
@@ -4179,7 +4097,7 @@ Dedicated analysis of multi-GNSS products provides multi-constellation validatio
 
 This replication across independent multi-GNSS processing chains and multi-constellation networks confirms that bounded thousands-of-kilometres spatial correlation is an intrinsic property of GNSS timing residuals rather than an artifact of single-constellation GPS processing.
 
-The convergence of long-baseline recovery (25.3 years), multi-signature consistency (unfiltered semiannual period separation at ΔAIC = −44.1, perihelion-locked orbital anisotropy, 18.6-year nutation, collective network coherence), Paper 1's cross-centre validation (R² = 0.92–0.97 across software-diverse products from three processing centres), Paper 3's raw-RINEX confirmation, Paper 14's multi-constellation replication, and autocorrelation-preserving phase-null audits provides convergent empirical support for systematic gravitational coupling. The folded orbital velocity correlation (GLOBAL r = −0.888; Southern Hemisphere S, S_Quiet, and S_Storm at exact circular-shift directional p = 0.0294) persists across the 25.3-year aggregate, while full multi-orbit statistical significance on the anisotropy channel awaits year-resolved 25-orbit regression. The 18.6-year nutation coupling (R² = 0.652 exact-phase, observed over 1.36 cycles; p = 0.0086, cycle-limited) provides preliminary evidence for GNSS-based detection at this period. Raw carrier-phase analysis, separately processed per-constellation solutions, and non-GNSS optical-clock link comparisons represent direct extensions for testing unsuppressed coupling amplitudes across independent timing architectures.
+The convergence of long-baseline recovery (25.3 years), multi-signature consistency (unfiltered semiannual period separation at ΔAIC = −44.1, perihelion-locked orbital anisotropy, 18.6-year nutation, collective network coherence), Paper 1's cross-centre validation (R² = 0.92–0.97 across software-diverse products from three processing centres), Paper 3's raw-RINEX confirmation, Paper 14's multi-constellation replication, and autocorrelation-preserving phase-null audits provides convergent empirical support for systematic gravitational coupling. The folded orbital velocity correlation (GLOBAL r = −0.888; Southern Hemisphere S, S_Quiet, and S_Storm at exact circular-shift directional p = 0.0294) persists across the 25.3-year aggregate, while full multi-orbit statistical significance on the anisotropy channel awaits year-resolved 25-orbit regression. The 18.6-year nutation coupling (R² = 0.652 exact-phase, observed over 1.36 cycles; F-test p = 0.0086, permutation p = 0.0010, cycle-limited) provides preliminary evidence for GNSS-based detection at this period. Raw carrier-phase analysis, separately processed per-constellation solutions, and non-GNSS optical-clock link comparisons represent direct extensions for testing unsuppressed coupling amplitudes across independent timing architectures.
 
 **Characterization: Inertial Interferometer**. The selectivity of detections reveals what this network fundamentally measures: planetary-event amplitudes show no GM/r² ordering while a weak continuous M/r² correlation (r = −0.099, p = 0.032) persists in the daily baseline — an interferometric channel with residual amplitude coupling rather than a gravimeter; the network is unresponsive to solar surface phenomena (rotation null), and indifferent to static geometry (lunar standstill null)—but exquisitely sensitive to kinematic dynamics (orbital velocity, nutation, orbital-phase direction). This selectivity profile characterizes the network as an inertial interferometer measuring velocity-dependent correlation geometry, not a gravimeter measuring force. The directional search locates the descriptive annual-phase covariance direction in the ecliptic plane ~6° from Earth's orbital-velocity tangent at aphelion (fixed r = +0.738; Solar Apex null at r = +0.006), complementing the hemisphere-validated heliocentric orbital-speed coupling (r = −0.888; Southern hemisphere r = −0.79, outperforming the exploratory GLOBAL CMB net-speed composite by ΔAIC = +8.25 in Step 2.10).
 
@@ -4350,7 +4268,7 @@ The driver runs Steps 1.1 through 2.2 in sequence. The default output namespace 
 
 - **Long-Period Detection:** 18.6-year nutation, Chandler wobble (433-day)
 
-- **Planetary Events:** 56 nominal free-centre candidates (±120-day window); matched fixed-centre opposition controls are null
+- **Planetary Events:** 56/128 historical completed fits and 68/156 interior-initialization replay fits (descriptive only); matched fixed-centre opposition controls are null
 
 - **Validation Framework:** Cross-centre consistency (Paper 1) + 25.3-year aggregate consistency + Monte Carlo surrogate testing
 
@@ -4439,22 +4357,22 @@ Ashby, N. (2003). Relativity in the Global Positioning System. *Living Reviews i
 Delva, P., Puchades, N., Schönemann, E., et al. (2018). A gravitational redshift test using eccentric Galileo satellites. *Physical Review Letters*, 121(23), 231101.
 Hofmann-Wellenhof, B., Lichtenegger, H., & Wasle, E. (2008). *GNSS–Global Navigation Satellite Systems: GPS, GLONASS, Galileo, and more*. Springer-Verlag Wien.
 Schaer, S., Villiger, A., Arnold, D., et al. (2021). The CODE ambiguity-fixed clock and phase bias analysis products: generation, properties, and performance. *Journal of Geodesy*, 95, 87.
-Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint v0.19 (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
-Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint v0.29 (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1)
-Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint v0.23 (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2 — this work)
-Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.10 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3)
-Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint v0.11 (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4)
-Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint v0.9 (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
-Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint v0.13 (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
-Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint v0.6 (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
-Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint v0.8 (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
-Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint v0.10 (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint v0.11 (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
-Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint v0.13 (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint v0.10 (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint v0.8 (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
-Smawfield, M. L. (2026). *Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026*. Preprint v0.6 (Suva). Zenodo. DOI: [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726) (Paper 14)
-Smawfield, M. L. (2026). *TEP-PPP: Operational Time Echoes — Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging*. Preprint v0.7 (Pune). Zenodo. DOI: [10.5281/zenodo.23704945](https://doi.org/10.5281/zenodo.23704945) (Paper 33)
+Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
+Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1)
+Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2 — this work)
+Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3)
+Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4)
+Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
+Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
+Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
+Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
+Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
+Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
+Smawfield, M. L. (2026). *Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026*. Preprint (Suva). Zenodo. DOI: [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726) (Paper 14)
+Smawfield, M. L. (2026). *TEP-PPP: Operational Time Echoes — Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging*. Preprint (Pune). Zenodo. DOI: [10.5281/zenodo.23704945](https://doi.org/10.5281/zenodo.23704945) (Paper 33)
 Teunissen, P. J., & Montenbruck, O. (Eds.). (2017). *Springer Handbook of Global Navigation Satellite Systems*. Springer International Publishing.
 Villiger, A., Dach, R., Prange, L., et al. (2019). A flexible strategy for handling the datum and initial bias in GNSS clock estimation. *Journal of Geodesy*, 93, 1773–1786.
 Dach, R., Schaer, S., Arnold, D., Brockmann, E., Kalarus, M., Lasser, M., Stebler, P., & Jäggi, A. (2024). CODE final product series for the IGS. Astronomical Institute, University of Bern. DOI: [10.48350/197025](https://doi.org/10.48350/197025).
@@ -4488,14 +4406,14 @@ Astropy Collaboration, Robitaille, T. P., Tollerud, E. J., et al. (2013). Astrop
 
 ## How to cite
 
-**Cite as:** Smawfield, M. L. (2025). Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products. Preprint v0.23 (Cairo). Zenodo. DOI: 10.5281/zenodo.17517141
+**Cite as:** Smawfield, M. L. (2025). Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products. Preprint (Cairo). Zenodo. DOI: 10.5281/zenodo.17517141
 
 **BibTeX:**
 
 ```
 @misc{Smawfield_TEP_GNSS_Longspan_2025,
 author = {Matthew Lukin Smawfield},
-title = {Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products (v0.23 Cairo)},
+title = {Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products (v0.24 Cairo)},
 year = {2025},
 publisher = {Zenodo},
 doi = {10.5281/zenodo.17517141},

@@ -3,8 +3,8 @@
 **Publication website for TEP-GNSS-II (Paper 2)**
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.23 (Cairo)  
-**Date:** 12 December 2026
+**Version:** v0.24 (Cairo)  
+**Date:** 27 December 2026
 **Status:** Preprint
 
 ## Overview

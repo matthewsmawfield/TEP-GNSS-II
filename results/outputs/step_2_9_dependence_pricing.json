@@ -1,11 +1,1671 @@
 {
   "step": "2.9",
   "name": "Dependence and Cycle-Count Pricing",
-  "timestamp": "2026-09-26T09:23:42.116798",
+  "timestamp": "2026-12-27T16:40:34.705214",
   "planetary_event_dependence": {
     "n_events_catalog": 156,
     "n_events_analyzed_primary_window": 128,
     "n_significant_ge2sigma": 56,
+    "interior_initialization_replay": {
+      "description": "Deterministic replay of all 156 +-120-day event windows from saved Step 2.2 daily_data using the interior amplitude/baseline initialization now in scripts/steps/step_2_2_code_longspan.py.",
+      "step22_output_artifact": "results/outputs/step_2_2_geospatial_temporal_analysis_code.json",
+      "step22_output_sha256": "8a8e96b0c4623f991677d198057ddb1b7d29d9cf3430ae7d442cb47a7e9f0073",
+      "step22_script_path": "scripts/steps/step_2_2_code_longspan.py",
+      "step22_script_sha256": "626fd832287400b6628376d83201727dd71559684a84016f825cc02c3d3652c1",
+      "n_scheduled_windows": 156,
+      "n_completed_fits": 156,
+      "n_historical_failed_fits_recovered": 28,
+      "n_significant_ge2sigma": 68,
+      "n_significant_ge3sigma": 38,
+      "by_planet": {
+        "Jupiter": {
+          "n_scheduled": 23,
+          "n_historical_completed": 20,
+          "n_historical_ge2sigma": 8,
+          "n_replay_completed": 23,
+          "n_replay_ge2sigma": 8,
+          "n_replay_ge3sigma": 6
+        },
+        "Saturn": {
+          "n_scheduled": 25,
+          "n_historical_completed": 20,
+          "n_historical_ge2sigma": 7,
+          "n_replay_completed": 25,
+          "n_replay_ge2sigma": 9,
+          "n_replay_ge3sigma": 5
+        },
+        "Mars": {
+          "n_scheduled": 12,
+          "n_historical_completed": 9,
+          "n_historical_ge2sigma": 4,
+          "n_replay_completed": 12,
+          "n_replay_ge2sigma": 6,
+          "n_replay_ge3sigma": 3
+        },
+        "Venus": {
+          "n_scheduled": 16,
+          "n_historical_completed": 14,
+          "n_historical_ge2sigma": 3,
+          "n_replay_completed": 16,
+          "n_replay_ge2sigma": 4,
+          "n_replay_ge3sigma": 3
+        },
+        "Mercury": {
+          "n_scheduled": 80,
+          "n_historical_completed": 65,
+          "n_historical_ge2sigma": 34,
+          "n_replay_completed": 80,
+          "n_replay_ge2sigma": 41,
+          "n_replay_ge3sigma": 21
+        }
+      },
+      "scaling_diagnostics": {
+        "replay_ge2sigma_n68": {
+          "n_events": 68,
+          "potential_M_over_r": {
+            "pearson_r": -0.040241,
+            "pearson_p": 0.744565,
+            "spearman_rho": -0.051735,
+            "spearman_p": 0.675225
+          },
+          "acceleration_M_over_r2": {
+            "pearson_r": -0.055313,
+            "pearson_p": 0.654148,
+            "spearman_rho": -0.084448,
+            "spearman_p": 0.493538
+          },
+          "tidal_M_over_r3": {
+            "pearson_r": -0.114419,
+            "pearson_p": 0.352846,
+            "spearman_rho": -0.073659,
+            "spearman_p": 0.550533
+          }
+        },
+        "replay_all_windows_n156": {
+          "n_events": 156,
+          "potential_M_over_r": {
+            "pearson_r": -0.064173,
+            "pearson_p": 0.426095,
+            "spearman_rho": -0.048877,
+            "spearman_p": 0.544566
+          },
+          "acceleration_M_over_r2": {
+            "pearson_r": -0.077237,
+            "pearson_p": 0.337881,
+            "spearman_rho": -0.092925,
+            "spearman_p": 0.248583
+          },
+          "tidal_M_over_r3": {
+            "pearson_r": -0.123446,
+            "pearson_p": 0.124705,
+            "spearman_rho": -0.08845,
+            "spearman_p": 0.272199
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "Jupiter_Opposition_2000",
+          "planet": "Jupiter",
+          "historical_sigma_level": 1.1494718831138824,
+          "replay_sigma_level": 1.149472,
+          "replay_abs_amplitude": 0.018134,
+          "replay_modulation_depth_pct": 54.36,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2001",
+          "planet": "Jupiter",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.300969,
+          "replay_abs_amplitude": 0.011606,
+          "replay_modulation_depth_pct": 56.7381,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2003",
+          "planet": "Jupiter",
+          "historical_sigma_level": 2.5188095517770237,
+          "replay_sigma_level": 2.51881,
+          "replay_abs_amplitude": 0.010869,
+          "replay_modulation_depth_pct": 60.2805,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2004",
+          "planet": "Jupiter",
+          "historical_sigma_level": 0.6174579884051565,
+          "replay_sigma_level": 0.617458,
+          "replay_abs_amplitude": 0.007134,
+          "replay_modulation_depth_pct": 41.9635,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2005",
+          "planet": "Jupiter",
+          "historical_sigma_level": 0.45392396887054465,
+          "replay_sigma_level": 0.453924,
+          "replay_abs_amplitude": 0.004964,
+          "replay_modulation_depth_pct": 34.2875,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2006",
+          "planet": "Jupiter",
+          "historical_sigma_level": 1.2850510283414762,
+          "replay_sigma_level": 1.285051,
+          "replay_abs_amplitude": 0.015939,
+          "replay_modulation_depth_pct": 56.3862,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2007",
+          "planet": "Jupiter",
+          "historical_sigma_level": 0.9190659731799611,
+          "replay_sigma_level": 0.919066,
+          "replay_abs_amplitude": 0.003381,
+          "replay_modulation_depth_pct": 28.9517,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2008",
+          "planet": "Jupiter",
+          "historical_sigma_level": 4.913203277201546,
+          "replay_sigma_level": 4.913203,
+          "replay_abs_amplitude": 0.013882,
+          "replay_modulation_depth_pct": 59.9813,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "Jupiter_Opposition_2009",
+          "planet": "Jupiter",
+          "historical_sigma_level": 1.9378648549003405,
+          "replay_sigma_level": 1.937865,
+          "replay_abs_amplitude": 0.024451,
+          "replay_modulation_depth_pct": 65.1547,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2010",
+          "planet": "Jupiter",
+          "historical_sigma_level": 1.6095783192942066,
+          "replay_sigma_level": 1.609578,
+          "replay_abs_amplitude": 0.00894,
+          "replay_modulation_depth_pct": 36.0845,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2011",
+          "planet": "Jupiter",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 0.39133,
+          "replay_abs_amplitude": 0.024612,
+          "replay_modulation_depth_pct": 47.7209,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2012",
+          "planet": "Jupiter",
+          "historical_sigma_level": 2.4111495894918904,
+          "replay_sigma_level": 2.41115,
+          "replay_abs_amplitude": 0.018032,
+          "replay_modulation_depth_pct": 52.8409,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2014",
+          "planet": "Jupiter",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 0.55592,
+          "replay_abs_amplitude": 0.005737,
+          "replay_modulation_depth_pct": 39.5009,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2015",
+          "planet": "Jupiter",
+          "historical_sigma_level": 0.842688721405958,
+          "replay_sigma_level": 0.842689,
+          "replay_abs_amplitude": 0.004344,
+          "replay_modulation_depth_pct": 36.0333,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2016",
+          "planet": "Jupiter",
+          "historical_sigma_level": 1.2126041267411718,
+          "replay_sigma_level": 1.212604,
+          "replay_abs_amplitude": 0.012545,
+          "replay_modulation_depth_pct": 56.3895,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2017",
+          "planet": "Jupiter",
+          "historical_sigma_level": 3.1783615888662173,
+          "replay_sigma_level": 3.178362,
+          "replay_abs_amplitude": 0.006661,
+          "replay_modulation_depth_pct": 46.6866,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "Jupiter_Opposition_2018",
+          "planet": "Jupiter",
+          "historical_sigma_level": 3.2443137189416675,
+          "replay_sigma_level": 3.244314,
+          "replay_abs_amplitude": 0.004218,
+          "replay_modulation_depth_pct": 39.1866,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "Jupiter_Opposition_2019",
+          "planet": "Jupiter",
+          "historical_sigma_level": 1.7617846516273028,
+          "replay_sigma_level": 1.761785,
+          "replay_abs_amplitude": 0.010687,
+          "replay_modulation_depth_pct": 67.8764,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2020",
+          "planet": "Jupiter",
+          "historical_sigma_level": 3.540865528054813,
+          "replay_sigma_level": 3.540866,
+          "replay_abs_amplitude": 0.004288,
+          "replay_modulation_depth_pct": 47.4991,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "Jupiter_Opposition_2021",
+          "planet": "Jupiter",
+          "historical_sigma_level": 5.64635532039643,
+          "replay_sigma_level": 5.646355,
+          "replay_abs_amplitude": 0.040132,
+          "replay_modulation_depth_pct": 85.0629,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "Jupiter_Opposition_2022",
+          "planet": "Jupiter",
+          "historical_sigma_level": 4.867834361222173,
+          "replay_sigma_level": 4.867834,
+          "replay_abs_amplitude": 0.007513,
+          "replay_modulation_depth_pct": 44.1607,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "Jupiter_Opposition_2023",
+          "planet": "Jupiter",
+          "historical_sigma_level": 1.1516925864069787,
+          "replay_sigma_level": 1.151693,
+          "replay_abs_amplitude": 0.007402,
+          "replay_modulation_depth_pct": 49.9149,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "Jupiter_Opposition_2024",
+          "planet": "Jupiter",
+          "historical_sigma_level": 1.6889388318536893,
+          "replay_sigma_level": 1.688939,
+          "replay_abs_amplitude": 0.010744,
+          "replay_modulation_depth_pct": 62.7249,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2000",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.0544461159200702,
+          "replay_sigma_level": 1.054446,
+          "replay_abs_amplitude": 0.017032,
+          "replay_modulation_depth_pct": 51.5536,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2001",
+          "planet": "Saturn",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.634139,
+          "replay_abs_amplitude": 0.025863,
+          "replay_modulation_depth_pct": 76.4285,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2002",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.9704361357021003,
+          "replay_sigma_level": 1.970436,
+          "replay_abs_amplitude": 0.01032,
+          "replay_modulation_depth_pct": 63.6031,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2003",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.9634737381628042,
+          "replay_sigma_level": 1.963474,
+          "replay_abs_amplitude": 0.02372,
+          "replay_modulation_depth_pct": 70.6669,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2005",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.350110437740896,
+          "replay_sigma_level": 1.35011,
+          "replay_abs_amplitude": 0.015376,
+          "replay_modulation_depth_pct": 63.2614,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2006",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.0961220599017651,
+          "replay_sigma_level": 1.096122,
+          "replay_abs_amplitude": 0.014913,
+          "replay_modulation_depth_pct": 52.28,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2007",
+          "planet": "Saturn",
+          "historical_sigma_level": 0.5458967150134473,
+          "replay_sigma_level": 0.545897,
+          "replay_abs_amplitude": 0.003128,
+          "replay_modulation_depth_pct": 30.8919,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2008",
+          "planet": "Saturn",
+          "historical_sigma_level": 2.4949152770620246,
+          "replay_sigma_level": 2.494915,
+          "replay_abs_amplitude": 0.006858,
+          "replay_modulation_depth_pct": 33.6068,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2009",
+          "planet": "Saturn",
+          "historical_sigma_level": 2.215533235694844,
+          "replay_sigma_level": 2.215533,
+          "replay_abs_amplitude": 0.025298,
+          "replay_modulation_depth_pct": 66.9756,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2010",
+          "planet": "Saturn",
+          "historical_sigma_level": 2.0043666027146054,
+          "replay_sigma_level": 2.004367,
+          "replay_abs_amplitude": 0.007088,
+          "replay_modulation_depth_pct": 32.7528,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2011",
+          "planet": "Saturn",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 5.560808,
+          "replay_abs_amplitude": 0.1,
+          "replay_modulation_depth_pct": 87.0756,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "saturn_2012",
+          "planet": "Saturn",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.470768,
+          "replay_abs_amplitude": 0.029272,
+          "replay_modulation_depth_pct": 44.4256,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2013",
+          "planet": "Saturn",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 3.423691,
+          "replay_abs_amplitude": 0.035902,
+          "replay_modulation_depth_pct": 42.4751,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "saturn_2014",
+          "planet": "Saturn",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.237861,
+          "replay_abs_amplitude": 0.017398,
+          "replay_modulation_depth_pct": 67.9201,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2015",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.5699770087883556,
+          "replay_sigma_level": 1.569977,
+          "replay_abs_amplitude": 0.015031,
+          "replay_modulation_depth_pct": 60.6716,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2016",
+          "planet": "Saturn",
+          "historical_sigma_level": 2.6748603540855482,
+          "replay_sigma_level": 2.67486,
+          "replay_abs_amplitude": 0.027232,
+          "replay_modulation_depth_pct": 71.4443,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2017",
+          "planet": "Saturn",
+          "historical_sigma_level": 0.8006931300089986,
+          "replay_sigma_level": 0.800693,
+          "replay_abs_amplitude": 0.001551,
+          "replay_modulation_depth_pct": 19.5915,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2018",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.3193569856160927,
+          "replay_sigma_level": 1.319357,
+          "replay_abs_amplitude": 0.004246,
+          "replay_modulation_depth_pct": 52.0539,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2019",
+          "planet": "Saturn",
+          "historical_sigma_level": 4.40942747903398,
+          "replay_sigma_level": 4.409427,
+          "replay_abs_amplitude": 0.00543,
+          "replay_modulation_depth_pct": 61.1335,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "saturn_2020",
+          "planet": "Saturn",
+          "historical_sigma_level": 3.007860864313771,
+          "replay_sigma_level": 3.007861,
+          "replay_abs_amplitude": 0.017232,
+          "replay_modulation_depth_pct": 75.3548,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "saturn_2021",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.699417949505252,
+          "replay_sigma_level": 1.699418,
+          "replay_abs_amplitude": 0.013561,
+          "replay_modulation_depth_pct": 63.8269,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2022",
+          "planet": "Saturn",
+          "historical_sigma_level": 4.624192367196359,
+          "replay_sigma_level": 4.624192,
+          "replay_abs_amplitude": 0.007364,
+          "replay_modulation_depth_pct": 57.3577,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "saturn_2023",
+          "planet": "Saturn",
+          "historical_sigma_level": 1.5608753307716092,
+          "replay_sigma_level": 1.560875,
+          "replay_abs_amplitude": 0.010305,
+          "replay_modulation_depth_pct": 60.0729,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2024",
+          "planet": "Saturn",
+          "historical_sigma_level": 0.42229930479107386,
+          "replay_sigma_level": 0.422299,
+          "replay_abs_amplitude": 0.000905,
+          "replay_modulation_depth_pct": 14.343,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "saturn_2025",
+          "planet": "Saturn",
+          "historical_sigma_level": 0.0,
+          "replay_sigma_level": 0.0,
+          "replay_abs_amplitude": 0.014757,
+          "replay_modulation_depth_pct": 67.6194,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2001",
+          "planet": "Mars",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 5.578793,
+          "replay_abs_amplitude": 0.039783,
+          "replay_modulation_depth_pct": 77.687,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mars_2003",
+          "planet": "Mars",
+          "historical_sigma_level": 0.9936994362879589,
+          "replay_sigma_level": 0.993699,
+          "replay_abs_amplitude": 0.006627,
+          "replay_modulation_depth_pct": 48.9081,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2005",
+          "planet": "Mars",
+          "historical_sigma_level": 2.2741733917885325,
+          "replay_sigma_level": 2.274173,
+          "replay_abs_amplitude": 0.025234,
+          "replay_modulation_depth_pct": 61.5012,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2007",
+          "planet": "Mars",
+          "historical_sigma_level": 1.9493995389338057,
+          "replay_sigma_level": 1.9494,
+          "replay_abs_amplitude": 0.022102,
+          "replay_modulation_depth_pct": 70.8203,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2010",
+          "planet": "Mars",
+          "historical_sigma_level": 1.543122886534834,
+          "replay_sigma_level": 1.543123,
+          "replay_abs_amplitude": 0.022108,
+          "replay_modulation_depth_pct": 57.4185,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2012",
+          "planet": "Mars",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.466351,
+          "replay_abs_amplitude": 0.029219,
+          "replay_modulation_depth_pct": 44.416,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2014",
+          "planet": "Mars",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 2.255759,
+          "replay_abs_amplitude": 0.012459,
+          "replay_modulation_depth_pct": 44.3206,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2016",
+          "planet": "Mars",
+          "historical_sigma_level": 2.651260270465939,
+          "replay_sigma_level": 2.65126,
+          "replay_abs_amplitude": 0.026924,
+          "replay_modulation_depth_pct": 70.8053,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2018",
+          "planet": "Mars",
+          "historical_sigma_level": 3.4215220885938002,
+          "replay_sigma_level": 3.421522,
+          "replay_abs_amplitude": 0.011113,
+          "replay_modulation_depth_pct": 73.4391,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mars_2020",
+          "planet": "Mars",
+          "historical_sigma_level": 3.554577852048482,
+          "replay_sigma_level": 3.554578,
+          "replay_abs_amplitude": 0.004621,
+          "replay_modulation_depth_pct": 39.1334,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mars_2022",
+          "planet": "Mars",
+          "historical_sigma_level": 0.9222413382199841,
+          "replay_sigma_level": 0.922244,
+          "replay_abs_amplitude": 0.003136,
+          "replay_modulation_depth_pct": 37.3326,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mars_2025",
+          "planet": "Mars",
+          "historical_sigma_level": 1.8964600253459942,
+          "replay_sigma_level": 1.89646,
+          "replay_abs_amplitude": 0.011674,
+          "replay_modulation_depth_pct": 65.6133,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2001",
+          "planet": "Venus",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 2.623773,
+          "replay_abs_amplitude": 0.010761,
+          "replay_modulation_depth_pct": 36.1138,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2002",
+          "planet": "Venus",
+          "historical_sigma_level": 0.2624079031893769,
+          "replay_sigma_level": 0.262408,
+          "replay_abs_amplitude": 0.002401,
+          "replay_modulation_depth_pct": 29.1036,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2004",
+          "planet": "Venus",
+          "historical_sigma_level": 3.5567349493034017,
+          "replay_sigma_level": 3.556735,
+          "replay_abs_amplitude": 0.007615,
+          "replay_modulation_depth_pct": 41.2512,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "venus_2006",
+          "planet": "Venus",
+          "historical_sigma_level": 1.4682214932277442,
+          "replay_sigma_level": 1.468221,
+          "replay_abs_amplitude": 0.020274,
+          "replay_modulation_depth_pct": 59.213,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2007",
+          "planet": "Venus",
+          "historical_sigma_level": 1.148442251044367,
+          "replay_sigma_level": 1.148442,
+          "replay_abs_amplitude": 0.004175,
+          "replay_modulation_depth_pct": 32.459,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2009",
+          "planet": "Venus",
+          "historical_sigma_level": 1.3798962589122876,
+          "replay_sigma_level": 1.379896,
+          "replay_abs_amplitude": 0.011737,
+          "replay_modulation_depth_pct": 48.3965,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2010",
+          "planet": "Venus",
+          "historical_sigma_level": 1.728411199334132,
+          "replay_sigma_level": 1.728411,
+          "replay_abs_amplitude": 0.011339,
+          "replay_modulation_depth_pct": 44.0775,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2012",
+          "planet": "Venus",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.781276,
+          "replay_abs_amplitude": 0.1,
+          "replay_modulation_depth_pct": 83.4078,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2014",
+          "planet": "Venus",
+          "historical_sigma_level": 0.8009988158967831,
+          "replay_sigma_level": 0.800999,
+          "replay_abs_amplitude": 0.00677,
+          "replay_modulation_depth_pct": 46.0767,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2015",
+          "planet": "Venus",
+          "historical_sigma_level": 1.4816732381120405,
+          "replay_sigma_level": 1.481673,
+          "replay_abs_amplitude": 0.004867,
+          "replay_modulation_depth_pct": 33.3815,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2017",
+          "planet": "Venus",
+          "historical_sigma_level": 3.2334511840565603,
+          "replay_sigma_level": 3.233451,
+          "replay_abs_amplitude": 0.006979,
+          "replay_modulation_depth_pct": 46.6008,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "venus_2018",
+          "planet": "Venus",
+          "historical_sigma_level": 4.268380189243505,
+          "replay_sigma_level": 4.26838,
+          "replay_abs_amplitude": 0.006299,
+          "replay_modulation_depth_pct": 40.7038,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "venus_2020",
+          "planet": "Venus",
+          "historical_sigma_level": 0.8894095071995295,
+          "replay_sigma_level": 0.88941,
+          "replay_abs_amplitude": 0.005741,
+          "replay_modulation_depth_pct": 47.5942,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2022",
+          "planet": "Venus",
+          "historical_sigma_level": 0.9871021061355119,
+          "replay_sigma_level": 0.987102,
+          "replay_abs_amplitude": 0.002911,
+          "replay_modulation_depth_pct": 38.7958,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2023",
+          "planet": "Venus",
+          "historical_sigma_level": 1.587786219241843,
+          "replay_sigma_level": 1.587786,
+          "replay_abs_amplitude": 0.006711,
+          "replay_modulation_depth_pct": 47.2596,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "venus_2025",
+          "planet": "Venus",
+          "historical_sigma_level": 1.96225326564234,
+          "replay_sigma_level": 1.962253,
+          "replay_abs_amplitude": 0.012694,
+          "replay_modulation_depth_pct": 65.7262,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2000_03",
+          "planet": "Mercury",
+          "historical_sigma_level": 0.13908760192289887,
+          "replay_sigma_level": 0.139088,
+          "replay_abs_amplitude": 0.1,
+          "replay_modulation_depth_pct": 85.8055,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2000_07",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.467062549102331,
+          "replay_sigma_level": 2.467063,
+          "replay_abs_amplitude": 0.03927,
+          "replay_modulation_depth_pct": 69.178,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2000_11",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.5621604254856942,
+          "replay_sigma_level": 2.56216,
+          "replay_abs_amplitude": 0.010303,
+          "replay_modulation_depth_pct": 36.339,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2001_03",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 2.944465,
+          "replay_abs_amplitude": 0.011862,
+          "replay_modulation_depth_pct": 37.1618,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2001_07",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 3.046461,
+          "replay_abs_amplitude": 0.010907,
+          "replay_modulation_depth_pct": 37.0068,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2001_10",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.188224,
+          "replay_abs_amplitude": 0.018838,
+          "replay_modulation_depth_pct": 69.3329,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2002_02",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 6.429432,
+          "replay_abs_amplitude": 0.092023,
+          "replay_modulation_depth_pct": 93.2585,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2002_06",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.1905129838363013,
+          "replay_sigma_level": 2.190513,
+          "replay_abs_amplitude": 0.0096,
+          "replay_modulation_depth_pct": 60.6483,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2002_10",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.134095738423645,
+          "replay_sigma_level": 1.134096,
+          "replay_abs_amplitude": 0.014108,
+          "replay_modulation_depth_pct": 68.0106,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2003_02",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.464666332582528,
+          "replay_sigma_level": 2.464666,
+          "replay_abs_amplitude": 0.014036,
+          "replay_modulation_depth_pct": 67.037,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2003_06",
+          "planet": "Mercury",
+          "historical_sigma_level": 3.667740752412571,
+          "replay_sigma_level": 3.667741,
+          "replay_abs_amplitude": 0.010778,
+          "replay_modulation_depth_pct": 77.2901,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2003_09",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.1114652939941185,
+          "replay_sigma_level": 1.111465,
+          "replay_abs_amplitude": 0.004809,
+          "replay_modulation_depth_pct": 39.2168,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2004_01",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.9250043062896092,
+          "replay_sigma_level": 1.925004,
+          "replay_abs_amplitude": 0.023073,
+          "replay_modulation_depth_pct": 70.3435,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2004_05",
+          "planet": "Mercury",
+          "historical_sigma_level": 3.4554527578162597,
+          "replay_sigma_level": 3.455453,
+          "replay_abs_amplitude": 0.007202,
+          "replay_modulation_depth_pct": 40.8206,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2004_09",
+          "planet": "Mercury",
+          "historical_sigma_level": 3.137918505792562,
+          "replay_sigma_level": 3.137918,
+          "replay_abs_amplitude": 0.006968,
+          "replay_modulation_depth_pct": 61.5181,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2004_12",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.7202258653224924,
+          "replay_sigma_level": 1.720226,
+          "replay_abs_amplitude": 0.00734,
+          "replay_modulation_depth_pct": 46.8588,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2005_04",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.5087132839146182,
+          "replay_sigma_level": 1.508713,
+          "replay_abs_amplitude": 0.016329,
+          "replay_modulation_depth_pct": 60.7969,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2005_08",
+          "planet": "Mercury",
+          "historical_sigma_level": 3.788990997683031,
+          "replay_sigma_level": 3.788991,
+          "replay_abs_amplitude": 0.01092,
+          "replay_modulation_depth_pct": 52.7473,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2005_12",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.196608072368411,
+          "replay_sigma_level": 1.196608,
+          "replay_abs_amplitude": 0.016803,
+          "replay_modulation_depth_pct": 53.6806,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2006_04",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.2771451086373278,
+          "replay_sigma_level": 1.277145,
+          "replay_abs_amplitude": 0.015959,
+          "replay_modulation_depth_pct": 56.5488,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2006_08",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.3920621887319298,
+          "replay_sigma_level": 1.392062,
+          "replay_abs_amplitude": 0.017138,
+          "replay_modulation_depth_pct": 60.8055,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2006_11",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.185089644226344,
+          "replay_sigma_level": 2.18509,
+          "replay_abs_amplitude": 0.024348,
+          "replay_modulation_depth_pct": 76.4738,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2007_03",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.03199244788662,
+          "replay_sigma_level": 1.031992,
+          "replay_abs_amplitude": 0.00662,
+          "replay_modulation_depth_pct": 45.4237,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2007_07",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.78367277588348,
+          "replay_sigma_level": 1.783673,
+          "replay_abs_amplitude": 0.004375,
+          "replay_modulation_depth_pct": 38.5872,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2007_11",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.716929317197774,
+          "replay_sigma_level": 1.716929,
+          "replay_abs_amplitude": 0.019901,
+          "replay_modulation_depth_pct": 66.7798,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2008_03",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.666660923586681,
+          "replay_sigma_level": 2.666661,
+          "replay_abs_amplitude": 0.007182,
+          "replay_modulation_depth_pct": 34.0999,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2008_07",
+          "planet": "Mercury",
+          "historical_sigma_level": 4.881064061778551,
+          "replay_sigma_level": 4.881064,
+          "replay_abs_amplitude": 0.013836,
+          "replay_modulation_depth_pct": 59.7545,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2008_10",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.4341164316928123,
+          "replay_sigma_level": 1.434116,
+          "replay_abs_amplitude": 0.016361,
+          "replay_modulation_depth_pct": 57.7693,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2009_02",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.1307981183776254,
+          "replay_sigma_level": 1.130798,
+          "replay_abs_amplitude": 0.008605,
+          "replay_modulation_depth_pct": 40.261,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2009_06",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.483108504788223,
+          "replay_sigma_level": 1.483109,
+          "replay_abs_amplitude": 0.016124,
+          "replay_modulation_depth_pct": 56.1022,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2009_10",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.5039404391391942,
+          "replay_sigma_level": 1.50394,
+          "replay_abs_amplitude": 0.015267,
+          "replay_modulation_depth_pct": 54.5412,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2010_01",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.530172532535787,
+          "replay_sigma_level": 1.530173,
+          "replay_abs_amplitude": 0.021968,
+          "replay_modulation_depth_pct": 57.4113,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2010_05",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.116664166719708,
+          "replay_sigma_level": 2.116664,
+          "replay_abs_amplitude": 0.030771,
+          "replay_modulation_depth_pct": 67.8063,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2010_09",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.6068474373362331,
+          "replay_sigma_level": 1.606847,
+          "replay_abs_amplitude": 0.008949,
+          "replay_modulation_depth_pct": 36.0872,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2011_01",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.169373,
+          "replay_abs_amplitude": 0.010747,
+          "replay_modulation_depth_pct": 40.3146,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2011_05",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.868847,
+          "replay_abs_amplitude": 0.025627,
+          "replay_modulation_depth_pct": 62.4584,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2011_09",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 0.839958,
+          "replay_abs_amplitude": 0.006101,
+          "replay_modulation_depth_pct": 27.8719,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2011_12",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 4.322073,
+          "replay_abs_amplitude": 0.076108,
+          "replay_modulation_depth_pct": 82.4099,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2012_04",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.473564,
+          "replay_abs_amplitude": 0.029316,
+          "replay_modulation_depth_pct": 44.4374,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2012_08",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 0.404285,
+          "replay_abs_amplitude": 0.023457,
+          "replay_modulation_depth_pct": 52.5364,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2012_12",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.399214159819094,
+          "replay_sigma_level": 2.399214,
+          "replay_abs_amplitude": 0.017992,
+          "replay_modulation_depth_pct": 52.6959,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2013_03",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 3.220585,
+          "replay_abs_amplitude": 0.033319,
+          "replay_modulation_depth_pct": 41.9442,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2013_07",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.914827,
+          "replay_abs_amplitude": 0.049246,
+          "replay_modulation_depth_pct": 94.6517,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2013_11",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 3.705537,
+          "replay_abs_amplitude": 0.041947,
+          "replay_modulation_depth_pct": 49.4689,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2014_03",
+          "planet": "Mercury",
+          "historical_sigma_level": 4.476604681801012,
+          "replay_sigma_level": 4.476605,
+          "replay_abs_amplitude": 0.009879,
+          "replay_modulation_depth_pct": 47.1975,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2014_07",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 2.215548,
+          "replay_abs_amplitude": 0.013838,
+          "replay_modulation_depth_pct": 98.2099,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2014_11",
+          "planet": "Mercury",
+          "historical_sigma_level": null,
+          "replay_sigma_level": 1.412075,
+          "replay_abs_amplitude": 0.00412,
+          "replay_modulation_depth_pct": 31.3887,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2015_02",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.7478161323478438,
+          "replay_sigma_level": 1.747816,
+          "replay_abs_amplitude": 0.005942,
+          "replay_modulation_depth_pct": 40.4867,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2015_06",
+          "planet": "Mercury",
+          "historical_sigma_level": 0.9698200261756297,
+          "replay_sigma_level": 0.969819,
+          "replay_abs_amplitude": 0.008248,
+          "replay_modulation_depth_pct": 44.4304,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2015_10",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.1988361135300172,
+          "replay_sigma_level": 1.198836,
+          "replay_abs_amplitude": 0.010622,
+          "replay_modulation_depth_pct": 51.3762,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2016_02",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.147238910164712,
+          "replay_sigma_level": 2.147239,
+          "replay_abs_amplitude": 0.014904,
+          "replay_modulation_depth_pct": 61.2598,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2016_06",
+          "planet": "Mercury",
+          "historical_sigma_level": 0.5869510777712502,
+          "replay_sigma_level": 0.586951,
+          "replay_abs_amplitude": 0.006122,
+          "replay_modulation_depth_pct": 35.3514,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2016_09",
+          "planet": "Mercury",
+          "historical_sigma_level": 0.4569356995501943,
+          "replay_sigma_level": 0.456936,
+          "replay_abs_amplitude": 0.002227,
+          "replay_modulation_depth_pct": 17.4874,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2017_01",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.215810600014648,
+          "replay_sigma_level": 2.215811,
+          "replay_abs_amplitude": 0.019554,
+          "replay_modulation_depth_pct": 72.1638,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2017_05",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.2078482479616202,
+          "replay_sigma_level": 1.207848,
+          "replay_abs_amplitude": 0.007736,
+          "replay_modulation_depth_pct": 53.6488,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2017_09",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.0834385385942729,
+          "replay_sigma_level": 1.083439,
+          "replay_abs_amplitude": 0.005659,
+          "replay_modulation_depth_pct": 45.0281,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2018_01",
+          "planet": "Mercury",
+          "historical_sigma_level": 4.695250345880716,
+          "replay_sigma_level": 4.69525,
+          "replay_abs_amplitude": 0.010239,
+          "replay_modulation_depth_pct": 68.5356,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2018_04",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.054941090534708,
+          "replay_sigma_level": 2.054941,
+          "replay_abs_amplitude": 0.006584,
+          "replay_modulation_depth_pct": 42.2533,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2018_08",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.9641714431092492,
+          "replay_sigma_level": 1.964171,
+          "replay_abs_amplitude": 0.012741,
+          "replay_modulation_depth_pct": 72.2117,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2018_12",
+          "planet": "Mercury",
+          "historical_sigma_level": 6.993558408145016,
+          "replay_sigma_level": 6.993558,
+          "replay_abs_amplitude": 0.011428,
+          "replay_modulation_depth_pct": 75.278,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2019_04",
+          "planet": "Mercury",
+          "historical_sigma_level": 3.4611974231174325,
+          "replay_sigma_level": 3.461197,
+          "replay_abs_amplitude": 0.010689,
+          "replay_modulation_depth_pct": 45.3416,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2019_08",
+          "planet": "Mercury",
+          "historical_sigma_level": 3.805760112926999,
+          "replay_sigma_level": 3.80576,
+          "replay_abs_amplitude": 0.004994,
+          "replay_modulation_depth_pct": 55.7358,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2019_11",
+          "planet": "Mercury",
+          "historical_sigma_level": 5.277297791089112,
+          "replay_sigma_level": 5.277298,
+          "replay_abs_amplitude": 0.008944,
+          "replay_modulation_depth_pct": 60.8856,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2020_03",
+          "planet": "Mercury",
+          "historical_sigma_level": 4.159370982900416,
+          "replay_sigma_level": 4.159371,
+          "replay_abs_amplitude": 0.007723,
+          "replay_modulation_depth_pct": 39.1869,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2020_07",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.9546613932547454,
+          "replay_sigma_level": 2.954661,
+          "replay_abs_amplitude": 0.01718,
+          "replay_modulation_depth_pct": 75.1755,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2020_11",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.3298485452856463,
+          "replay_sigma_level": 1.329875,
+          "replay_abs_amplitude": 0.007567,
+          "replay_modulation_depth_pct": 57.2384,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2021_03",
+          "planet": "Mercury",
+          "historical_sigma_level": 3.6075075533349352,
+          "replay_sigma_level": 3.607508,
+          "replay_abs_amplitude": 0.004646,
+          "replay_modulation_depth_pct": 36.6864,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2021_07",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.346137697059979,
+          "replay_sigma_level": 2.346138,
+          "replay_abs_amplitude": 0.009079,
+          "replay_modulation_depth_pct": 79.4617,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2021_10",
+          "planet": "Mercury",
+          "historical_sigma_level": 4.48888416587067,
+          "replay_sigma_level": 4.488884,
+          "replay_abs_amplitude": 0.009056,
+          "replay_modulation_depth_pct": 43.2749,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2022_02",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.1221674902444012,
+          "replay_sigma_level": 1.122168,
+          "replay_abs_amplitude": 0.002756,
+          "replay_modulation_depth_pct": 35.3725,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2022_06",
+          "planet": "Mercury",
+          "historical_sigma_level": 4.366024267844474,
+          "replay_sigma_level": 4.366024,
+          "replay_abs_amplitude": 0.007451,
+          "replay_modulation_depth_pct": 56.0859,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2022_10",
+          "planet": "Mercury",
+          "historical_sigma_level": 5.17590300013833,
+          "replay_sigma_level": 5.175903,
+          "replay_abs_amplitude": 0.008075,
+          "replay_modulation_depth_pct": 44.5265,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": true
+        },
+        {
+          "name": "mercury_2023_01",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.1426518226443008,
+          "replay_sigma_level": 1.142656,
+          "replay_abs_amplitude": 0.007314,
+          "replay_modulation_depth_pct": 56.4883,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2023_05",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.2757273908065243,
+          "replay_sigma_level": 2.275727,
+          "replay_abs_amplitude": 0.004041,
+          "replay_modulation_depth_pct": 34.8865,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2023_09",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.7300141762065455,
+          "replay_sigma_level": 2.730014,
+          "replay_abs_amplitude": 0.005094,
+          "replay_modulation_depth_pct": 44.6792,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2024_01",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.6107443867195985,
+          "replay_sigma_level": 1.610744,
+          "replay_abs_amplitude": 0.007372,
+          "replay_modulation_depth_pct": 49.1147,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2024_05",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.0437125490610155,
+          "replay_sigma_level": 2.043713,
+          "replay_abs_amplitude": 0.006368,
+          "replay_modulation_depth_pct": 51.6441,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2024_09",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.997529028548812,
+          "replay_sigma_level": 2.997529,
+          "replay_abs_amplitude": 0.019112,
+          "replay_modulation_depth_pct": 78.4808,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2024_12",
+          "planet": "Mercury",
+          "historical_sigma_level": 2.046207264885484,
+          "replay_sigma_level": 2.046207,
+          "replay_abs_amplitude": 0.003125,
+          "replay_modulation_depth_pct": 39.273,
+          "replay_ge2sigma": true,
+          "replay_ge3sigma": false
+        },
+        {
+          "name": "mercury_2025_04",
+          "planet": "Mercury",
+          "historical_sigma_level": 1.9630058156191816,
+          "replay_sigma_level": 1.963007,
+          "replay_abs_amplitude": 0.004153,
+          "replay_modulation_depth_pct": 36.5388,
+          "replay_ge2sigma": false,
+          "replay_ge3sigma": false
+        }
+      ]
+    },
     "inference_window_days": 120,
     "sigma_threshold": 2.0,
     "alpha_per_event_twosided": 0.04550026389635842,
@@ -22,13 +1682,14 @@
       "under_independence_29": 1.319507652994394
     },
     "hit_pricing": {
-      "binomial_tail_full_catalog": 0.0,
-      "binomial_tail_independent_subset": 1.2200718213506434e-10,
-      "interpretation": "Even under the most conservative independence count (29 non-overlapping windows), the observed 13 detections exceed the null expectation (1.32) by an order of magnitude (binomial tail p = 1.22e-10)."
+      "binomial_tail_full_catalog": null,
+      "binomial_tail_independent_subset": null,
+      "interpretation": "No binomial tail is reported. The legacy catalogue has 128 completed, date-bearing fits out of 156 scheduled windows (56 >=2sigma), while the deterministic interior-initialization replay completes all 156 windows (68 >=2sigma, 38 >=3sigma); the 29-window non-overlapping subset is a descriptive selection, not a demonstration of independence because all fits share the same autocorrelated seasonal series. Event specificity is assessed by the estimator- and season-matched controls."
     }
   },
   "nutation_cycle_pricing": {
     "data_span_days": 9253,
+    "source_artifact": "results/outputs/step_2_7_spectral_analysis.json",
     "cycles_per_period": {
       "main_nutation_18p6y": {
         "period_days": 6798.4,
@@ -39,47 +1700,50 @@
         "cycles_observed": 25.333333333333332
       },
       "semiannual_nutation": {
-        "period_days": 182.6,
-        "cycles_observed": 50.673603504928806
+        "period_days": 182.625,
+        "cycles_observed": 50.666666666666664
       }
     },
     "main_nutation": {
-      "r_squared": 0.640719384394548,
-      "r_squared_standard_error": 0.09619659291159491,
+      "r_squared": 0.6523047857666429,
+      "r_squared_legacy_left_edge": 0.6408018815041066,
+      "r_squared_pair_weighted_bins": 0.5920032211300137,
+      "r_squared_standard_error": 0.09393251877696537,
       "r_squared_approx_2sigma_band": [
-        0.4483261985713582,
-        0.8331125702177378
+        0.4644397482127121,
+        0.8401698233205737
       ],
+      "f_test_p_value": 0.00861775629671469,
       "n_phase_bins": 12,
       "phase_bin_replication": {
         "cycles_observed": 1.3610555424805837,
         "max_independent_cycle_realizations_per_bin": 2,
         "est_cycles_per_bin_from_pair_counts": [
-          1.816,
-          1.775,
-          1.688,
+          1.813,
+          1.772,
+          1.682,
           2.0,
-          0.948,
+          0.947,
           0.259,
           0.26,
-          0.252,
+          0.251,
           0.253,
           0.296,
-          0.352,
-          1.817
+          0.351,
+          1.814
         ],
         "pair_count_range": [
           3545857,
-          28196452
+          28241260
         ],
-        "note": "Phase-bin pair counts span ~7x, reflecting partial second-cycle phase coverage: each bin is effectively one or two cycle realizations, so the fitted amplitude and phase are single-cycle-dominated.  The detection itself is priced by the phase-shuffled permutation null (observed R^2 above the 99th null percentile), which already accounts for the limited cycle count."
+        "note": "Phase-bin pair counts span ~7x, reflecting partial second-cycle phase coverage: each bin is effectively one or two cycle realizations, so the fitted amplitude and phase are single-cycle-dominated.  The detection itself is priced by the phase-shuffled permutation null (observed R^2 above the 99th null percentile), conditional on exchangeable bin means. It does not model daily serial dependence or quantify replication across cycles."
       }
     },
     "permutation_null_context": {
-      "null_r_squared_mean": 0.1816358281122491,
-      "null_r_squared_95th": 0.45910093401272295,
-      "null_r_squared_99th": 0.5675317386341668,
-      "permutation_p_value": 0.0016
+      "null_r_squared_mean": 0.18143188520671863,
+      "null_r_squared_95th": 0.4590289285475423,
+      "null_r_squared_99th": 0.5639600077263781,
+      "permutation_p_value": 0.001019989800101999
     }
   },
   "success": true
