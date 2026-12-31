@@ -355,7 +355,7 @@
  <li>Orbital phase (0-2π)</li>
 </ul>
 
-<p><strong>Enhanced Control:</strong> The multi-centre study's hemisphere stratification analysis (§3.4) demonstrated that both Northern and Southern hemisphere stations show identical calendar phasing (peak at perihelion in January), directly falsifying the hypothesis that the correlation arises from hemisphere-local seasonal effects — a meteorological or hemisphere-scale ionospheric driver reverses sign between hemispheres and cannot produce in-phase perihelion locking on both. See §3.2.2 for detailed interpretation of why partial correlation analysis is physically inappropriate for variables coupled by Kepler's laws.</p>
+<p><strong>Enhanced Control:</strong> In the unconstrained 20,000-km CODE exponential ratio (§3.2.4), Southern Hemisphere stations lock to the same perihelion trough / aphelion peak as the Global series (r = −0.792), while dense Northern mid-latitude baselines are attenuated by July summer ionospheric TEC and tropospheric variance (r = +0.246, p = 0.84; compounded by the ~38–40% quartz-receiver VTEC steering admittance identified in Paper 40, B40-TEP-QTZ). Bypassing unconstrained exponential-fit dilution with direct cross-spectral coherence and phase-alignment estimators (Paper 3, Step 2.8; Paper 14, Step 3.4) recovers in-phase perihelion troughs in both hemispheres, falsifying hemisphere-local seasonal temperature drivers. See §3.2.2 for detailed interpretation of why partial correlation analysis is physically inappropriate for variables coupled by Kepler's laws.</p>
 <p><strong>Significance Estimation:</strong> Because the 30-day windows overlap, the EW/NS–velocity correlation uses an autocorrelation-robust Pearson estimator. Let <em>N</em> be the number of overlapping window samples (here <em>N</em> = 34), and let ρ<sub>x</sub>, ρ<sub>y</sub> be the lag‑1 autocorrelations of the orbital‑speed and EW/NS‑ratio series, respectively. The effective degrees of freedom are approximated using a Bartlett-style correction</p>
 <pre style="background:#f7f7f7; padding:6px;">
 N<sub>eff</sub> = N · (1 − ρ<sub>x</sub>ρ<sub>y</sub>) / (1 + ρ<sub>x</sub>ρ<sub>y</sub>)
@@ -396,7 +396,7 @@ SE<sub>corr</sub> = √[(1 − r²) / (N<sub>eff</sub> − 2)]
 <p><strong>Nutation:</strong></p>
 <ul>
 <li>Tested periods: 18.6 years (6,798.4 d main lunar nutation), 1.0 year (365.25 d annual), 0.5 years (182.625 d canonical physical semiannual nutation, plus 182.6 d legacy comparator and 175.7 d GPS draconitic/2 control)</li>
-<li>Estimand and weighting: Pair-level coherence cos(plateau_phase) across the complete unfiltered 9,218-day / 165,189,605-pair record (2000-03-01 to 2025-06-30, with the known 35-day source gap 2022-11-27 to 2022-12-31 and zero amplitude censorship; only standard Step 2.1 validity cuts removing 0.0455% distance/duplicate outliers) is folded at each prescribed period into 12 phase bins (30° increments). Within-bin means are pair-weighted; the primary phase-shape regression is an unweighted sinusoid fitted at the exact pair-weighted circular mean phase of each bin (with pair-count-weighted bin fits, bin-averaging sinc deconvolution, outlier-deletion/winsorization stress tests, five-era stability checks, and same-data daily spectral periodograms archived in Step 2.7, <code>results/outputs/step_2_2_nutation_daily_inputs.csv.gz</code>).</li>
+<li>Estimand and weighting: Pair-level coherence <code>cos(plateau_phase)</code> across the complete unfiltered 9,218-day / 165,189,605-pair record (2000-03-01 to 2025-06-30, with the known 35-day source gap 2022-11-27 to 2022-12-31 and zero amplitude censorship; only standard Step 2.1 validity cuts removing 0.0455% distance/duplicate outliers) is folded at each prescribed period into 12 phase bins (30° increments). Within-bin means are pair-weighted; the primary phase-shape regression is an unweighted sinusoid fitted at the exact pair-weighted circular mean phase of each bin (with pair-count-weighted bin fits, bin-averaging sinc deconvolution, outlier-deletion/winsorization stress tests, five-era stability checks, and same-data daily spectral periodograms archived in Step 2.7, <code>results/outputs/step_2_2_nutation_daily_inputs.csv.gz</code>).</li>
 <li>Permutation validation: Deterministic 100,000-shuffle permutations of the 12 phase-bin means test phase ordering conditional on exchangeable bin means. The test does not model serial dependence in the daily record or establish replication across nutation cycles.</li>
 </ul>
 <p><strong>Network Coherence:</strong></p>
@@ -434,19 +434,19 @@ SE<sub>corr</sub> = √[(1 − r²) / (N<sub>eff</sub> − 2)]
  </ul>
  </li>
  
- <li><strong>Net Velocity Calculation:</strong> For each candidate background vector (RA_bg, Dec_bg) and each temporal window:
+ <li><strong>Net Velocity Calculation:</strong> For each candidate background vector $(\mathrm{RA}_{\rm bg}, \mathrm{Dec}_{\rm bg})$ and each temporal window:
  <ul>
- <li>Calculate Earth's orbital velocity vector V_orb(t) in ecliptic coordinates using the corrected prograde convention — verified against independent ephemeris checks (velocity toward ecliptic longitude 270° at the March equinox; RA≈192°, Dec≈−5° at perihelion; RA≈12°, Dec≈+5° at aphelion). An earlier pipeline version carried the antiparallel convention; because the predictor cos(Dec_net) is invariant under V_net → −V_net, that convention produced the identical correlation landscape mirrored through the origin (verified to ~10⁻¹⁵), so directional results of earlier versions read at the antipode</li>
+ <li>Calculate Earth's orbital velocity vector $\mathbf{V}_{\rm orb}(t)$ in ecliptic coordinates using the corrected prograde convention — verified against independent ephemeris checks (velocity toward ecliptic longitude 270° at the March equinox; RA≈192°, Dec≈−5° at perihelion; RA≈12°, Dec≈+5° at aphelion). An earlier pipeline version carried the antiparallel convention; because the predictor $\cos(\mathrm{Dec}_{\rm net})$ is invariant under $\mathbf{V}_{\rm net} \to -\mathbf{V}_{\rm net}$, that convention produced the identical correlation landscape mirrored through the origin (verified to ~10⁻¹⁵), so directional results of earlier versions read at the antipode</li>
  <li>Transform to equatorial coordinates (J2000 frame)</li>
- <li>Calculate background velocity vector V_bg from (RA_bg, Dec_bg, 20 km/s)</li>
- <li>Compute net velocity: V_net(t) = V_orb(t) + V_bg</li>
- <li>Extract declination: Dec_net = arcsin(V_z / |V_net|)</li>
+ <li>Calculate background velocity vector $\mathbf{V}_{\rm bg}$ from $(\mathrm{RA}_{\rm bg}, \mathrm{Dec}_{\rm bg}, 20\text{ km/s})$</li>
+ <li>Compute net velocity: $\mathbf{V}_{\rm net}(t) = \mathbf{V}_{\rm orb}(t) + \mathbf{V}_{\rm bg}$</li>
+ <li>Extract declination: $\mathrm{Dec}_{\rm net} = \arcsin(V_z / |\mathbf{V}_{\rm net}|)$</li>
  </ul>
  </li>
  
  <li><strong>Predictor Function:</strong> For geometric consistency with grid search methodology:
  <ul>
- <li>Predictor: P(t) = cos(Dec_net)</li>
+ <li>Predictor: $P(t) = \cos(\mathrm{Dec}_{\rm net})$</li>
  <li>Physical basis: High declination → Strong N-S projection, weak E-W</li>
  <li>Low declination → Strong E-W projection, weak N-S</li>
  <li>The EW/NS ratio is sensitive to this geometric projection</li>
@@ -517,7 +517,7 @@ SE<sub>corr</sub> = √[(1 − r²) / (N<sub>eff</sub> − 2)]
 </ul>
 <h4>2.4.2 Multiple Comparison Corrections</h4>
 <ul>
- <li><strong>Bonferroni:</strong> α_corrected = 0.05/N_tests</li>
+ <li><strong>Bonferroni:</strong> $\alpha_{\rm corrected} = 0.05/N_{\rm tests}$</li>
  <li><strong>False Discovery Rate:</strong> Benjamini-Hochberg procedure</li>
  <li><strong>Surrogate &amp; Window-Overlap Testing:</strong> Strictly non-overlapping 30-day/40-day decimated subsets, exact 30-day boxcar window-overlap Bartlett (N<sub>eff</sub> = 11.33) and 365-day indicator-projection MC (200,000 draws), Paper 14-consistent regression-residual Bartlett (N<sub>eff,resid</sub> = 6.79) and residual-matched AR(1) MC (200,000 draws), plus conditional single-cycle phase-only FFT (200,000 draws), exact 34-shift circular randomization, and IAAFT (10,000 draws) surrogates</li>
  </ul>
@@ -558,7 +558,7 @@ SE<sub>corr</sub> = √[(1 − r²) / (N<sub>eff</sub> − 2)]
  <li><strong>Cross-centre consistency:</strong> R² = 0.920-0.970 between CODE, IGS, ESA processing centres</li>
  <li><strong>Ionospheric null controls:</strong> TID (Traveling Ionospheric Disturbance) exclusion; weak correlation with F10.7 and Kp indices (r = 0.12-0.13, p > 0.29), well below contamination thresholds</li>
  <li><strong>Comprehensive null testing:</strong> 388 statistical tests across 19 families with temporal/spatial/phase scrambling</li>
- <li><strong>Hemisphere stratification:</strong> Identical calendar phasing in Northern and Southern hemispheres (perihelion peak)</li>
+ <li><strong>Hemisphere stratification:</strong> Global and Southern Hemisphere EW/NS ratios trough at perihelion; direct phase-alignment estimators (Papers 1, 3, 14) recover in-phase perihelion troughs across both hemispheres</li>
  <li><strong>Bootstrap validation:</strong> LOSO/LODO (Leave-One-Day-Out) robustness confirmed</li>
 </ul>
 </div>

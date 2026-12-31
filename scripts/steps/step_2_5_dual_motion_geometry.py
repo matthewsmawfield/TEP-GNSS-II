@@ -711,13 +711,13 @@ def visualize_time_series_prediction(temporal_data, earth_vectors, model_compari
     days = np.array([x['day_of_year'] for x in temporal_data])
     obs_ratios = np.array([x['ew_ns_ratio'] for x in temporal_data])
     
-    def scaled_directional_template(ra_deg, dec_deg):
+    def scaled_directional_template(ra_deg, dec_deg, speed_kms=SOLAR_APEX_SPEED_KMS):
         """Return the direction-only template scaled to the observed mean and variance."""
         ra_rad = np.radians(ra_deg)
         dec_rad = np.radians(dec_deg)
-        vg_x = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.cos(ra_rad)
-        vg_y = SOLAR_APEX_SPEED_KMS * np.cos(dec_rad) * np.sin(ra_rad)
-        vg_z = SOLAR_APEX_SPEED_KMS * np.sin(dec_rad)
+        vg_x = speed_kms * np.cos(dec_rad) * np.cos(ra_rad)
+        vg_y = speed_kms * np.cos(dec_rad) * np.sin(ra_rad)
+        vg_z = speed_kms * np.sin(dec_rad)
         vn_x = earth_vectors[:, 0] + vg_x
         vn_y = earth_vectors[:, 1] + vg_y
         vn_z = earth_vectors[:, 2] + vg_z
@@ -730,10 +730,12 @@ def visualize_time_series_prediction(temporal_data, earth_vectors, model_compari
     best_preds = scaled_directional_template(
         best_direction['best_ra'], best_direction['best_dec'])
 
-    # CMB-apex control template
+    # Physical 369.82 km/s CMB-dipole control template
     CMB_RA = model_comparison['cmb_dipole']['ra']
     CMB_DEC = model_comparison['cmb_dipole']['dec']
-    cmb_preds = scaled_directional_template(CMB_RA, CMB_DEC)
+    cmb_preds = scaled_directional_template(CMB_RA, CMB_DEC, speed_kms=369.82)
+    r_cmb_phys = float(np.corrcoef(cmb_preds, obs_ratios)[0, 1])
+    r2_cmb_phys = r_cmb_phys ** 2
     
     # Solar Apex predictions
     apex_preds = scaled_directional_template(SOLAR_APEX_RA_DEG, SOLAR_APEX_DEC_DEG)
@@ -754,7 +756,7 @@ def visualize_time_series_prediction(temporal_data, earth_vectors, model_compari
                     f'Dec={best_direction["best_dec"]:+}°, '
                     f'r={best_direction["best_correlation"]:.3f})'), zorder=3)
     ax1.plot(days, cmb_preds, '-', color='#3498DB', linewidth=2.5, 
-             label=f'CMB-apex control — anti-phase (r={model_comparison["cmb_dipole"]["r"]:.3f})', zorder=2)
+             label=f'Physical CMB-dipole (369.82 km/s): r={r_cmb_phys:.3f}, R²={r2_cmb_phys*100:.1f}%', zorder=2)
     ax1.plot(days, apex_preds, '--', color='#E74C3C', linewidth=2.2, alpha=0.8,
              label=f'Solar apex model (R²={model_comparison["solar_apex"]["r_squared"]:.3f})', zorder=1)
     ax1.set_xlabel('Day of year', fontsize=11)
@@ -804,7 +806,7 @@ def visualize_time_series_prediction(temporal_data, earth_vectors, model_compari
              alpha=0.6, label='1:1 line')
     ax4.set_xlabel('Predicted (CMB-apex control)', fontsize=10)
     ax4.set_ylabel('Observed', fontsize=10)
-    ax4.set_title(f'CMB-apex control: anti-phase (r={model_comparison["cmb_dipole"]["r"]:.3f})', fontsize=11)
+    ax4.set_title(f'Physical CMB-dipole (369.82 km/s): r={r_cmb_phys:.3f}, R²={r2_cmb_phys*100:.1f}%', fontsize=11)
     ax4.legend(fontsize=9, loc='lower right')
     ax4.grid(True, alpha=0.2, linestyle=':', linewidth=0.5)
     ax4.spines['top'].set_visible(False)

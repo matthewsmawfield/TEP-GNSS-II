@@ -1,20 +1,21 @@
 {
-  "version": "0.24",
+  "version": "0.25",
   "codename": "Cairo",
-  "date": "2026-12-27",
+  "date": "2026-12-31",
   "paper": "2",
   "changes": [
-    "Resolved the negative-amplitude sign convention in fit_seasonal_phase (Southern Hemisphere trough at Day 3.2 perihelion, peak at Day 185.8 aphelion) and documented cross-product hemisphere phase synchronization",
-    "Synced companion citations and the shared core library"
+    "Added 44.34-million-pair 2023-2025 CODE Hann-windowed oscillator-tier and solar/lunar-excised subdiurnal ([35, 500] uHz) anisotropy and orbital-velocity controls cross-referenced with Paper 40 (B40-TEP-QTZ)",
+    "Clarified that network zero-mean datum projection and baseline spatial convolution regularize the theoretical r = 0 exponential field cusp into smooth Matérn/Gaussian curvature",
+    "Harmonized matched-null planetary diagnostics across Section 4 and synchronized companion citations and metadata"
   ],
-  "previous_version": "0.23",
-  "previous_date": "2026-10-17",
+  "previous_version": "0.24",
+  "previous_date": "2026-12-27",
   "description": "Paper 2: Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products",
   "impact": "Enhanced manuscript integrity by ensuring all reported analyses have been performed",
   "short_description": "Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products. Extended analysis of 165.2M measurements over 25.3 years confirms long-baseline recovery and reveals long-period geophysical coupling including 18.6-year nutation cycle.",
   "long_description": "Analysis of 25.3 years of global GNSS timing data (165.2 million station-pair observations) documents persistent velocity-dependent correlations in atomic clock networks. The directional search recovers RA=6°, Dec=+4° near Earth's aphelion-velocity tangent; the CMB-apex template is anti-phase, so the result is reported as an annual orbital-phase direction rather than a CMB-rest-frame detection.\n\nWebsite: https://mlsmawfield.com/tep/gnss-ii/",
   "doi": "10.5281/zenodo.17517141",
   "zenodo_record": "17517141",
-  "pdf_filename": "B2-TEP-GNSS-II-v0.24-Cairo.pdf",
-  "pdf_download_url": "https://mlsmawfield.com/tep/gnss-ii/public/docs/B2-TEP-GNSS-II-v0.24-Cairo.pdf"
+  "pdf_filename": "B2-TEP-GNSS-II-v0.25-Cairo.pdf",
+  "pdf_download_url": "https://mlsmawfield.com/tep/gnss-ii/public/docs/B2-TEP-GNSS-II-v0.25-Cairo.pdf"
 }

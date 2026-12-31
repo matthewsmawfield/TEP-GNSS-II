@@ -1,5 +1,5 @@
-v0.24 (Cairo) — 27 December 2026 — Interior-initialization planetary replay, nutation surrogate sync, and observable clarification
+v0.25 (Cairo) — 31 December 2026 — Oscillator-tier audit and spatial covariance kernel regularization
 
-- Added the 156-window interior-initialization replay across the full planetary event catalog (recovering all 28 historical boundary-initialization failures to yield 68/156 nominal >= 2 sigma and 38 >= 3 sigma detections) and replaced independence-based binomial tails with season- and estimator-matched control evaluation.
-- Synchronized the 100,000-shuffle 18.6-year lunar nutation surrogate validation (R^2 = 0.6523, p_perm = 0.0010; semiannual R^2 = 0.9261, p_perm = 0.00013), clarified the cos(plateau_phase) observable definition, and reconciled the mesh coherence summary table.
-- Aligned cross-paper references with Paper 0 (Jakarta) and Paper 33 (Pune) and standardized equation formatting.
+- Added a 2023–2025 oscillator-tier and subdiurnal audit separating atomic-clock pair anisotropy and hemispheric perihelion troughs from quartz-receiver ionospheric steering (Paper 40).
+- Clarified that geodetic zero-mean datum projection and baseline convolution regularize the theoretical field cusp into smooth curvature without altering the multi-thousand-kilometre correlation scale.
+- Harmonized planetary-alignment discussions and synchronized companion citations.

@@ -32,7 +32,7 @@
 <ul>
  <li>
  <strong>Longest Correlation Lengths:</strong> West (7,664 km) and
- Southeast (6,805 km). Signals traveling along these axes maintain
+ Southeast (6,808 km). Signals traveling along these axes maintain
  coherence over much larger distances.
  </li>
  <li>
@@ -923,7 +923,7 @@
  <strong>Discriminating Orbital Coupling from Seasonal Confounds:</strong>
  The January peak could potentially arise from seasonal effects (ionospheric
  TEC, temperature, network participation) that correlate with orbital
- velocity. Three independent lines of evidence discriminate genuine orbital
+ velocity. Two independent lines of evidence discriminate genuine orbital
  coupling from seasonal artifacts:
 </p>
 
@@ -1270,8 +1270,7 @@
  "Local seasonal confound"
  </td>
  <td style="padding: 6px; border: 1px solid #495773">
- Hemisphere stratification: both NH &amp; SH peak at perihelion
- (same calendar)
+ Hemisphere stratification: Global &amp; SH trough at perihelion (r = −0.888, −0.792); unconstrained CODE NH summer-TEC-attenuated (r = +0.246), while Papers 3 &amp; 14 recover in-phase NH/SH perihelion troughs
  </td>
  <td
  style="
@@ -2281,11 +2280,14 @@
  </li>
 </ul>
 <p>
- <strong>Physical Interpretation</strong>: The influence is not limited to
- brief moments of planetary alignments (oppositions/conjunctions) but is a
- sustained, continuous effect. The gravitational configuration of the solar
- system exerts an ongoing modulation on the GNSS timing field, with discrete
- alignments producing transient peaks superimposed on this baseline.
+ <strong>Physical Interpretation</strong>: The observed timing-covariance
+ modulation is a sustained, continuous seasonal and geophysical signal rather
+ than a series of discrete planetary-alignment pulses: estimator- and
+ season-matched controls on outer-planet oppositions (Step 2.6, §3.3.1) show
+ no zero-lag event excess ($p = 0.43\text{–}0.69$), while the continuous daily
+ network-coherence series retains only a weak exploratory covariance with the
+ composite planetary proxy ($r = -0.099$, $p = 0.032$ for mean coherence;
+ $r = +0.116$, $p = 0.012$ for inter-pair dispersion at $N_{\rm eff} \approx 472$, §3.5.1).
 </p>
 <h4>4.1.6 Convergence and Physical Interpretation</h4>
 <p>
@@ -2922,20 +2924,25 @@
 <h4>4.3.1.2 Resolution of Gravitational Scaling Anomaly (Step 2.3 Analysis)</h4>
 <p>
  Post-hoc physical modeling (Step 2.3) confirmed the absence of classical
- gravitational scaling. Analysis of 156 planetary events revealed no
- significant correlation between observed modulation amplitudes and tidal
- parameters (M/r³) or gravitational field strength (M/r²):
+ gravitational scaling. Analysis of 156 planetary event windows revealed no
+ significant correlation between fitted modulation amplitudes and tidal
+ parameters ($M/r^3$) or gravitational field strength ($M/r^2$):
 </p>
 <ul>
- <li><strong>Amplitude vs Tidal (M/r³):</strong> r = -0.087 (p = 0.522)</li>
- <li><strong>Amplitude vs Gravity (M/r²):</strong> r = -0.042 (p = 0.759)</li>
+ <li><strong>Amplitude vs Tidal ($M/r^3$):</strong> $r = -0.087$ ($p = 0.522$)</li>
+ <li><strong>Amplitude vs Gravity ($M/r^2$):</strong> $r = -0.042$ ($p = 0.759$)</li>
 </ul>
 <p>
- This empirical result confirms that the coupling is not a simple linear
- tidal effect. The phenomenon exhibits a "saturation" or "resonance" behavior
- where the detection depends on alignment geometry (opposition/conjunction)
- rather than the magnitude of the gravitational potential. This distinguishes
- TEP-type coupling from conventional Newtonian or GR tidal forces.
+ Together with the estimator- and season-matched null controls of Step 2.6
+ (§3.3.1), which find no zero-lag pulse excess at outer-planet oppositions
+ relative to uniform random dates ($p = 0.43$) or exact seasonal calendar
+ twins ($p = 0.69$), this absence of mass-over-distance scaling confirms that
+ discrete planetary alignments do not produce classical tidal or potential
+ pulses in processed GNSS clock products. The nominal free-centre window fits
+ instead sample the underlying seasonal covariance curve without $GM/r^2$
+ ordering, consistent with common-mode datum absorption of static
+ gravitational potentials while the differential kinematic covariance
+ signatures persist.
 </p>
 
 <p>
@@ -2965,13 +2972,17 @@
  spatially structured temporal-covariance field. The residual covariance
  can therefore probe open-path conformal clock-sector covariance $C_A$. It does not by
  itself establish synchronization non-integrability; residual closed-loop
- holonomy remains a separate B/non-exact-sector observable. In the purely
- conformal subclass of TEP, the synchronization holonomy vanishes
- ($\oint d\ln A = 0$ for a smooth field); nonzero holonomy at leading
- order requires the disformal sector $B \neq 0$ (Smawfield, 2025). The
- GNSS covariance channel measures the A-sector (conformal) response, not
- the B-sector (disformal) holonomy that would manifest in closed-loop
- triangle tests.
+ holonomy remains a separate observable. In the isotropic-conformal
+ shorthand ($\sigma = -1$, $B = 0$) or in a frame comoving with $U_\mu$, the
+ synchronization holonomy vanishes ($\oint d\ln A = 0$ for a smooth field);
+ on Paper 0's canonical $\sigma = 1$ reciprocal metric, however, Earth's motion
+ relative to $U_\mu$ produces a zero-parameter sidereal kinematic-reciprocal
+ holonomy floor even at $B_{\rm eff} = 0$ ($3.83 \times 10^{-21}$ s reference;
+ $5.08 \times 10^{-21}\text{–}1.51 \times 10^{-20}$ s MEO), while transverse
+ derivative-disformal coupling $B_{\rm eff} \neq 0$ adds an orthogonal
+ solar-diurnal circulation channel (Paper 0, Paper 9). The GNSS covariance
+ channel measures the A-sector (conformal) response, distinct from the
+ closed-loop triangle holonomy tests.
  </p>
 
  <p><strong>Processed Data as a Covariance Observable:</strong></p>
@@ -3230,7 +3241,7 @@
  <td><strong>Hemisphere asymmetry</strong></td>
  <td>None (heliocentric kinematic)</td>
  <td>Strong anti-phase (seasonal)</td>
- <td>Identical perihelion peak (Paper 1)</td>
+ <td>SH &amp; Global perihelion trough; in-phase NH/SH in Papers 3 &amp; 14</td>
  <td>TEP-compatible; seasonal hypothesis disfavoured</td>
  </tr>
  <tr>
@@ -3307,7 +3318,7 @@
  <tr>
  <td><strong>Hemisphere-specific effects</strong></td>
  <td>Opposite Jan/Jul phasing (NH vs SH)</td>
- <td>Identical perihelion peak both hemispheres</td>
+ <td>Global &amp; SH perihelion trough; unconstrained CODE NH summer-TEC-attenuated; in-phase NH/SH troughs in Papers 3 &amp; 14</td>
  <td>No</td>
  </tr>
  <tr>
@@ -3400,7 +3411,8 @@
  <li>
  <em>Mismatch:</em> Cannot produce the specific
  perihelion/aphelion phasing with identical calendar timing
- across hemispheres; any local-seasonal proxy would flip phase
+ across hemispheres recovered in direct phase-alignment estimators
+ (Papers 1, 3, 14); any local-seasonal proxy would flip phase
  between hemispheres, which is not observed.
  </li>
  </ul>
@@ -3760,7 +3772,7 @@
  </tr>
  <tr>
  <td><strong>Tidal potential</strong></td>
- <td>GM_moon/r³ ~ 10⁻⁷ m/s²</td>
+ <td>$GM_{\rm moon}/r^3 \sim 10^{-7}\text{ m/s}^2$</td>
  <td>N/A (different observable)</td>
  <td>-</td>
  </tr>
@@ -3790,9 +3802,8 @@
 
 <ol>
  <li>
- <strong>Correlation length is Earth-scale:</strong> λ ~ 4,000 km ≈ 0.6 ×
- R_Earth is consistent with a phenomenon operating at planetary scales,
- not local atmospheric (λ ~ km) or interplanetary (λ >> 10,000 km)
+ <strong>Correlation length is Earth-scale:</strong> $\lambda \sim 4{,}000\text{ km} \approx 0.6 \times R_{\rm Earth}$ is consistent with a phenomenon operating at planetary scales,
+ not local atmospheric ($\lambda \sim \text{km}$) or interplanetary ($\lambda \gg 10{,}000\text{ km}$)
  regimes.
  </li>
 
@@ -3852,7 +3863,7 @@
  exhibit a well-known <em>semiannual</em> anomaly peaking at the
  Equinoxes (March/September) due to the Russell-McPherron effect. In
  contrast, the observed orbital correlation strictly tracks the
- <em>annual</em> Perihelion-Aphelion cycle (peaking January 4). This
+ <em>annual</em> Perihelion-Aphelion cycle (orbital speed peaking, and EW/NS anisotropy troughing, near January 4). This
  phase mismatch (Jan vs March) falsifies the hypothesis that global
  ionospheric seasonal averages drive the signal.
  </li>
@@ -4005,11 +4016,15 @@
 </ul>
 
 <p>
- <strong>Conclusion:</strong> The systematic detection of planetary event
- correlations across multiple analysis centres provides evidence consistent
- with gravitational coupling effects in GNSS timing networks. Raw data
- analysis is essential to determine whether observed amplitudes represent the
- full physical signal or residuals from processing centre corrections.
+ <strong>Conclusion:</strong> Estimator- and season-matched controls confirm
+ that processed GNSS clock products show no discrete zero-lag
+ planetary-alignment pulses ($p = 0.43\text{–}0.69$, Step 2.6) and no
+ $GM/r^2$ event scaling, consistent with datum-projection removal of
+ common-mode static potentials, whereas distance-structured correlation decay,
+ orbital-speed anisotropy modulation, and multi-centre cross-spectral
+ coherence persist robustly. Raw carrier-phase and oscillator-tier analyses
+ remain essential to separate open-path physical covariance from
+ analysis-centre transfer functions.
 </p>
 
 <ol start="3">
@@ -4032,11 +4047,11 @@
  propagation modes) require systematic investigation.
  </li>
  <li>
- <strong>Multi-Scale Temporal Structure:</strong> The detection of
- couplings at timescales from days (planetary events) to decades
- (18.6-year nutation) suggests the phenomenon operates across multiple
- temporal regimes. The physical mechanism enabling this scale-invariance
- is unclear.
+ <strong>Multi-Scale Temporal Structure:</strong> The presence of
+ covariance structure across timescales from sub-diurnal and seasonal bands
+ to multi-year cycles (182.625-day and 18.6-year nutation) suggests the phenomenon operates across multiple
+ temporal regimes. The physical mechanism enabling this multi-scale behaviour
+ requires derivation.
  </li>
  <li>
  <strong>Geophysical Integration:</strong> The strong nutation coupling
@@ -4087,7 +4102,7 @@
  • May indicate novel gravitational interaction mechanism<br />
  <br />
  <strong>4. Constraints on Theories:</strong><br />
- • Any viable theory must explain: orbital correlation + planetary events +
+ • Any viable theory must explain: orbital correlation + datum-absorbed event nulls +
  nutation coupling<br />
  • Must reproduce observed anisotropy ratios (EW:NS = 2.16)<br />
  • Must account for absence of conventional gravitational scaling
